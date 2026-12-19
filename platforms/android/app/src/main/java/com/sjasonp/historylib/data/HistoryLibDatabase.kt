@@ -24,7 +24,9 @@ abstract class HistoryLibDatabase : RoomDatabase() {
                 context.applicationContext,
                 HistoryLibDatabase::class.java,
                 "historylib.db",
-            ).build()
+            )
+                .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
+                .build()
         }
     }
 }

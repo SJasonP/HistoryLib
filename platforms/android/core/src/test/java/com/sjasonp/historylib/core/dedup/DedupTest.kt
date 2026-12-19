@@ -25,4 +25,16 @@ class DedupTest {
         val signature = DedupSignature("https://example.com/", 10, "chrome")
         assertEquals(setOf("https://example.com/|9|chrome", "https://example.com/|10|chrome", "https://example.com/|11|chrome"), signature.matchingKeys(1))
     }
+
+    @Test
+    fun hostOrDefaultMatchesStandardAndFallbackCases() {
+        assertEquals("example.com", UrlNormalizer.hostOrDefault("HTTPS://Example.COM:443/path?a=1#frag"))
+        assertEquals("sub.domain.test", UrlNormalizer.hostOrDefault("http://sub.domain.test:8080/hello"))
+        assertEquals("example.com", UrlNormalizer.hostOrDefault("https://user:pass@Example.com/secret"))
+        assertEquals("[::1]", UrlNormalizer.hostOrDefault("https://[::1]:8443/local"))
+        assertEquals("example.com", UrlNormalizer.hostOrDefault("https://example.com"))
+        assertEquals("files.example.org", UrlNormalizer.hostOrDefault("ftp://Files.Example.Org/pub"))
+        assertEquals("(unknown)", UrlNormalizer.hostOrDefault("not a url"))
+        assertEquals("(unknown)", UrlNormalizer.hostOrDefault("   "))
+    }
 }

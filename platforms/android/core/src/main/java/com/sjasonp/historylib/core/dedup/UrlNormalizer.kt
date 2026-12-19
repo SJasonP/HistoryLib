@@ -32,10 +32,58 @@ object UrlNormalizer {
     fun normalizeBrowser(rawBrowser: String): String = rawBrowser.trim().lowercase()
 
     fun hostOrDefault(rawUrl: String): String {
+        val trimmed = rawUrl.trim()
+        if (trimmed.isEmpty()) return "(unknown)"
+        fastLowercasedHost(trimmed)?.let { return it }
         return try {
-            URI(normalize(rawUrl)).host?.trim()?.lowercase().orEmpty().ifBlank { "(unknown)" }
+            URI(trimmed).host?.trim()?.lowercase()?.takeIf { it.isNotBlank() } ?: "(unknown)"
         } catch (_: Exception) {
             "(unknown)"
         }
+    }
+
+    private fun fastLowercasedHost(url: String): String? {
+        val delim = url.indexOf("://")
+        if (delim <= 0) return null
+        val isHttp = (delim == 4 && url.regionMatches(0, "http", 0, 4, ignoreCase = true)) ||
+            (delim == 5 && url.regionMatches(0, "https", 0, 5, ignoreCase = true))
+        if (!isHttp) return null
+
+        val authorityStart = delim + 3
+        val len = url.length
+        var authorityEnd = authorityStart
+        var colonIndex = -1
+        while (authorityEnd < len) {
+            val ch = url[authorityEnd]
+            if (ch == '/' || ch == '?' || ch == '#') break
+            if (ch == '@' || ch == '[' || ch == ']' || ch == '%' || ch == '\\' || ch <= ' ' || ch.code >= 0x7F) {
+                return null
+            }
+            if (ch == ':') {
+                if (colonIndex != -1) return null
+                colonIndex = authorityEnd
+            }
+            authorityEnd++
+        }
+
+        val hostEnd = if (colonIndex != -1) colonIndex else authorityEnd
+        if (colonIndex != -1) {
+            for (i in colonIndex + 1 until authorityEnd) {
+                val c = url[i]
+                if (c < '0' || c > '9') return null
+            }
+        }
+        if (hostEnd <= authorityStart) return null
+
+        var hasUpper = false
+        for (i in authorityStart until hostEnd) {
+            val c = url[i]
+            if (c in 'A'..'Z') {
+                hasUpper = true
+                break
+            }
+        }
+        val host = url.substring(authorityStart, hostEnd)
+        return if (hasUpper) host.lowercase(java.util.Locale.ROOT) else host
     }
 }

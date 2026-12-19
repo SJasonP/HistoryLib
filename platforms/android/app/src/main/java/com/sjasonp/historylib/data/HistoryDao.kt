@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import androidx.paging.PagingSource
 import kotlinx.coroutines.flow.Flow
@@ -36,6 +37,29 @@ interface HistoryDao {
             "ORDER BY visitedAtUsec DESC LIMIT :limit OFFSET :offset",
     )
     suspend fun loadRangePage(start: Long, end: Long, offset: Int, limit: Int): List<HistoryRecordEntity>
+
+    @Query(
+        "SELECT * FROM history_records " +
+            "WHERE visitedAtUsec > :lastTs OR (visitedAtUsec = :lastTs AND id > :lastId) " +
+            "ORDER BY visitedAtUsec ASC, id ASC LIMIT :limit",
+    )
+    suspend fun loadAllAfter(lastTs: Long, lastId: Long, limit: Int): List<HistoryRecordEntity>
+
+    @Query(
+        "SELECT * FROM history_records " +
+            "WHERE (visitedAtUsec >= :start AND visitedAtUsec < :end) " +
+            "AND (visitedAtUsec > :lastTs OR (visitedAtUsec = :lastTs AND id > :lastId)) " +
+            "ORDER BY visitedAtUsec ASC, id ASC LIMIT :limit",
+    )
+    suspend fun loadRangeAfter(start: Long, end: Long, lastTs: Long, lastId: Long, limit: Int): List<HistoryRecordEntity>
+
+    @Query(
+        "SELECT * FROM history_records " +
+            "WHERE (urlFold LIKE :pattern OR titleFold LIKE :pattern) " +
+            "AND (visitedAtUsec > :lastTs OR (visitedAtUsec = :lastTs AND id > :lastId)) " +
+            "ORDER BY visitedAtUsec ASC, id ASC LIMIT :limit",
+    )
+    suspend fun loadSearchAfter(pattern: String, lastTs: Long, lastId: Long, limit: Int): List<HistoryRecordEntity>
 
     @Query("SELECT * FROM history_records ORDER BY visitedAtUsec ASC")
     fun allRecordsPagingSource(): PagingSource<Int, HistoryRecordEntity>
@@ -70,8 +94,24 @@ interface HistoryDao {
     @Update
     suspend fun updateAll(records: List<HistoryRecordEntity>)
 
+    @Transaction
+    suspend fun upsertMerged(toUpdate: List<HistoryRecordEntity>, toInsert: List<HistoryRecordEntity>) {
+        if (toUpdate.isNotEmpty()) updateAll(toUpdate)
+        if (toInsert.isNotEmpty()) insertAll(toInsert)
+    }
+
     @Query("DELETE FROM history_records WHERE uniqueKey IN (:keys)")
     suspend fun deleteByUniqueKeys(keys: Set<String>): Int
+
+    @Transaction
+    suspend fun deleteByUniqueKeysChunked(keys: Set<String>, chunkSize: Int = 900): Int {
+        if (keys.isEmpty()) return 0
+        var total = 0
+        for (chunk in keys.chunked(chunkSize)) {
+            total += deleteByUniqueKeys(chunk.toSet())
+        }
+        return total
+    }
 
     @Query("DELETE FROM history_records WHERE visitedAtUsec >= :start AND visitedAtUsec < :end")
     suspend fun deleteRange(start: Long, end: Long): Int
@@ -114,6 +154,12 @@ interface HistoryDao {
 
     @Query("DELETE FROM directory_counts")
     suspend fun clearDirectoryCounts()
+
+    @Transaction
+    suspend fun replaceDirectoryCounts(rows: List<DirectoryCountEntity>) {
+        clearDirectoryCounts()
+        if (rows.isNotEmpty()) insertDirectoryCounts(rows)
+    }
 
     @Query(
         "SELECT strftime('%Y', visitedAtUsec / 1000000, 'unixepoch', 'localtime') AS year, " +

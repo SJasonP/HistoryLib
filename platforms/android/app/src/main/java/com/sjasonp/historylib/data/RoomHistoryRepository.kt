@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import androidx.paging.PagingSource
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
@@ -37,6 +36,7 @@ class RoomHistoryRepository(
         val pattern = "%${query.searchText.trim().lowercase(Locale.ROOT)}%"
         val start = query.startUsecInclusive
         val end = query.endUsecExclusive
+        val allowedBrowsers = query.sourceBrowsers.mapTo(HashSet()) { it.lowercase(Locale.ROOT) }
         val flow = when {
             query.searchText.isNotBlank() -> dao.observeSearch(pattern)
             start != null && end != null -> dao.observeRange(start, end)
@@ -46,10 +46,10 @@ class RoomHistoryRepository(
         return flow
             .map { entities ->
                 val models = entities.map { it.toModel() }
-                val filtered = if (query.sourceBrowsers.isEmpty()) {
+                val filtered = if (allowedBrowsers.isEmpty()) {
                     models
                 } else {
-                    models.filter { it.sourceBrowser.lowercase() in query.sourceBrowsers.map(String::lowercase) }
+                    models.filter { it.sourceBrowser.lowercase(Locale.ROOT) in allowedBrowsers }
                 }
                 if (query.sortOrder == HistorySortOrder.OLDEST_FIRST) filtered.reversed() else filtered
             }
@@ -61,6 +61,7 @@ class RoomHistoryRepository(
         require(limit in 1..2_000)
         val start = query.startUsecInclusive
         val end = query.endUsecExclusive
+        val allowedBrowsers = query.sourceBrowsers.mapTo(HashSet()) { it.lowercase(Locale.ROOT) }
         val rows = when {
             query.searchText.isNotBlank() -> dao.loadSearchPage(
                 "%${query.searchText.trim().lowercase(Locale.ROOT)}%",
@@ -71,8 +72,8 @@ class RoomHistoryRepository(
             else -> dao.loadPage(offset, limit)
         }
         return rows.map { it.toModel() }.let { records ->
-            if (query.sourceBrowsers.isEmpty()) records
-            else records.filter { it.sourceBrowser.lowercase() in query.sourceBrowsers.map(String::lowercase) }
+            if (allowedBrowsers.isEmpty()) records
+            else records.filter { it.sourceBrowser.lowercase(Locale.ROOT) in allowedBrowsers }
         }.let { records ->
             if (query.sortOrder == HistorySortOrder.OLDEST_FIRST) records.reversed() else records
         }
@@ -118,22 +119,36 @@ class RoomHistoryRepository(
     ) {
         val start = query.startUsecInclusive
         val end = query.endUsecExclusive
-        val source = when {
-            query.searchText.isNotBlank() ->
-                dao.searchRecordsPagingSource("%${query.searchText.trim().lowercase(Locale.ROOT)}%")
-            start != null && end != null -> dao.rangeRecordsPagingSource(start, end)
-            else -> dao.allRecordsPagingSource()
+        val searchPattern = if (query.searchText.isNotBlank()) {
+            "%${query.searchText.trim().lowercase(Locale.ROOT)}%"
+        } else {
+            null
         }
-        var params: PagingSource.LoadParams<Int> = PagingSource.LoadParams.Refresh(0, pageSize, false)
+        val allowedBrowsers = query.sourceBrowsers.mapTo(HashSet()) { it.lowercase(Locale.ROOT) }
+        val limit = pageSize.coerceAtLeast(1)
+        var lastTs = Long.MIN_VALUE
+        var lastId = Long.MIN_VALUE
+
         while (true) {
-            val result = source.load(params) as? PagingSource.LoadResult.Page<Int, HistoryRecordEntity> ?: break
-            val models = result.data.map { it.toModel() }.let { records ->
-                if (query.sourceBrowsers.isEmpty()) records
-                else records.filter { it.sourceBrowser.lowercase() in query.sourceBrowsers.map(String::lowercase) }
+            val rows = when {
+                searchPattern != null -> dao.loadSearchAfter(searchPattern, lastTs, lastId, limit)
+                start != null && end != null -> dao.loadRangeAfter(start, end, lastTs, lastId, limit)
+                else -> dao.loadAllAfter(lastTs, lastId, limit)
+            }
+            if (rows.isEmpty()) break
+
+            val models = buildList(rows.size) {
+                for (entity in rows) {
+                    if (allowedBrowsers.isEmpty() || entity.sourceBrowser.lowercase(Locale.ROOT) in allowedBrowsers) {
+                        add(entity.toModel())
+                    }
+                }
             }
             if (models.isNotEmpty()) block(models)
-            val nextKey = result.nextKey ?: break
-            params = PagingSource.LoadParams.Append(nextKey, pageSize, false)
+            if (rows.size < limit) break
+            val last = rows.last()
+            lastTs = last.visitedAtUsec
+            lastId = last.id
         }
     }
 
@@ -143,42 +158,61 @@ class RoomHistoryRepository(
     ): MergeResult = mutationMutex.withLock {
         if (records.isEmpty()) return@withLock MergeResult(0, 0)
         val tolerance = settingsRepository.settings.first().nearDuplicateToleranceSeconds
-        val entities = records.map { HistoryRecordEntity.from(it) }
-        val candidateKeys = entities.flatMap { entity ->
-            DedupSignature.from(entity.url, entity.visitedAtUsec, entity.sourceBrowser)
-                .matchingKeys(tolerance)
-        }.toSet()
-        val existing = candidateKeys.chunked(SQLITE_BIND_CHUNK_SIZE)
-            .flatMap { dao.findByUniqueKeys(it) }
-            .associateBy { it.uniqueKey }
-        val working = mutableMapOf<String, HistoryRecordEntity>()
+
+        class Prepared(
+            val entity: HistoryRecordEntity,
+            val canonicalKey: String,
+            val matchingKeys: Set<String>,
+        )
+
+        val prepared = ArrayList<Prepared>(records.size)
+        val candidateKeys = HashSet<String>(records.size * (tolerance * 2 + 1).coerceAtLeast(1))
+        for (record in records) {
+            val entity = HistoryRecordEntity.from(record)
+            val signature = DedupSignature.from(entity.url, entity.visitedAtUsec, entity.sourceBrowser)
+            val keys = signature.matchingKeys(tolerance)
+            candidateKeys.addAll(keys)
+            prepared.add(Prepared(entity, signature.canonicalKey(), keys))
+        }
+
+        val existing = HashMap<String, HistoryRecordEntity>(candidateKeys.size)
+        for (chunk in candidateKeys.chunked(SQLITE_BIND_CHUNK_SIZE)) {
+            for (entity in dao.findByUniqueKeys(chunk)) {
+                existing[entity.uniqueKey] = entity
+            }
+        }
+
+        val working = HashMap<String, HistoryRecordEntity>(prepared.size)
         var inserted = 0
         var merged = 0
 
-        entities.forEach { incoming ->
-            val signature = DedupSignature.from(incoming.url, incoming.visitedAtUsec, incoming.sourceBrowser)
-            val matchKey = signature.matchingKeys(tolerance).firstOrNull {
-                working.containsKey(it) || existing.containsKey(it)
+        for (item in prepared) {
+            val matchKey = item.matchingKeys.firstOrNull { key ->
+                working.containsKey(key) || existing.containsKey(key)
             }
             if (matchKey != null) {
                 val base = working[matchKey] ?: existing[matchKey]!!
-                val mergedModel = RecordMerger.merged(base.toModel(), incoming.toModel())
+                val mergedModel = RecordMerger.merged(base.toModel(), item.entity.toModel())
                 working[matchKey] = HistoryRecordEntity.from(mergedModel, id = base.id)
                 merged++
             } else {
-                working[signature.canonicalKey()] = incoming
+                working[item.canonicalKey] = item.entity
                 inserted++
             }
         }
 
-        dao.updateAll(working.values.filter { it.id != 0L })
-        dao.insertAll(working.values.filter { it.id == 0L })
+        val toUpdate = ArrayList<HistoryRecordEntity>()
+        val toInsert = ArrayList<HistoryRecordEntity>()
+        for (entity in working.values) {
+            if (entity.id != 0L) toUpdate.add(entity) else toInsert.add(entity)
+        }
+        dao.upsertMerged(toUpdate, toInsert)
         onProgress(inserted, merged)
         MergeResult(inserted, merged)
     }
 
     override suspend fun delete(uniqueKeys: Set<String>): Int = mutationMutex.withLock {
-        val count = dao.deleteByUniqueKeys(uniqueKeys)
+        val count = dao.deleteByUniqueKeysChunked(uniqueKeys)
         if (count > 0) refreshDerivedData()
         count
     }
@@ -233,14 +267,13 @@ class RoomHistoryRepository(
 
     override suspend fun regenerateDirectoryCounts(zoneId: String) {
         val rows = dao.directoryCountRows()
-        dao.clearDirectoryCounts()
         val entities = rows.mapNotNull { row ->
             val year = row.year.toIntOrNull() ?: return@mapNotNull null
             val month = row.month.toIntOrNull() ?: return@mapNotNull null
             val day = row.day.toIntOrNull() ?: return@mapNotNull null
             DirectoryCountEntity(year = year, month = month, day = day, recordCount = row.recordCount)
         }
-        dao.insertDirectoryCounts(entities)
+        dao.replaceDirectoryCounts(entities)
     }
 
     override suspend fun recordImportRun(run: ImportRun): Long =

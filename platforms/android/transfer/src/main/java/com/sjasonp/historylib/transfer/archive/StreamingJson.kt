@@ -14,6 +14,9 @@ class StreamingJson(
     private val maxDepth: Int = DEFAULT_MAX_DEPTH,
 ) {
     private var lookahead: Int = -2
+    private val buffer = CharArray(8_192)
+    private var bufPos = 0
+    private var bufLen = 0
 
     fun skipToArray(key: String): Boolean {
         val target = "\"$key\"".toCharArray()
@@ -43,7 +46,8 @@ class StreamingJson(
     }
 
     private fun readBalancedObject(): String {
-        val sb = StringBuilder("{")
+        val sb = StringBuilder(256)
+        sb.append('{')
         var depth = 1
         var inString = false
         var escaped = false
@@ -108,7 +112,12 @@ class StreamingJson(
             lookahead = -2
             return value
         }
-        return reader.read()
+        if (bufPos >= bufLen) {
+            bufLen = reader.read(buffer)
+            bufPos = 0
+            if (bufLen <= 0) return -1
+        }
+        return buffer[bufPos++].code
     }
 
     companion object {

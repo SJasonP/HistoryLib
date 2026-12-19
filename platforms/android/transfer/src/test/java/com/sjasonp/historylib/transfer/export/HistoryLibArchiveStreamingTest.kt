@@ -2,7 +2,9 @@ package com.sjasonp.historylib.transfer.export
 
 import com.goterl.lazysodium.SodiumJava
 import com.sjasonp.historylib.core.model.HistoryRecord
+import com.sjasonp.historylib.transfer.HistoryImportFormat
 import com.sjasonp.historylib.transfer.archive.HlzEncryption
+import com.sjasonp.historylib.transfer.import.ContentDetector
 import com.sjasonp.historylib.transfer.import.HistoryLibArchiveImporter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -35,21 +37,31 @@ class HistoryLibArchiveStreamingTest {
         }
         val output = ByteArrayOutputStream()
         val exporter = HistoryLibArchiveExporter()
+        var passCount = 0
         val count = runBlocking {
             exporter.exportTo(
-                forEachBatch = { block -> for (chunk in records.chunked(300)) block(chunk) },
+                forEachBatch = { block ->
+                    passCount++
+                    for (chunk in records.chunked(300)) block(chunk)
+                },
                 out = output,
-                appVersion = "1.4",
+                appVersion = "1.4.1",
                 exportTimeUsec = 3L,
                 password = null,
             )
         }
+        assertEquals(1, passCount)
         assertEquals(records.size.toLong(), count)
 
+        val zipBytes = output.toByteArray()
+        assertEquals(
+            HistoryImportFormat.HISTORYLIB_ARCHIVE,
+            ContentDetector.sniffZipEntries(ByteArrayInputStream(zipBytes)),
+        )
         val importer = HistoryLibArchiveImporter()
-        val metadata = importer.readManifest(ByteArrayInputStream(output.toByteArray()))
-        importer.validate(ByteArrayInputStream(output.toByteArray()), metadata)
-        val imported = importer.records(ByteArrayInputStream(output.toByteArray()), metadata, 3L).filterNotNull().toList()
+        val metadata = importer.readManifest(ByteArrayInputStream(zipBytes))
+        importer.validate(ByteArrayInputStream(zipBytes), metadata)
+        val imported = importer.records(ByteArrayInputStream(zipBytes), metadata, 3L).filterNotNull().toList()
         assertEquals(records.size, imported.size)
     }
 
@@ -62,7 +74,7 @@ class HistoryLibArchiveStreamingTest {
             exporter.exportTo(
                 forEachBatch = { block -> block(emptyList()) },
                 out = ciphertext,
-                appVersion = "1.4",
+                appVersion = "1.4.1",
                 exportTimeUsec = 3L,
                 password = "correct horse battery staple".toCharArray(),
             )

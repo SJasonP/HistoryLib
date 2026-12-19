@@ -2,6 +2,7 @@ package com.sjasonp.historylib.data
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import com.sjasonp.historylib.core.repository.FaviconRepository
 import com.sjasonp.historylib.core.repository.StorageUsage
 import java.io.ByteArrayOutputStream
@@ -11,9 +12,14 @@ import java.net.InetAddress
 import java.net.URL
 import java.security.MessageDigest
 import java.util.Collections
-import kotlinx.coroutines.Dispatchers
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
 
@@ -21,27 +27,78 @@ class HttpFaviconRepository(context: Context) : FaviconRepository {
     private val appContext = context.applicationContext
     private val cacheDir = File(context.cacheDir, "favicons").apply { mkdirs() }
     private val activeConnections = Collections.synchronizedSet(mutableSetOf<HttpURLConnection>())
+    private val memoryCache = object : LruCache<String, ByteArray>(MAX_MEMORY_CACHE_BYTES) {
+        override fun sizeOf(key: String, value: ByteArray): Int = value.size
+    }
+    private val negativeCache = ConcurrentHashMap<String, Long>()
+    private val inFlight = ConcurrentHashMap<String, CompletableDeferred<ByteArray?>>()
+    private val fetchSemaphore = Semaphore(MAX_CONCURRENT_FETCHES)
 
     override suspend fun favicon(host: String): ByteArray? = withContext(Dispatchers.IO) {
-        val normalized = host.trim().lowercase()
+        val normalized = host.trim().lowercase(Locale.ROOT)
         if (normalized.isBlank()) return@withContext null
+
+        memoryCache.get(normalized)?.let { return@withContext it }
+
+        val retryAt = negativeCache[normalized]
+        if (retryAt != null) {
+            if (System.currentTimeMillis() < retryAt) return@withContext null
+            negativeCache.remove(normalized, retryAt)
+        }
+
         val cacheFile = File(cacheDir, "${hash(normalized)}.bin")
         if (cacheFile.isFile) {
-            if (cacheFile.length() > 0) return@withContext cacheFile.readBytes()
-            if (System.currentTimeMillis() - cacheFile.lastModified() < NEGATIVE_CACHE_MILLIS) return@withContext null
+            val length = cacheFile.length()
+            if (length in 1..MAX_ICON_BYTES) {
+                val diskBytes = cacheFile.readBytes()
+                memoryCache.put(normalized, diskBytes)
+                return@withContext diskBytes
+            }
+            val now = System.currentTimeMillis()
+            val expiresAt = cacheFile.lastModified() + NEGATIVE_CACHE_MILLIS
+            if (length == 0L && now < expiresAt) {
+                negativeCache[normalized] = expiresAt
+                return@withContext null
+            }
             cacheFile.delete()
         }
 
-        val bytes = fetch(normalized)
-        if (bytes == null || !isDecodableImage(bytes)) {
-            cacheFile.writeBytes(byteArrayOf())
-            return@withContext null
+        val candidate = CompletableDeferred<ByteArray?>()
+        val existing = inFlight.putIfAbsent(normalized, candidate)
+        if (existing != null) {
+            return@withContext existing.await()
         }
-        cacheFile.writeBytes(bytes)
-        bytes
+
+        try {
+            val bytes = fetchSemaphore.withPermit {
+                coroutineContext.ensureActive()
+                fetch(normalized)
+            }
+            val result = if (bytes == null || !isDecodableImage(bytes)) {
+                val expiresAt = System.currentTimeMillis() + NEGATIVE_CACHE_MILLIS
+                negativeCache[normalized] = expiresAt
+                cacheFile.writeBytes(byteArrayOf())
+                null
+            } else {
+                memoryCache.put(normalized, bytes)
+                cacheFile.writeBytes(bytes)
+                bytes
+            }
+            candidate.complete(result)
+            result
+        } catch (error: Throwable) {
+            candidate.completeExceptionally(error)
+            throw error
+        } finally {
+            inFlight.remove(normalized, candidate)
+        }
     }
 
     override suspend fun clear() = withContext(Dispatchers.IO) {
+        inFlight.values.forEach { it.cancel() }
+        inFlight.clear()
+        memoryCache.evictAll()
+        negativeCache.clear()
         activeConnections.toList().forEach { it.disconnect() }
         activeConnections.clear()
         cacheDir.listFiles()?.forEach { it.delete() }
@@ -126,7 +183,7 @@ class HttpFaviconRepository(context: Context) : FaviconRepository {
     }
 
     private fun isPublicHttpsUrl(url: URL): Boolean {
-        if (url.protocol.lowercase() != "https" || url.userInfo != null || url.port !in listOf(-1, 443)) return false
+        if (url.protocol.lowercase(Locale.ROOT) != "https" || url.userInfo != null || url.port !in listOf(-1, 443)) return false
         val targetHost = url.host?.trim()?.removeSuffix(".") ?: return false
         if (targetHost.isBlank() || targetHost.equals("localhost", true) || targetHost.endsWith(".local", true)) return false
         return runCatching { InetAddress.getAllByName(targetHost).all(::isPublicAddress) }.getOrDefault(false)
@@ -150,13 +207,22 @@ class HttpFaviconRepository(context: Context) : FaviconRepository {
     }
 
     private fun hash(value: String): String {
-        return MessageDigest.getInstance("SHA-1").digest(value.toByteArray())
-            .joinToString("") { "%02x".format(it) }
+        val digest = MessageDigest.getInstance("SHA-1").digest(value.toByteArray(Charsets.UTF_8))
+        val out = CharArray(digest.size * 2)
+        for (i in digest.indices) {
+            val v = digest[i].toInt() and 0xFF
+            out[i * 2] = HEX_CHARS[v ushr 4]
+            out[i * 2 + 1] = HEX_CHARS[v and 0x0F]
+        }
+        return String(out)
     }
 
     companion object {
         private const val MAX_ICON_BYTES = 5 * 1024 * 1024
+        private const val MAX_MEMORY_CACHE_BYTES = 8 * 1024 * 1024
+        private const val MAX_CONCURRENT_FETCHES = 6
         private const val MAX_REDIRECTS = 5
         private const val NEGATIVE_CACHE_MILLIS = 6 * 60 * 60 * 1000L
+        private val HEX_CHARS = "0123456789abcdef".toCharArray()
     }
 }
