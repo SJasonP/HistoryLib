@@ -39,10 +39,11 @@ struct ChromeTakeoutStreamParser {
         let reader = try HistoryJSONArrayReader(url: url, arrayKey: "Browser History")
         var malformedRecordCount = 0
         var processed = 0
+        let decoder = JSONDecoder()
         do {
             while let data = try await reader.nextValue() {
                 try Task.checkCancellation()
-                if let record = try? JSONDecoder().decode(ChromeTakeoutRecord.self, from: data) {
+                if let record = try? decoder.decode(ChromeTakeoutRecord.self, from: data) {
                     try onRecord(record)
                 } else {
                     malformedRecordCount += 1

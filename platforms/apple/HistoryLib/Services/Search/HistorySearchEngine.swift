@@ -5,8 +5,76 @@ import SwiftData
 enum HistorySearchEngine {
     struct Page {
         let records: [Item]
+        let nextCursor: HistoryKeysetCursor
         let nextOffset: Int
         let hasMore: Bool
+    }
+
+    static func page(
+        in context: ModelContext,
+        filter: HistorySearchFilter,
+        cursor: HistoryKeysetCursor,
+        scanLimit: Int = 1_000,
+        targetMatches: Int = 300
+    ) async throws -> Page {
+        let filter = try filter.validated()
+        guard scanLimit > 0, targetMatches > 0 else { throw HistorySearchError.invalidCriteria }
+        if cursor.isExhausted {
+            return Page(records: [], nextCursor: cursor, nextOffset: 0, hasMore: false)
+        }
+
+        var nextCursor = cursor
+        var records: [Item] = []
+
+        while !nextCursor.isExhausted {
+            try Task.checkCancellation()
+            let fetchLimit = scanLimit + nextCursor.seenIDsAtLastVisitedAt.count
+            var descriptor = descriptor(for: filter, upperInclusive: nextCursor.lastVisitedAt)
+            descriptor.fetchLimit = fetchLimit
+
+            let rawBatch = try context.fetch(descriptor)
+            let unseen: [Item]
+            if nextCursor.seenIDsAtLastVisitedAt.isEmpty {
+                unseen = rawBatch
+            } else {
+                unseen = rawBatch.filter { !nextCursor.seenIDsAtLastVisitedAt.contains($0.persistentModelID) }
+            }
+
+            if rawBatch.count < fetchLimit {
+                nextCursor.isExhausted = true
+            }
+
+            if let newLastDate = unseen.last?.visitedAt {
+                if newLastDate == nextCursor.lastVisitedAt {
+                    nextCursor.seenIDsAtLastVisitedAt.formUnion(unseen.lazy.map(\.persistentModelID))
+                } else {
+                    nextCursor.lastVisitedAt = newLastDate
+                    nextCursor.seenIDsAtLastVisitedAt = Set(
+                        unseen.lazy.filter { $0.visitedAt == newLastDate }.map(\.persistentModelID)
+                    )
+                }
+            } else {
+                nextCursor.isExhausted = true
+            }
+
+            for item in unseen where filter.matches(
+                url: item.url,
+                title: item.title,
+                browser: item.sourceBrowser,
+                visitedAt: item.visitedAt
+            ) {
+                records.append(item)
+            }
+
+            // Keep the entire chunk: dropping its last matches would lose them
+            // when the next page resumes from the new cursor.
+            if nextCursor.isExhausted || records.count >= targetMatches {
+                return Page(records: records, nextCursor: nextCursor, nextOffset: 0, hasMore: !nextCursor.isExhausted)
+            }
+            await Task.yield()
+        }
+
+        return Page(records: records, nextCursor: nextCursor, nextOffset: 0, hasMore: false)
     }
 
     static func page(
@@ -19,7 +87,7 @@ enum HistorySearchEngine {
         var records: [Item] = []
         while true {
             try Task.checkCancellation()
-            var descriptor = descriptor(for: filter)
+            var descriptor = descriptor(for: filter, upperInclusive: nil)
             descriptor.fetchLimit = scanLimit
             descriptor.fetchOffset = cursor
             let scanned = try context.fetch(descriptor)
@@ -27,30 +95,133 @@ enum HistorySearchEngine {
             records.append(contentsOf: scanned.filter {
                 filter.matches(url: $0.url, title: $0.title, browser: $0.sourceBrowser, visitedAt: $0.visitedAt)
             })
-            // Keep the entire chunk: dropping its last matches would lose them
-            // when the next page starts at the new cursor.
             if scanned.count < scanLimit {
-                return Page(records: records, nextOffset: cursor, hasMore: false)
+                var exhausted = HistoryKeysetCursor.start
+                exhausted.isExhausted = true
+                return Page(records: records, nextCursor: exhausted, nextOffset: cursor, hasMore: false)
             }
             if records.count >= targetMatches {
-                return Page(records: records, nextOffset: cursor, hasMore: true)
+                return Page(records: records, nextCursor: .start, nextOffset: cursor, hasMore: true)
             }
             await Task.yield()
         }
     }
 
-    private static func descriptor(for filter: HistorySearchFilter) -> FetchDescriptor<Item> {
+    private static func descriptor(for filter: HistorySearchFilter, upperInclusive: Date?) -> FetchDescriptor<Item> {
+        let browser = filter.browser
+        let hasBrowser = !browser.isEmpty
+        let domain = filter.domain
+        let hasDomain = !domain.isEmpty
+        let keyword1 = filter.keywords.first ?? ""
+        let hasKeyword1 = !keyword1.isEmpty
+        let keyword2 = filter.keywords.count > 1 ? filter.keywords[1] : ""
+        let hasKeyword2 = !keyword2.isEmpty
+        let hasStringFilter = hasBrowser || hasDomain || hasKeyword1 || hasKeyword2
+
         let predicate: Predicate<Item>?
-        switch (filter.startDate, filter.endDate) {
-        case let (.some(start), .some(end)):
-            predicate = #Predicate { $0.visitedAt >= start && $0.visitedAt < end }
-        case let (.some(start), .none):
-            predicate = #Predicate { $0.visitedAt >= start }
-        case let (.none, .some(end)):
-            predicate = #Predicate { $0.visitedAt < end }
-        case (.none, .none):
-            predicate = nil
+        switch (filter.startDate, filter.endDate, upperInclusive) {
+        case let (.some(start), .some(end), .some(upper)):
+            let effectiveUpper = min(upper, end)
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt >= start
+                        && item.visitedAt <= effectiveUpper
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt >= start && $0.visitedAt <= effectiveUpper }
+            }
+        case let (.some(start), .some(end), .none):
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt >= start
+                        && item.visitedAt < end
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt >= start && $0.visitedAt < end }
+            }
+        case let (.some(start), .none, .some(upper)):
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt >= start
+                        && item.visitedAt <= upper
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt >= start && $0.visitedAt <= upper }
+            }
+        case let (.some(start), .none, .none):
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt >= start
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt >= start }
+            }
+        case let (.none, .some(end), .some(upper)):
+            let effectiveUpper = min(upper, end)
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt <= effectiveUpper
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt <= effectiveUpper }
+            }
+        case let (.none, .some(end), .none):
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt < end
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt < end }
+            }
+        case let (.none, .none, .some(upper)):
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    item.visitedAt <= upper
+                        && (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = #Predicate<Item> { $0.visitedAt <= upper }
+            }
+        case (.none, .none, .none):
+            if hasStringFilter {
+                predicate = #Predicate<Item> { item in
+                    (!hasBrowser || item.sourceBrowser.localizedStandardContains(browser))
+                        && (!hasDomain || item.url.localizedStandardContains(domain))
+                        && (!hasKeyword1 || item.url.localizedStandardContains(keyword1) || item.title.localizedStandardContains(keyword1))
+                        && (!hasKeyword2 || item.url.localizedStandardContains(keyword2) || item.title.localizedStandardContains(keyword2))
+                }
+            } else {
+                predicate = nil
+            }
         }
+
         return FetchDescriptor(
             predicate: predicate,
             sortBy: [SortDescriptor(\Item.visitedAt, order: .reverse), SortDescriptor(\Item.uniqueKey)]

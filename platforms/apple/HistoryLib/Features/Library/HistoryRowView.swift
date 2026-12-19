@@ -88,25 +88,39 @@ private struct FaviconView: View {
     @State private var platformImage: PlatformImage?
 
     var body: some View {
+        let hostKey = FaviconImageCache.hostKey(for: urlString)
+        let resolvedImage = platformImage ?? hostKey.flatMap { FaviconImageCache.shared.image(forHost: $0) }
         ZStack {
-            if let platformImage {
-                iconView(platformImage)
+            if let resolvedImage {
+                iconView(resolvedImage)
             }
         }
         .frame(width: HistoryRowView.siteIconSize, height: HistoryRowView.siteIconSize)
         .task(id: urlString) {
-            await loadFavicon()
+            await loadFavicon(hostKey: hostKey)
         }
     }
 
     @MainActor
-    private func loadFavicon() async {
-        platformImage = nil
-
-        guard let data = await FaviconStore.shared.faviconData(for: urlString),
-              let image = PlatformImage(data: data) else {
+    private func loadFavicon(hostKey: String?) async {
+        if let hostKey, let cached = FaviconImageCache.shared.image(forHost: hostKey) {
+            platformImage = cached
             return
         }
+
+        platformImage = nil
+
+        guard let result = await FaviconStore.shared.decodedFavicon(for: urlString) else {
+            return
+        }
+        guard !Task.isCancelled else { return }
+        guard let image = FaviconImageCache.makePlatformImage(
+            cgImage: result.cgImage,
+            fallbackData: result.fallbackData
+        ) else {
+            return
+        }
+        FaviconImageCache.shared.setImage(image, forHost: result.host)
         platformImage = image
     }
 

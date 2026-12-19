@@ -20,6 +20,7 @@ extension HistoryExporter {
 
         var currentRelativePath: String?
         var currentWriter: JSONHistoryFileWriter?
+        var progressThrottle = ExportProgressThrottle()
 
         try await enumerateAllItems(modelContext: modelContext) { item in
             let relativePath = safariGroupedRelativePath(for: item.visitedAt, split: split)
@@ -36,14 +37,16 @@ extension HistoryExporter {
             try currentWriter?.appendSafari(item: item)
         } onItemProcessed: {
             processedRecords += 1
-            reportExportProgress(
-                phase: .exporting,
-                processed: processedRecords,
-                total: totalRecords,
-                start: 0.05,
-                end: 0.86,
-                progress: progress
-            )
+            if progressThrottle.shouldReport(processed: processedRecords, total: totalRecords) {
+                reportExportProgress(
+                    phase: .exporting,
+                    processed: processedRecords,
+                    total: totalRecords,
+                    start: 0.05,
+                    end: 0.86,
+                    progress: progress
+                )
+            }
         }
 
         if currentWriter == nil {

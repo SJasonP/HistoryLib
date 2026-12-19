@@ -48,7 +48,8 @@ struct HistorySearchFilter: Equatable, Sendable {
         if let endDate, visitedAt >= endDate { return false }
         if !self.browser.isEmpty, self.browser.caseInsensitiveCompare(browser) != .orderedSame { return false }
         if !domain.isEmpty {
-            guard let host = URL(string: url)?.host?.lowercased(),
+            guard url.localizedCaseInsensitiveContains(domain),
+                  let host = FastURLHost.extractLowercasedHost(from: url),
                   host == domain || host.hasSuffix("." + domain) else { return false }
         }
         return keywords.allSatisfy { term in

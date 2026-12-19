@@ -1,8 +1,25 @@
+import CoreGraphics
 import Foundation
 import ImageIO
 
+struct DecodedFaviconResult: Sendable {
+    let host: String
+    let cgImage: CGImage?
+    let fallbackData: Data?
+}
+
 actor FaviconStore {
     static let shared = FaviconStore()
+
+    private static let linkTagRegex = try! NSRegularExpression(pattern: "<link\\b[^>]*>", options: [.caseInsensitive])
+    private static let relAttrRegex = try! NSRegularExpression(
+        pattern: "rel\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+        options: [.caseInsensitive]
+    )
+    private static let hrefAttrRegex = try! NSRegularExpression(
+        pattern: "href\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+        options: [.caseInsensitive]
+    )
 
     private var memoryCache: [String: Data] = [:]
     private var memoryCacheOrder: [String] = []
@@ -29,6 +46,19 @@ actor FaviconStore {
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         configuration.urlCache = nil
         session = URLSession(configuration: configuration, delegate: FaviconRedirectDelegate(), delegateQueue: nil)
+    }
+
+    func decodedFavicon(for pageURLString: String) async -> DecodedFaviconResult? {
+        guard let host = FaviconImageCache.hostKey(for: pageURLString),
+              let data = await faviconData(for: pageURLString) else {
+            return nil
+        }
+        let cgImage = FaviconImageCache.decodeThumbnailCGImage(from: data)
+        return DecodedFaviconResult(
+            host: host,
+            cgImage: cgImage,
+            fallbackData: cgImage == nil ? data : nil
+        )
     }
 
     func faviconData(for pageURLString: String) async -> Data? {
@@ -82,7 +112,7 @@ actor FaviconStore {
         return result
     }
 
-    func clearAllCache() {
+    func clearAllCache() async {
         for task in inFlightByHost.values {
             task.cancel()
         }
@@ -90,6 +120,9 @@ actor FaviconStore {
         memoryCacheOrder.removeAll(keepingCapacity: false)
         missingHostRetryAt.removeAll(keepingCapacity: false)
         inFlightByHost.removeAll(keepingCapacity: false)
+        await MainActor.run {
+            FaviconImageCache.shared.clear()
+        }
 
         guard let fileURLs = try? FileManager.default.contentsOfDirectory(
             at: cacheDirectory,
@@ -188,24 +221,20 @@ actor FaviconStore {
     }
 
     private func parseIconURLs(fromHTML html: String, pageURL: URL) -> [URL] {
-        guard let linkRegex = try? NSRegularExpression(pattern: "<link\\b[^>]*>", options: [.caseInsensitive]) else {
-            return []
-        }
-
         let source = html as NSString
         let range = NSRange(location: 0, length: source.length)
-        let matches = linkRegex.matches(in: html, options: [], range: range)
+        let matches = Self.linkTagRegex.matches(in: html, options: [], range: range)
 
         var urls: [URL] = []
         for match in matches {
             let tag = source.substring(with: match.range)
 
-            let relValue = attributeValue(named: "rel", in: tag)?.lowercased() ?? ""
+            let relValue = attributeValue(matching: Self.relAttrRegex, in: tag)?.lowercased() ?? ""
             guard relValue.contains("icon") else {
                 continue
             }
 
-            guard let href = attributeValue(named: "href", in: tag)?
+            guard let href = attributeValue(matching: Self.hrefAttrRegex, in: tag)?
                 .trimmingCharacters(in: .whitespacesAndNewlines),
                 !href.isEmpty,
                 !href.lowercased().hasPrefix("data:"),
@@ -222,12 +251,7 @@ actor FaviconStore {
         return urls.filter { $0.host?.lowercased() == originalHost }
     }
 
-    private func attributeValue(named name: String, in tag: String) -> String? {
-        let pattern = "\(name)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))"
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else {
-            return nil
-        }
-
+    private func attributeValue(matching regex: NSRegularExpression, in tag: String) -> String? {
         let source = tag as NSString
         let range = NSRange(location: 0, length: source.length)
         guard let match = regex.firstMatch(in: tag, options: [], range: range) else {
@@ -241,7 +265,18 @@ actor FaviconStore {
     }
 
     private func cacheFileURL(for host: String) -> URL {
-        let sanitized = host.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "_", options: .regularExpression)
+        var sanitized = String()
+        sanitized.unicodeScalars.reserveCapacity(host.unicodeScalars.count)
+        for scalar in host.unicodeScalars {
+            let v = scalar.value
+            let isAllowed = (v >= 0x41 && v <= 0x5A)
+                || (v >= 0x61 && v <= 0x7A)
+                || (v >= 0x30 && v <= 0x39)
+                || v == 0x2E
+                || v == 0x5F
+                || v == 0x2D
+            sanitized.unicodeScalars.append(isAllowed ? scalar : UnicodeScalar(0x5F)!)
+        }
         return cacheDirectory.appendingPathComponent("\(sanitized).bin")
     }
 

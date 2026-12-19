@@ -17,20 +17,23 @@ extension HistoryExporter {
             exportTime: Date()
         )
         var processedRecords = 0
+        var progressThrottle = ExportProgressThrottle()
 
         do {
             try await enumerateAllItems(modelContext: modelContext) { item in
                 try writer.appendGoogleTakeout(item: item)
             } onItemProcessed: {
                 processedRecords += 1
-                reportExportProgress(
-                    phase: .exporting,
-                    processed: processedRecords,
-                    total: totalRecords,
-                    start: 0.05,
-                    end: 0.98,
-                    progress: progress
-                )
+                if progressThrottle.shouldReport(processed: processedRecords, total: totalRecords) {
+                    reportExportProgress(
+                        phase: .exporting,
+                        processed: processedRecords,
+                        total: totalRecords,
+                        start: 0.05,
+                        end: 0.98,
+                        progress: progress
+                    )
+                }
             }
             try writer.finish()
         } catch {

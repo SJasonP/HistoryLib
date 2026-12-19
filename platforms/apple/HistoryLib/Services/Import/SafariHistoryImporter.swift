@@ -150,6 +150,7 @@ final class SafariHistoryImporter {
         var failures: [ImportFileFailure] = []
         var pendingRecords: [PendingImportRecord] = []
         var pendingBytes = 0
+        let recordDecoder = JSONDecoder()
 
         let totalFiles = max(files.count, 1)
         for (fileIndex, file) in files.enumerated() {
@@ -167,7 +168,7 @@ final class SafariHistoryImporter {
                 let browserName = metadata.browserName
                 let reader = try HistoryJSONArrayReader(url: file, arrayKey: "history")
                 while let recordData = try await reader.nextValue() {
-                    guard let record = try? JSONDecoder().decode(SafariHistoryExport.Record.self, from: recordData) else {
+                    guard let record = try? recordDecoder.decode(SafariHistoryExport.Record.self, from: recordData) else {
                         skippedRecordCount += 1
                         continue
                     }

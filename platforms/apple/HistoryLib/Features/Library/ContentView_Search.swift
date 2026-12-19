@@ -12,7 +12,8 @@ extension ContentView {
         searchLoadTask?.cancel()
         searchGeneration += 1
         searchResults.removeAll(keepingCapacity: true)
-        searchScanOffset = 0
+        rebuildCachedSearchGroups()
+        searchCursor = .start
         hasMoreSearchResults = isSearching
         // Reserve loading while debouncing so an appearing pagination sentinel
         // cannot start the new query at the old query's cursor.
@@ -28,7 +29,8 @@ extension ContentView {
         searchLoadTask?.cancel()
         searchGeneration += 1
         searchResults.removeAll(keepingCapacity: false)
-        searchScanOffset = 0
+        rebuildCachedSearchGroups()
+        searchCursor = .start
         isLoadingSearchResults = false
         hasMoreSearchResults = isSearching
         if isSearching { loadNextSearchPage() }
@@ -38,7 +40,7 @@ extension ContentView {
         guard isSearching, !isLoadingSearchResults, hasMoreSearchResults else { return }
         isLoadingSearchResults = true
         let filter = effectiveSearchFilter
-        let offset = searchScanOffset
+        let cursor = searchCursor
         let generation = searchGeneration
         searchLoadTask = Task { @MainActor in
             defer {
@@ -46,13 +48,16 @@ extension ContentView {
             }
             do {
                 let page = try await HistorySearchEngine.page(
-                    in: modelContext, filter: filter, offset: offset,
+                    in: modelContext, filter: filter, cursor: cursor,
                     scanLimit: searchScanChunkSize, targetMatches: searchPageSize
                 )
                 try Task.checkCancellation()
                 guard generation == searchGeneration, filter == effectiveSearchFilter else { return }
                 searchResults.append(contentsOf: page.records)
-                searchScanOffset = page.nextOffset
+                if !shouldShowDirectSearchResults {
+                    rebuildCachedSearchGroups()
+                }
+                searchCursor = page.nextCursor
                 hasMoreSearchResults = page.hasMore
             } catch is CancellationError {
                 return

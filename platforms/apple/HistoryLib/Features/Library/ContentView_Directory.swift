@@ -17,6 +17,7 @@ extension ContentView {
         isDirectoryLoading = true
         directoryCountsAreComplete = false
         directoryDayStarts.removeAll(keepingCapacity: false)
+        rebuildCachedDirectoryYearGroups()
         clearDayCaches()
 
         if preferCache, loadDirectoryFromCache() {
@@ -24,61 +25,41 @@ extension ContentView {
             return
         }
 
-        directoryBuildTask = Task { @MainActor in
-            var discoveredDaySet: Set<Date> = []
-            var discoveredDays: [Date] = []
-            var counts: [Date: Int] = [:]
-            var fetchOffset = 0
+        let scanner = DirectorySkeletonScanner(
+            modelContainer: modelContext.container,
+            calendar: calendar,
+            chunkSize: directoryScanChunkSize
+        )
 
+        directoryBuildTask = Task(priority: .userInitiated) {
             do {
-                while !Task.isCancelled {
-                    var descriptor = FetchDescriptor<Item>(
-                        sortBy: [SortDescriptor(\Item.visitedAt, order: .reverse)]
-                    )
-                    descriptor.fetchLimit = directoryScanChunkSize
-                    descriptor.fetchOffset = fetchOffset
-
-                    let batch = try modelContext.fetch(descriptor)
-                    if batch.isEmpty {
-                        break
-                    }
-
-                    for item in batch {
-                        let dayStart = calendar.startOfDay(for: item.visitedAt)
-                        if discoveredDaySet.insert(dayStart).inserted {
-                            discoveredDays.append(dayStart)
-                        }
-                        counts[dayStart, default: 0] += 1
-                    }
-
-                    if generation == directoryBuildGeneration {
-                        directoryDayStarts = discoveredDays
-                    }
-
-                    fetchOffset += batch.count
-                    if batch.count < directoryScanChunkSize {
-                        break
-                    }
-
-                    await Task.yield()
+                let counts = try await scanner.scanDayCounts()
+                await MainActor.run {
+                    guard generation == directoryBuildGeneration, !Task.isCancelled else { return }
+                    applyCompletedDirectoryCounts(counts)
                 }
-            } catch {
-                if !Task.isCancelled, generation == directoryBuildGeneration {
-                    deleteFeedbackMessage = String(localized: "Failed to load directory: \(error.localizedDescription)")
-                    showingDeleteFeedback = true
-                    isDirectoryLoading = false
-                }
+            } catch is CancellationError {
                 return
-            }
-
-            if generation == directoryBuildGeneration, !Task.isCancelled {
-                // Publish the full, exact counts and cache them for next launch.
-                dayItemCounts = counts
-                directoryCountsAreComplete = true
-                isDirectoryLoading = false
-                persistDirectoryCountCache(dayCounts: counts)
+            } catch {
+                await MainActor.run {
+                    if !Task.isCancelled, generation == directoryBuildGeneration {
+                        deleteFeedbackMessage = String(localized: "Failed to load directory: \(error.localizedDescription)")
+                        showingDeleteFeedback = true
+                        isDirectoryLoading = false
+                    }
+                }
             }
         }
+    }
+
+    func applyCompletedDirectoryCounts(_ counts: [Date: Int]) {
+        let sortedDays = counts.keys.sorted(by: >)
+        directoryDayStarts = sortedDays
+        dayItemCounts = counts
+        directoryCountsAreComplete = true
+        isDirectoryLoading = false
+        rebuildCachedDirectoryYearGroups()
+        persistDirectoryCountCache(dayCounts: counts)
     }
 
     /// Restores the directory skeleton and per-day counts from the on-device
@@ -111,6 +92,7 @@ extension ContentView {
         directoryDayStarts = days
         dayItemCounts = counts
         directoryCountsAreComplete = true
+        rebuildCachedDirectoryYearGroups()
         return true
     }
 
@@ -348,7 +330,53 @@ extension ContentView {
         case .day:
             expandedYears.formUnion(yearGroups.map(\.year))
             expandedMonths.formUnion(yearGroups.flatMap(\.monthGroups).map(\.monthStart))
-            expandedDays.formUnion(yearGroups.flatMap(\.monthGroups).flatMap(\.dayGroups).map(\.dayStart))
+            expandedDays.formUnion(yearGroups.flatMap(\.allDayStarts))
         }
+    }
+}
+
+private actor DirectorySkeletonScanner {
+    private let modelContainer: ModelContainer
+    private let calendar: Calendar
+    private let chunkSize: Int
+
+    init(modelContainer: ModelContainer, calendar: Calendar, chunkSize: Int) {
+        self.modelContainer = modelContainer
+        self.calendar = calendar
+        self.chunkSize = max(200, chunkSize)
+    }
+
+    func scanDayCounts() async throws -> [Date: Int] {
+        var counts: [Date: Int] = [:]
+        var cursor = HistoryKeysetCursor.start
+        var batchCount = 0
+        var context = ModelContext(modelContainer)
+
+        while !cursor.isExhausted {
+            try Task.checkCancellation()
+            let batch = try HistoryKeysetScanner.fetchNextBatch(
+                in: context,
+                cursor: &cursor,
+                ascending: false,
+                chunkSize: chunkSize,
+                propertiesToFetch: [\.visitedAt]
+            )
+            if batch.isEmpty {
+                break
+            }
+
+            for item in batch {
+                let dayStart = calendar.startOfDay(for: item.visitedAt)
+                counts[dayStart, default: 0] += 1
+            }
+
+            batchCount += 1
+            if batchCount.isMultiple(of: 4) {
+                context = ModelContext(modelContainer)
+            }
+            await Task.yield()
+        }
+
+        return counts
     }
 }

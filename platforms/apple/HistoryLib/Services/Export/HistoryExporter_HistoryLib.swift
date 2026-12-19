@@ -36,6 +36,7 @@ extension HistoryExporter {
         var dayStats: [String: TimeBucketStats] = [:]
 
         var processedRecords = 0
+        var progressThrottle = ExportProgressThrottle()
         try await enumerateAllItems(modelContext: modelContext) { item in
             let tsUsec = try recordTimeUsec(from: item)
             let record = try HLRecord(from: item, tsUsec: tsUsec)
@@ -87,14 +88,16 @@ extension HistoryExporter {
             }
         } onItemProcessed: {
             processedRecords += 1
-            reportExportProgress(
-                phase: .exporting,
-                processed: processedRecords,
-                total: totalRecords,
-                start: 0.05,
-                end: 0.86,
-                progress: progress
-            )
+            if progressThrottle.shouldReport(processed: processedRecords, total: totalRecords) {
+                reportExportProgress(
+                    phase: .exporting,
+                    processed: processedRecords,
+                    total: totalRecords,
+                    start: 0.05,
+                    end: 0.86,
+                    progress: progress
+                )
+            }
         }
 
         if !currentChunkRecords.isEmpty {
@@ -226,19 +229,36 @@ extension HistoryExporter {
         }
 
         var hasher = SHA256()
+        let flushThreshold = 64 * 1024
+        var writeBuffer = Data()
+        writeBuffer.reserveCapacity(flushThreshold)
+
         for record in records {
             var line = try encoder.encode(record)
             guard line.count <= HistoryTransferLimits.nativeRecordBytes else {
                 throw HistoryTransferError.resourceLimitExceeded
             }
             line.append(0x0A)
+            writeBuffer.append(line)
 
-            if #available(iOS 13.4, macOS 10.15.4, *) {
-                try fileHandle.write(contentsOf: line)
-            } else {
-                fileHandle.write(line)
+            if writeBuffer.count >= flushThreshold {
+                if #available(iOS 13.4, macOS 10.15.4, *) {
+                    try fileHandle.write(contentsOf: writeBuffer)
+                } else {
+                    fileHandle.write(writeBuffer)
+                }
+                hasher.update(data: writeBuffer)
+                writeBuffer.removeAll(keepingCapacity: true)
             }
-            hasher.update(data: line)
+        }
+
+        if !writeBuffer.isEmpty {
+            if #available(iOS 13.4, macOS 10.15.4, *) {
+                try fileHandle.write(contentsOf: writeBuffer)
+            } else {
+                fileHandle.write(writeBuffer)
+            }
+            hasher.update(data: writeBuffer)
         }
 
         let digest = hasher.finalize()

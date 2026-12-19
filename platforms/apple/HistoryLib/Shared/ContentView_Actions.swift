@@ -386,7 +386,7 @@ extension ContentView {
                 modelContext.delete(item)
                 try modelContext.save()
                 refreshSummaryStats()
-                generateAndPersistSummarySnapshot()
+                scheduleDebouncedSummarySnapshotRefresh()
                 persistDirectoryCountCacheFromStateIfComplete()
             } catch {
                 rollbackOptimisticSingleDelete(item, dayStart: dayStart, dayWasRemoved: removedDayFromDirectory)
@@ -406,6 +406,9 @@ extension ContentView {
         }
 
         searchResults.removeAll { $0.persistentModelID == item.persistentModelID }
+        if isSearching, !shouldShowDirectSearchResults {
+            rebuildCachedSearchGroups()
+        }
 
         if let count = dayItemCounts[dayStart] {
             let newCount = max(0, count - 1)
@@ -414,6 +417,7 @@ extension ContentView {
             if newCount == 0 {
                 removedDayFromDirectory = directoryDayStarts.contains(dayStart)
                 directoryDayStarts.removeAll { $0 == dayStart }
+                rebuildCachedDirectoryYearGroups()
                 dayLoadedItems[dayStart] = []
                 dayItemOffsets[dayStart] = 0
                 dayHasMoreItems[dayStart] = false
@@ -440,6 +444,7 @@ extension ContentView {
         if dayWasRemoved && !directoryDayStarts.contains(dayStart) {
             directoryDayStarts.append(dayStart)
             directoryDayStarts.sort(by: >)
+            rebuildCachedDirectoryYearGroups()
         }
 
         totalRecordCount += 1
@@ -470,6 +475,9 @@ extension ContentView {
 
         searchResults.append(item)
         searchResults.sort { $0.visitedAt > $1.visitedAt }
+        if !shouldShowDirectSearchResults {
+            rebuildCachedSearchGroups()
+        }
     }
 
     func matchesSearchQuery(_ item: Item, query: String) -> Bool {
@@ -548,9 +556,10 @@ extension ContentView {
         searchLoadTask?.cancel()
         searchGeneration += 1
         searchResults.removeAll(keepingCapacity: false)
+        rebuildCachedSearchGroups()
         isLoadingSearchResults = false
         hasMoreSearchResults = isSearching
-        searchScanOffset = 0
+        searchCursor = .start
         clearDayCaches()
         directoryBuildTask?.cancel()
         directoryBuildGeneration += 1

@@ -43,11 +43,7 @@ extension ContentView {
     }
 
     var visibleDayKeys: [Date] {
-        yearGroups.flatMap { year in
-            year.monthGroups.flatMap { month in
-                month.dayGroups.map(\.dayStart)
-            }
-        }
+        activeDayStarts
     }
 
     var isSearching: Bool {
@@ -82,7 +78,34 @@ extension ContentView {
     }
 
     var groupedSearchDayItems: [Date: [Item]] {
-        guard isSearching, !shouldShowDirectSearchResults else { return [:] }
+        cachedGroupedSearchDayItems
+    }
+
+    var activeDayStarts: [Date] {
+        if isSearching, !shouldShowDirectSearchResults {
+            return cachedSearchDayStarts
+        }
+        return directoryDayStarts
+    }
+
+    var yearGroups: [HistoryYearGroup] {
+        if isSearching, !shouldShowDirectSearchResults {
+            return cachedSearchYearGroups
+        }
+        return cachedDirectoryYearGroups
+    }
+
+    func rebuildCachedDirectoryYearGroups() {
+        cachedDirectoryYearGroups = buildYearGroups(from: directoryDayStarts)
+    }
+
+    func rebuildCachedSearchGroups() {
+        guard isSearching, !shouldShowDirectSearchResults, !searchResults.isEmpty else {
+            cachedGroupedSearchDayItems = [:]
+            cachedSearchDayStarts = []
+            cachedSearchYearGroups = []
+            return
+        }
 
         var grouped = Dictionary(grouping: searchResults) { item in
             calendar.startOfDay(for: item.visitedAt)
@@ -90,18 +113,14 @@ extension ContentView {
         for key in grouped.keys {
             grouped[key]?.sort { $0.visitedAt > $1.visitedAt }
         }
-        return grouped
+        let sortedDays = grouped.keys.sorted(by: >)
+        cachedGroupedSearchDayItems = grouped
+        cachedSearchDayStarts = sortedDays
+        cachedSearchYearGroups = buildYearGroups(from: sortedDays)
     }
 
-    var activeDayStarts: [Date] {
-        if isSearching, !shouldShowDirectSearchResults {
-            return groupedSearchDayItems.keys.sorted(by: >)
-        }
-        return directoryDayStarts
-    }
-
-    var yearGroups: [HistoryYearGroup] {
-        let dayGroups = activeDayStarts.map { dayStart in
+    private func buildYearGroups(from dayStarts: [Date]) -> [HistoryYearGroup] {
+        let dayGroups = dayStarts.map { dayStart in
             HistoryDayGroup(
                 dayStart: dayStart,
                 title: dayHeaderTitle(for: dayStart)

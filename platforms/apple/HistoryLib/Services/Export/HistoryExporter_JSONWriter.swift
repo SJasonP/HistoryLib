@@ -4,6 +4,8 @@ final class JSONHistoryFileWriter {
     private let fileHandle: FileHandle
     private let encoder = JSONEncoder()
     private let format: HistoryExportFormat
+    private var writeBuffer = Data()
+    private let flushThreshold = 64 * 1024
     private var hasWrittenRecord = false
     private var isFinished = false
 
@@ -11,36 +13,45 @@ final class JSONHistoryFileWriter {
         FileManager.default.createFile(atPath: fileURL.path, contents: nil)
         fileHandle = try FileHandle(forWritingTo: fileURL)
         self.format = format
-        try write(headerData(format: format, exportTime: exportTime))
+        writeBuffer.reserveCapacity(flushThreshold)
+        writeBuffer.append(headerData(format: format, exportTime: exportTime))
     }
 
     func appendSafari(item: Item) throws {
         guard format == .safari, !isFinished else { return }
 
         if hasWrittenRecord {
-            try write(Data(",".utf8))
+            writeBuffer.append(0x2C)
         }
 
         let record = try SafariExportRecord(from: item)
-        try write(try encoder.encode(record))
+        writeBuffer.append(try encoder.encode(record))
         hasWrittenRecord = true
+        if writeBuffer.count >= flushThreshold {
+            try flushBuffer()
+        }
     }
 
     func appendGoogleTakeout(item: Item) throws {
         guard format == .googleTakeout, !isFinished else { return }
 
         if hasWrittenRecord {
-            try write(Data(",".utf8))
+            writeBuffer.append(0x2C)
         }
 
         let record = try GoogleTakeoutExportRecord(from: item)
-        try write(try encoder.encode(record))
+        writeBuffer.append(try encoder.encode(record))
         hasWrittenRecord = true
+        if writeBuffer.count >= flushThreshold {
+            try flushBuffer()
+        }
     }
 
     func finish() throws {
         guard !isFinished else { return }
-        try write(Data("]}".utf8))
+        writeBuffer.append(0x5D)
+        writeBuffer.append(0x7D)
+        try flushBuffer()
         try fileHandle.close()
         isFinished = true
     }
@@ -49,6 +60,12 @@ final class JSONHistoryFileWriter {
         if !isFinished {
             try? fileHandle.close()
         }
+    }
+
+    private func flushBuffer() throws {
+        guard !writeBuffer.isEmpty else { return }
+        try write(writeBuffer)
+        writeBuffer.removeAll(keepingCapacity: true)
     }
 
     private func write(_ data: Data) throws {

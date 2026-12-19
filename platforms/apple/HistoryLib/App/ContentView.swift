@@ -133,11 +133,15 @@ struct ContentView: View {
     @State var searchResults: [Item] = []
     @State var hasMoreSearchResults = false
     @State var isLoadingSearchResults = false
-    @State var searchScanOffset = 0
+    @State var searchCursor = HistoryKeysetCursor.start
     @State var searchReloadTask: Task<Void, Never>?
     @State var searchLoadTask: Task<Void, Never>?
 
     @State var directoryDayStarts: [Date] = []
+    @State var cachedGroupedSearchDayItems: [Date: [Item]] = [:]
+    @State var cachedSearchDayStarts: [Date] = []
+    @State var cachedDirectoryYearGroups: [HistoryYearGroup] = []
+    @State var cachedSearchYearGroups: [HistoryYearGroup] = []
     @State var isDirectoryLoading = false
     @State var directoryBuildTask: Task<Void, Never>?
     @State var directoryBuildGeneration = 0
@@ -159,6 +163,7 @@ struct ContentView: View {
     @State var latestSummarySnapshot: SummarySnapshot?
     @State var summaryGenerationToken = 0
     @State var summaryGenerationTask: Task<Void, Never>?
+    @State var debouncedSummaryTask: Task<Void, Never>?
     @State var showingStorageModeAlert = false
     @State var showingCopyFeedback = false
     @State var copyFeedbackTask: Task<Void, Never>?
@@ -270,15 +275,18 @@ struct ContentView: View {
                 applyDefaultExpansion(reset: true)
                 refreshSummaryStats()
                 loadLatestSummarySnapshot()
-                if totalRecordCount > 0,
-                   latestSummarySnapshot == nil
-                    || latestSummarySnapshot?.totalRecords != totalRecordCount
-                    || latestSummarySnapshot?.generatedBuildVersion != Self.currentBuildVersion
-                    || latestSummarySnapshot?.activeDays == 0
-                    || latestSummarySnapshot?.browserBreakdown.isEmpty == true {
-                    generateAndPersistSummarySnapshot()
+                let needsSummary = totalRecordCount > 0
+                    && (latestSummarySnapshot == nil
+                        || latestSummarySnapshot?.totalRecords != totalRecordCount
+                        || latestSummarySnapshot?.generatedBuildVersion != Self.currentBuildVersion
+                        || latestSummarySnapshot?.activeDays == 0
+                        || latestSummarySnapshot?.browserBreakdown.isEmpty == true)
+                let loadedDirectoryFromCache = loadDirectoryFromCache()
+                if needsSummary {
+                    generateAndPersistSummarySnapshot(alsoUpdateDirectory: !loadedDirectoryFromCache)
+                } else if !loadedDirectoryFromCache {
+                    rebuildDirectorySkeleton(preferCache: false)
                 }
-                rebuildDirectorySkeleton(preferCache: true)
                 resetSearchPaginationAndMaybeReload()
                 if !canMutateHistoryData {
                     showingStorageModeAlert = true
@@ -288,8 +296,11 @@ struct ContentView: View {
                 scheduleBackgroundDedupIfNeeded(reason: "app launch")
                 consumeSearchRequest()
             }
-            .onChange(of: visibleDayKeys) { _, _ in
+            .onChange(of: activeDayStarts) { _, _ in
                 applyDefaultExpansion(reset: false)
+            }
+            .onChange(of: showDirectSearchResultsOnIPhone) { _, _ in
+                rebuildCachedSearchGroups()
             }
             .onChange(of: defaultExpandLevelRaw) { _, _ in
                 applyDefaultExpansion(reset: true)
@@ -343,6 +354,7 @@ struct ContentView: View {
             }
             .onDisappear {
                 summaryGenerationTask?.cancel()
+                debouncedSummaryTask?.cancel()
                 directoryBuildTask?.cancel()
                 importTask?.cancel()
                 if !isImporting {

@@ -30,7 +30,6 @@ actor HistoryDuplicateCleaner {
         modelContainer: ModelContainer,
         dedupOptions: ImportDedupOptions = ImportDedupOptions()
     ) async throws -> HistoryDuplicateCleanupReport {
-        let modelContext = ModelContext(modelContainer)
         let toleranceSeconds: Int64 = dedupOptions.enableNearDuplicateTolerance
             ? max(0, dedupOptions.nearDuplicateToleranceSeconds)
             : 0
@@ -38,20 +37,22 @@ actor HistoryDuplicateCleaner {
         var duplicateIDs: [PersistentIdentifier] = []
         var mergeVisitsByKeptID: [PersistentIdentifier: Int] = [:]
         var keptByKey: [String: KeptRecord] = [:]
-        var scanOffset = 0
+        var cursor = HistoryKeysetCursor.start
+        var batchCount = 0
         var scannedCount = 0
         var sinceLastPrune = 0
+        var readContext = ModelContext(modelContainer)
 
-        while true {
+        while !cursor.isExhausted {
             try Task.checkCancellation()
 
-            var descriptor = FetchDescriptor<Item>(
-                sortBy: [SortDescriptor(\Item.visitedAt, order: .forward)]
+            let batch = try HistoryKeysetScanner.fetchNextBatch(
+                in: readContext,
+                cursor: &cursor,
+                ascending: true,
+                chunkSize: fetchBatchSize,
+                propertiesToFetch: [\.visitedAt, \.url, \.sourceBrowser, \.visitCount]
             )
-            descriptor.fetchOffset = scanOffset
-            descriptor.fetchLimit = fetchBatchSize
-
-            let batch = try modelContext.fetch(descriptor)
             if batch.isEmpty {
                 break
             }
@@ -86,15 +87,21 @@ actor HistoryDuplicateCleaner {
                 }
             }
 
-            scanOffset += batch.count
-            if batch.count < fetchBatchSize {
-                break
+            batchCount += 1
+            if batchCount.isMultiple(of: 4) {
+                readContext = ModelContext(modelContainer)
             }
         }
 
+        if duplicateIDs.isEmpty && mergeVisitsByKeptID.isEmpty {
+            return HistoryDuplicateCleanupReport(scannedCount: scannedCount, removedCount: 0)
+        }
+
+        let writeContext = ModelContext(modelContainer)
+
         // Merge the accumulated visit counts into the kept records.
         for (keptID, addedVisits) in mergeVisitsByKeptID {
-            if let kept = modelContext.model(for: keptID) as? Item {
+            if let kept = writeContext.model(for: keptID) as? Item {
                 kept.visitCount = HistoryVisitCount.adding(max(1, kept.visitCount), addedVisits)
             }
         }
@@ -105,23 +112,23 @@ actor HistoryDuplicateCleaner {
             var changed = false
 
             for id in chunk {
-                if let model = modelContext.model(for: id) as? Item {
-                    modelContext.delete(model)
+                if let model = writeContext.model(for: id) as? Item {
+                    writeContext.delete(model)
                     removedCount += 1
                     changed = true
                 }
             }
 
             if changed {
-                try modelContext.save()
+                try writeContext.save()
             }
 
             await Task.yield()
         }
 
         // Persist any merged visit counts that the delete loop did not already save.
-        if modelContext.hasChanges {
-            try modelContext.save()
+        if writeContext.hasChanges {
+            try writeContext.save()
         }
 
         return HistoryDuplicateCleanupReport(

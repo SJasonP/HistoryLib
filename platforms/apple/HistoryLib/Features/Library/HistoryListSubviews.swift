@@ -43,7 +43,7 @@ struct HistoryMonthNavigationList: View {
                         Text(monthGroup.title)
                             .font(.headline)
                         Spacer()
-                        let count = groupCountLabel(for: monthGroup.dayGroups.map(\.dayStart))
+                        let count = groupCountLabel(for: monthGroup.dayStarts)
                         Text(count)
                             .foregroundStyle(.secondary)
                             .accessibilityLabel(

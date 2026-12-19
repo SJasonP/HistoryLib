@@ -48,16 +48,42 @@ extension ContentView {
             try? await Task.sleep(nanoseconds: 150_000_000)
             guard !Task.isCancelled else { return }
             refreshSummaryStats()
-            rebuildDirectorySkeleton()
             resetSearchPaginationAndMaybeReload()
-            generateAndPersistSummarySnapshot()
+            if totalRecordCount == 0 {
+                applyCompletedDirectoryCounts([:])
+                generateAndPersistSummarySnapshot(alsoUpdateDirectory: false)
+            } else {
+                generateAndPersistSummarySnapshot(alsoUpdateDirectory: true)
+            }
         }
     }
 
-    func generateAndPersistSummarySnapshot() {
+    func scheduleDebouncedSummarySnapshotRefresh(delayNanoseconds: UInt64 = 1_500_000_000) {
+        debouncedSummaryTask?.cancel()
+        debouncedSummaryTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: delayNanoseconds)
+            guard !Task.isCancelled else { return }
+            generateAndPersistSummarySnapshot(alsoUpdateDirectory: false)
+        }
+    }
+
+    func generateAndPersistSummarySnapshot(alsoUpdateDirectory: Bool = false) {
+        debouncedSummaryTask?.cancel()
         summaryGenerationToken += 1
         let token = summaryGenerationToken
         summaryGenerationTask?.cancel()
+
+        let directoryGeneration: Int?
+        if alsoUpdateDirectory {
+            directoryBuildTask?.cancel()
+            directoryBuildGeneration += 1
+            directoryGeneration = directoryBuildGeneration
+            isDirectoryLoading = true
+            directoryCountsAreComplete = false
+            clearDayCaches()
+        } else {
+            directoryGeneration = nil
+        }
 
         let generator = SummarySnapshotGenerator(
             modelContainer: modelContext.container,
@@ -94,6 +120,10 @@ extension ContentView {
                     // Update UI immediately with the latest computed summary.
                     latestSummarySnapshot = snapshot
 
+                    if let directoryGeneration, directoryGeneration == directoryBuildGeneration {
+                        applyCompletedDirectoryCounts(computed.dayCounts)
+                    }
+
                     do {
                         // Older devices may still use another build's summary.
                         // Replace only our build's derived snapshots.
@@ -118,6 +148,13 @@ extension ContentView {
             } catch is CancellationError {
                 return
             } catch {
+                if let directoryGeneration {
+                    await MainActor.run {
+                        if directoryGeneration == directoryBuildGeneration {
+                            isDirectoryLoading = false
+                        }
+                    }
+                }
                 // Keep the app responsive even if summary generation fails.
             }
         }
@@ -128,7 +165,7 @@ extension ContentView {
     }
 }
 
-private struct SummarySnapshotComputation: Sendable {
+struct SummarySnapshotComputation: Sendable {
     let totalRecords: Int
     let averagePerDay: Double
     let averagePerMonth: Double
@@ -142,9 +179,10 @@ private struct SummarySnapshotComputation: Sendable {
     let topSites: [SummaryTopSite]
     let browserBreakdown: [SummaryBrowser]
     let monthlyTrend: [SummaryMonth]
+    let dayCounts: [Date: Int]
 }
 
-private actor SummarySnapshotGenerator {
+actor SummarySnapshotGenerator {
     private let modelContainer: ModelContainer
     private let calendar: Calendar
     private let fetchChunkSize: Int
@@ -156,28 +194,28 @@ private actor SummarySnapshotGenerator {
     }
 
     func build() async throws -> SummarySnapshotComputation {
-        let context = ModelContext(modelContainer)
+        var context = ModelContext(modelContainer)
         var totalRecords = 0
         var earliestVisitedAt: Date?
         var latestVisitedAt: Date?
         var hostVisitCount: [String: Int] = [:]
         var browserVisitCount: [String: Int] = [:]
-        var activeDayKeys: Set<Date> = []
-        var monthlyVisitCount: [String: Int] = [:]
+        var dayCounts: [Date: Int] = [:]
+        var monthlyVisitCount: [Int: Int] = [:]
         var totalVisits = 0
-        var fetchOffset = 0
-        var scannedRecords = 0
+        var cursor = HistoryKeysetCursor.start
+        var batchCount = 0
 
-        while true {
+        while !cursor.isExhausted {
             try Task.checkCancellation()
 
-            var descriptor = FetchDescriptor<Item>(
-                sortBy: [SortDescriptor(\Item.visitedAt, order: .reverse)]
+            let batch = try HistoryKeysetScanner.fetchNextBatch(
+                in: context,
+                cursor: &cursor,
+                ascending: false,
+                chunkSize: fetchChunkSize,
+                propertiesToFetch: [\.visitedAt, \.url, \.visitCount, \.sourceBrowser]
             )
-            descriptor.fetchLimit = fetchChunkSize
-            descriptor.fetchOffset = fetchOffset
-
-            let batch = try context.fetch(descriptor)
             if batch.isEmpty {
                 break
             }
@@ -185,40 +223,38 @@ private actor SummarySnapshotGenerator {
             totalRecords += batch.count
 
             for item in batch {
+                let visitedAt = item.visitedAt
                 if let earliest = earliestVisitedAt {
-                    if item.visitedAt < earliest {
-                        earliestVisitedAt = item.visitedAt
+                    if visitedAt < earliest {
+                        earliestVisitedAt = visitedAt
                     }
                 } else {
-                    earliestVisitedAt = item.visitedAt
+                    earliestVisitedAt = visitedAt
                 }
                 if let latest = latestVisitedAt {
-                    if item.visitedAt > latest {
-                        latestVisitedAt = item.visitedAt
+                    if visitedAt > latest {
+                        latestVisitedAt = visitedAt
                     }
                 } else {
-                    latestVisitedAt = item.visitedAt
+                    latestVisitedAt = visitedAt
                 }
 
-                let hostKey = Self.hostKey(from: item.url)
                 let visits = max(item.visitCount, 1)
                 totalVisits += visits
-                if hostKey != "(unknown)" {
+                if let hostKey = FastURLHost.extractLowercasedHost(from: item.url) {
                     hostVisitCount[hostKey, default: 0] += visits
                 }
                 browserVisitCount[item.sourceBrowser, default: 0] += visits
-                activeDayKeys.insert(calendar.startOfDay(for: item.visitedAt))
-                monthlyVisitCount[Self.monthKey(from: item.visitedAt, calendar: calendar), default: 0] += visits
+                dayCounts[calendar.startOfDay(for: visitedAt), default: 0] += 1
+                let monthKey = Self.monthKey(from: visitedAt, calendar: calendar)
+                monthlyVisitCount[monthKey, default: 0] += visits
             }
 
-            fetchOffset += batch.count
-            scannedRecords += batch.count
-            if batch.count < fetchChunkSize {
-                break
+            batchCount += 1
+            if batchCount.isMultiple(of: 4) {
+                context = ModelContext(modelContainer)
             }
-
-            if scannedRecords >= fetchChunkSize * 2 {
-                scannedRecords = 0
+            if batchCount.isMultiple(of: 2) {
                 await Task.yield()
             }
         }
@@ -238,43 +274,40 @@ private actor SummarySnapshotGenerator {
             .map { SummaryBrowser(browser: $0.key, visits: $0.value) }
         let monthlyTrend = monthlyVisitCount
             .sorted { $0.key < $1.key }
-            .map { SummaryMonth(month: $0.key, visits: $0.value) }
+            .map { key, visits in
+                let year = key / 100
+                let month = key % 100
+                return SummaryMonth(month: String(format: "%04d-%02d", year, month), visits: visits)
+            }
 
         let daySpan = Self.daySpanCount(from: earliestVisitedAt, to: latestVisitedAt, calendar: calendar)
         let monthSpan = Self.monthSpanCount(from: earliestVisitedAt, to: latestVisitedAt, calendar: calendar)
         let yearSpan = Self.yearSpanCount(from: earliestVisitedAt, to: latestVisitedAt, calendar: calendar)
 
-        let currentTotalRecords = (try? context.fetchCount(FetchDescriptor<Item>())) ?? totalRecords
+        let countContext = ModelContext(modelContainer)
+        let currentTotalRecords = (try? countContext.fetchCount(FetchDescriptor<Item>())) ?? totalRecords
 
         return SummarySnapshotComputation(
             totalRecords: currentTotalRecords,
             averagePerDay: Self.average(currentTotalRecords, over: daySpan),
             averagePerMonth: Self.average(currentTotalRecords, over: monthSpan),
             averagePerYear: Self.average(currentTotalRecords, over: yearSpan),
-            averagePerActiveDay: Self.average(currentTotalRecords, over: activeDayKeys.count),
-            activeDays: activeDayKeys.count,
+            averagePerActiveDay: Self.average(currentTotalRecords, over: dayCounts.count),
+            activeDays: dayCounts.count,
             totalVisits: totalVisits,
             uniqueDomains: hostVisitCount.count,
             oldestVisitedAt: earliestVisitedAt,
             newestVisitedAt: latestVisitedAt,
             topSites: topSites,
             browserBreakdown: browserBreakdown,
-            monthlyTrend: monthlyTrend
+            monthlyTrend: monthlyTrend,
+            dayCounts: dayCounts
         )
     }
 
-    private static func hostKey(from rawURL: String) -> String {
-        if let url = URL(string: rawURL),
-           let host = url.host?.trimmingCharacters(in: .whitespacesAndNewlines),
-           !host.isEmpty {
-            return host.lowercased()
-        }
-        return "(unknown)"
-    }
-
-    private static func monthKey(from date: Date, calendar: Calendar) -> String {
+    private static func monthKey(from date: Date, calendar: Calendar) -> Int {
         let components = calendar.dateComponents([.year, .month], from: date)
-        return String(format: "%04d-%02d", components.year ?? 0, components.month ?? 0)
+        return (components.year ?? 0) * 100 + (components.month ?? 0)
     }
 
     private static func average(_ total: Int, over bucketCount: Int) -> Double {

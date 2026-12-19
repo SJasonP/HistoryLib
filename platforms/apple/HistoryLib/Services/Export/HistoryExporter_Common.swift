@@ -2,22 +2,47 @@ import Foundation
 import SwiftData
 
 extension HistoryExporter {
+    struct ExportProgressThrottle {
+        private let stepSize: Int
+        private let minInterval: Duration
+        private var lastReportedCount = 0
+        private var lastReportedInstant: ContinuousClock.Instant
+
+        init(stepSize: Int = 250, minInterval: Duration = .milliseconds(80)) {
+            self.stepSize = max(1, stepSize)
+            self.minInterval = minInterval
+            self.lastReportedInstant = ContinuousClock.now - .seconds(1)
+        }
+
+        mutating func shouldReport(processed: Int, total: Int) -> Bool {
+            let now = ContinuousClock.now
+            if processed <= 1
+                || (total > 0 && processed >= total)
+                || (processed - lastReportedCount >= stepSize)
+                || (now - lastReportedInstant >= minInterval) {
+                lastReportedCount = processed
+                lastReportedInstant = now
+                return true
+            }
+            return false
+        }
+    }
+
     func enumerateAllItems(
         modelContext: ModelContext,
         handler: (Item) throws -> Void,
         onItemProcessed: (() -> Void)? = nil
     ) async throws {
-        var fetchOffset = 0
+        var cursor = HistoryKeysetCursor.start
 
-        while true {
+        while !cursor.isExhausted {
             try Task.checkCancellation()
-            var descriptor = FetchDescriptor<Item>(
-                sortBy: [SortDescriptor(\Item.visitedAt, order: .forward)]
+            let batch = try HistoryKeysetScanner.fetchNextBatch(
+                in: modelContext,
+                cursor: &cursor,
+                ascending: true,
+                chunkSize: fetchChunkSize
             )
-            descriptor.fetchLimit = fetchChunkSize
-            descriptor.fetchOffset = fetchOffset
-
-            let batch = try modelContext.fetch(descriptor)
             if batch.isEmpty {
                 break
             }
@@ -29,11 +54,6 @@ extension HistoryExporter {
                     try Task.checkCancellation()
                     await Task.yield()
                 }
-            }
-
-            fetchOffset += batch.count
-            if batch.count < fetchChunkSize {
-                break
             }
         }
     }

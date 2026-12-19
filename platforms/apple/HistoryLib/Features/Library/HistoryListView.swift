@@ -18,15 +18,30 @@ struct HistoryMonthGroup: Identifiable {
     let monthStart: Date
     let title: String
     let dayGroups: [HistoryDayGroup]
+    let dayStarts: [Date]
+
+    init(monthStart: Date, title: String, dayGroups: [HistoryDayGroup]) {
+        self.monthStart = monthStart
+        self.title = title
+        self.dayGroups = dayGroups
+        self.dayStarts = dayGroups.map(\.dayStart)
+    }
 
     var id: HistoryMonthID { HistoryMonthID(value: monthStart) }
-    var dayStarts: [Date] { dayGroups.map(\.dayStart) }
 }
 
 struct HistoryYearGroup: Identifiable {
     let year: Int
     let title: String
     let monthGroups: [HistoryMonthGroup]
+    let allDayStarts: [Date]
+
+    init(year: Int, title: String, monthGroups: [HistoryMonthGroup]) {
+        self.year = year
+        self.title = title
+        self.monthGroups = monthGroups
+        self.allDayStarts = monthGroups.flatMap(\.dayStarts)
+    }
 
     var id: Int { year }
 }
@@ -45,7 +60,7 @@ enum HistoryHierarchyExpansion {
         months: inout Set<Date>,
         days: inout Set<Date>
     ) -> [Date] {
-        let descendantDays = yearGroup.monthGroups.flatMap(\.dayStarts)
+        let descendantDays = yearGroup.allDayStarts
         years.remove(yearGroup.year)
         months.subtract(yearGroup.monthGroups.map(\.monthStart))
         days.subtract(descendantDays)
@@ -179,7 +194,7 @@ struct HistoryListView: View {
                 hierarchyRow(
                     title: yearGroup.title,
                     count: groupCountLabel(
-                        for: yearGroup.monthGroups.flatMap(\.dayStarts)
+                        for: yearGroup.allDayStarts
                     ),
                     level: 0,
                     isExpanded: expandedYears.contains(yearGroup.year)
@@ -361,7 +376,7 @@ struct HistoryListView: View {
                         Text(yearGroup.title)
                             .font(.headline)
                         Spacer()
-                        let count = groupCountLabel(for: yearGroup.monthGroups.flatMap(\.dayGroups).map(\.dayStart))
+                        let count = groupCountLabel(for: yearGroup.allDayStarts)
                         Text(count)
                             .foregroundStyle(.secondary)
                             .accessibilityLabel(
