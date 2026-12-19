@@ -3,6 +3,27 @@
 All notable changes to HistoryLib are documented here. This project adheres to
 [Keep a Changelog](https://keepachangelog.com/) and uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-19
+
+### Changed
+
+- Replaced `fetchOffset`-based scans across Apple directory building, summary
+  generation, duplicate cleanup, exports, and search pagination with keyset
+  cursor pagination and `propertiesToFetch` to avoid quadratic scan overhead and
+  bound memory growth on large libraries.
+- Pushed date ranges, browser, domain, and initial keywords down into SQLite
+  `#Predicate` queries during Apple search while retaining exact post-filtering.
+- Added 64 KB buffered file writes and throttled progress callbacks for Apple
+  Safari, Google Takeout, and HistoryLib `.hlz` exports, plus `JSONDecoder` reuse
+  during Safari and Chrome imports.
+- Added an in-memory decoded thumbnail cache for Apple favicons, compiled HTML
+  parsing regular expressions once, and moved thumbnail decoding off the main
+  actor.
+- Cached SwiftUI directory and grouped-search structures and precomputed group
+  day-start lists to eliminate redundant recomputations during UI updates.
+- Merged post-mutation directory and summary rebuilds into a single background
+  pass and debounced summary snapshot refreshes after single-record deletes.
+
 ## [1.4] - 2026-11-16
 
 This release ships only for Apple platforms (iOS and macOS). Android and

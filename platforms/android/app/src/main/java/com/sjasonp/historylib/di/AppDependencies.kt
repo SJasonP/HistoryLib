@@ -35,9 +35,9 @@ class AppDependencies(context: Context) : HistoryLibDependencies {
 
     private fun appVersion(): String {
         return try {
-            appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName ?: "1.4"
+            appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName ?: "1.4.1"
         } catch (_: Exception) {
-            "1.4"
+            "1.4.1"
         }
     }
 }
