@@ -4,11 +4,19 @@ import Charts
 struct SummaryView: View {
     let snapshot: SummarySnapshot?
     var onSearchHost: (String) -> Void = { _ in }
+    var onCopyURL: (String) -> Void = { _ in }
 
     var body: some View {
         Group {
             if let snapshot {
                 List {
+                    if HistoryReviewFeatureFlags.anyReviewFeatureEnabled {
+                        SummaryReviewHeaderSection(
+                            refreshKey: "\(snapshot.totalRecords)-\(snapshot.generatedAt.timeIntervalSince1970)",
+                            onCopyURL: onCopyURL
+                        )
+                    }
+
                     Section {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
                             summaryMetric("Saved Records", value: snapshot.totalRecords.formatted())

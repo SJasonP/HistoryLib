@@ -1,0 +1,287 @@
+import SwiftUI
+
+struct ThisDayInHistoryBannerCard: View {
+    let snapshot: ThisDayInHistorySnapshot
+    let showSiteIcons: Bool
+
+    var body: some View {
+        HStack(spacing: 14) {
+            VStack(spacing: 2) {
+                Text(snapshot.referenceDate, format: .dateTime.month(.abbreviated))
+                    .font(.caption2.weight(.bold))
+                    .textCase(.uppercase)
+                    .foregroundStyle(.orange)
+                Text(snapshot.referenceDate, format: .dateTime.day())
+                    .font(.title2.bold())
+                    .monospacedDigit()
+                    .foregroundStyle(.primary)
+            }
+            .frame(width: 50, height: 50)
+            .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("This Day in History")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+
+                Text("\(snapshot.yearCount) earlier years · \(snapshot.totalRecords) records")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+
+                if !snapshot.previewURLs.isEmpty {
+                    HStack(spacing: -6) {
+                        ForEach(Array(snapshot.previewURLs.prefix(4).enumerated()), id: \.offset) { _, urlString in
+                            let host = FastURLHost.extractLowercasedHost(from: urlString) ?? ""
+                            ReviewFaviconBadge(
+                                urlString: urlString,
+                                host: host,
+                                size: 22,
+                                cornerRadius: 6,
+                                showSiteIcons: showSiteIcons,
+                                darkSurface: false
+                            )
+                        }
+                    }
+                    .padding(.top, 2)
+                }
+            }
+
+            Spacer(minLength: 4)
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
+        .background(
+            LinearGradient(
+                colors: [Color.orange.opacity(0.14), Color.yellow.opacity(0.06)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ),
+            in: RoundedRectangle(cornerRadius: 20, style: .continuous)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(Color.orange.opacity(0.24), lineWidth: 1)
+        )
+    }
+}
+
+struct ThisDayInHistoryView: View {
+    @Environment(\.openURL) private var openURL
+    @AppStorage("show_site_icons") private var showSiteIcons = true
+    @AppStorage("show_history_time") private var showHistoryTime = true
+
+    let snapshot: ThisDayInHistorySnapshot
+    var onCopyURL: (String) -> Void = { _ in }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                headerHero
+
+                if snapshot.isEmpty {
+                    ContentUnavailableView(
+                        "No Memories for This Day",
+                        systemImage: "clock.arrow.trianglehead.counterclockwise.rotate.90",
+                        description: Text("There are no saved records from this calendar date in earlier years.")
+                    )
+                    .padding(.top, 40)
+                } else {
+                    VStack(alignment: .leading, spacing: 24) {
+                        ForEach(snapshot.sections) { section in
+                            timelineYearSection(section)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 16)
+            .frame(maxWidth: 760, alignment: .leading)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationTitle("This Day in History")
+#if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+#endif
+    }
+
+    private var headerHero: some View {
+        HStack(spacing: 16) {
+            VStack(spacing: 2) {
+                Text(snapshot.referenceDate, format: .dateTime.month(.abbreviated))
+                    .font(.caption.weight(.bold))
+                    .textCase(.uppercase)
+                    .foregroundStyle(.orange)
+                Text(snapshot.referenceDate, format: .dateTime.day())
+                    .font(.system(size: 32, weight: .heavy, design: .rounded))
+                    .monospacedDigit()
+            }
+            .frame(width: 66, height: 66)
+            .background(Color.orange.opacity(0.16), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(snapshot.referenceDate, format: .dateTime.month(.wide).day())
+                    .font(.title2.bold())
+                Text("\(snapshot.yearCount) earlier years · \(snapshot.totalRecords) saved records · \(snapshot.totalVisits) visits")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            Spacer()
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(Color.orange.opacity(0.22), lineWidth: 1)
+        )
+    }
+
+    private func timelineYearSection(_ section: ThisDayYearSection) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            // Vertical timeline rail
+            VStack(spacing: 6) {
+                Circle()
+                    .fill(Color.orange)
+                    .frame(width: 12, height: 12)
+                    .overlay(
+                        Circle()
+                            .stroke(Color.orange.opacity(0.28), lineWidth: 5)
+                    )
+                    .padding(.top, 5)
+
+                Rectangle()
+                    .fill(Color.orange.opacity(0.22))
+                    .frame(width: 2)
+                    .frame(maxHeight: .infinity)
+            }
+            .frame(width: 16)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(yearsAgoTitle(yearsAgo: section.yearsAgo, year: section.year))
+                        .font(.headline)
+                    Spacer()
+                    Text("\(section.records.count) records")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+
+                VStack(spacing: 8) {
+                    ForEach(section.records) { record in
+                        timelineRecordRow(record)
+                    }
+                }
+            }
+        }
+    }
+
+    private func timelineRecordRow(_ record: ThisDayRecord) -> some View {
+        Button {
+            openRecordInBrowser(record)
+        } label: {
+            HStack(alignment: .center, spacing: 10) {
+                ReviewFaviconBadge(
+                    urlString: record.url,
+                    host: record.host,
+                    size: 30,
+                    cornerRadius: 8,
+                    showSiteIcons: showSiteIcons,
+                    darkSurface: false
+                )
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(record.displayTitle)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+
+                    HStack(spacing: 6) {
+                        if showHistoryTime {
+                            Text(
+                                record.visitedAt,
+                                format: Date.FormatStyle()
+                                    .hour(.twoDigits(amPM: .omitted))
+                                    .minute(.twoDigits)
+                                    .second(.twoDigits)
+                            )
+                            .monospacedDigit()
+                        }
+                        if !record.host.isEmpty {
+                            Text(record.host)
+                                .lineLimit(1)
+                        }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 4)
+
+                if record.visitCount > 1 {
+                    Text("\(record.visitCount)×")
+                        .font(.caption2.weight(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Color.secondary.opacity(0.12), in: Capsule())
+                }
+            }
+            .padding(12)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.75)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            if let webURL = normalizedWebURL(from: record.url) {
+                Button {
+                    openURL(webURL)
+                } label: {
+                    Label("Open in Browser", systemImage: "safari")
+                }
+            }
+            if let archiveURL = InternetArchiveURLBuilder.waybackURL(for: record.url) {
+                Button {
+                    openURL(archiveURL)
+                } label: {
+                    Label("Open in Internet Archive", systemImage: "clock.arrow.circlepath")
+                }
+            }
+            Button {
+                onCopyURL(record.url)
+            } label: {
+                Label("Copy Full URL", systemImage: "doc.on.doc")
+            }
+        }
+    }
+
+    private func yearsAgoTitle(yearsAgo: Int, year: Int) -> String {
+        if yearsAgo == 1 {
+            return String(localized: "1 year ago · \(String(year))")
+        }
+        return String(localized: "\(yearsAgo) years ago · \(String(year))")
+    }
+
+    private func openRecordInBrowser(_ record: ThisDayRecord) {
+        guard let url = normalizedWebURL(from: record.url) else { return }
+        openURL(url)
+    }
+
+    private func normalizedWebURL(from rawURL: String) -> URL? {
+        guard let url = URL(string: rawURL),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "http" || scheme == "https" else {
+            return nil
+        }
+        return url
+    }
+}

@@ -2,10 +2,255 @@
   "sourceLanguage": "en",
   "strings": {
     "": {
-      "shouldTranslate": false
+      "shouldTranslate": false,
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ""
+          }
+        }
+      }
     },
-    "(%@)": {
-      "shouldTranslate": false
+    "%@ in History": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عام %@ في السجل"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in History"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ en tu historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ en historique"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ год в истории"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 年度浏览轨迹"
+          }
+        }
+      }
+    },
+    "%@ unique domains visited": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت زيارة %@ نطاقًا فريدًا"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ unique domains visited"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dominios únicos visitados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ domaines uniques visités"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посещено уникальных доменов: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共访问 %@ 个不同域名"
+          }
+        }
+      }
+    },
+    "%@ visits": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ زيارة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ visits"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ visitas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ visites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ посещений"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 次访问"
+          }
+        }
+      }
+    },
+    "%@ visits · %@ active days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ زيارة · %2$@ يوم نشاط"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ visits · %@ active days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ visitas · %2$@ días activos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ visites · %2$@ jours actifs"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ посещений · %2$@ активных дней"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 次访问 · %2$@ 个活跃日"
+          }
+        }
+      }
+    },
+    "%@ visits · %@ saved records": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ زيارة · %2$@ سجل محفوظ"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ visits · %@ saved records"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ visitas · %2$@ registros guardados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ visites · %2$@ enregistrements sauvegardés"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ посещений · %2$@ сохраненных записей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 次访问 · %2$@ 条已保存记录"
+          }
+        }
+      }
+    },
+    "%@ vs %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ مقارنة بـ %2$@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vs %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ frente a %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ par rapport à %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ по сравнению с %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "较 %2$@ %1$@"
+          }
+        }
+      }
     },
     "%@ – %@": {
       "localizations": {
@@ -53,6 +298,246 @@
         }
       }
     },
+    "%lld consecutive days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld يومًا متتاليًا"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld consecutive days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días consecutivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours consécutifs"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld дн. подряд"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 %lld 天"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld يومًا"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld дн."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天"
+          }
+        }
+      }
+    },
+    "%lld earlier years · %lld records": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld سنوات سابقة · %2$lld سجل"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld earlier years · %lld records"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld años anteriores · %2$lld registros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld années précédentes · %2$lld enregistrements"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld прошлых лет · %2$lld записей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过往 %1$lld 年 · %2$lld 条记录"
+          }
+        }
+      }
+    },
+    "%lld earlier years · %lld saved records · %lld visits": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld سنوات سابقة · %2$lld سجل محفوظ · %3$lld زيارة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld earlier years · %lld saved records · %lld visits"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld años anteriores · %2$lld registros · %3$lld visitas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld années précédentes · %2$lld enregistrements · %3$lld visites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld прошлых лет · %2$lld записей · %3$lld посещений"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过往 %1$lld 年 · %2$lld 条已保存记录 · %3$lld 次访问"
+          }
+        }
+      }
+    },
+    "%lld records": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld سجل"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld records"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld registros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld enregistrements"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld записей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 条记录"
+          }
+        }
+      }
+    },
+    "%lld years ago · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منذ %1$lld سنوات · %2$@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld years ago · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace %1$lld años · %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il y a %1$lld ans · %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld лет назад · %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 年前 · %2$@"
+          }
+        }
+      }
+    },
     "%lld. %@": {
       "localizations": {
         "en": {
@@ -60,9 +545,66 @@
             "state": "new",
             "value": "%1$lld. %2$@"
           }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. %@"
+          }
         }
       },
       "shouldTranslate": false
+    },
+    "(%@)": {
+      "shouldTranslate": false,
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(%@)"
+          }
+        }
+      }
+    },
+    "1 year ago · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منذ سنة واحدة · %@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 year ago · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace 1 año · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il y a 1 an · %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 год назад · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 年前 · %@"
+          }
+        }
+      }
     },
     "A connection is required. Changes are saved on this device until you are back online.": {
       "extractionState": "stale",
@@ -183,6 +725,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法安全导出一个已存储的时间戳。"
+          }
+        }
+      }
+    },
+    "ANNUAL REVIEW": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المراجعة السنوية"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ANNUAL REVIEW"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESUMEN ANUAL"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BILAN ANNUEL"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ИТОГИ ГОДА"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度回顾"
           }
         }
       }
@@ -353,6 +935,46 @@
         }
       }
     },
+    "Afternoon": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد الظهر"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afternoon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après-midi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "День"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下午"
+          }
+        }
+      }
+    },
     "All terms must match the title or URL.": {
       "extractionState": "manual",
       "localizations": {
@@ -431,6 +1053,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Android"
+          }
+        }
+      }
+    },
+    "Annual Review": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المراجعة السنوية"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annual Review"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen anual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilan annuel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Итоги года"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度回顾"
           }
         }
       }
@@ -1204,6 +1866,46 @@
         }
       }
     },
+    "Browsing Rhythm": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاع التصفح"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browsing Rhythm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ritmo de navegación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rythme de navigation"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ритм просмотров"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浏览节律"
+          }
+        }
+      }
+    },
     "Build": {
       "localizations": {
         "ar": {
@@ -1240,6 +1942,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "构建版本"
+          }
+        }
+      }
+    },
+    "Building your %@ review...": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ إعداد مراجعتك لعام %@..."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Building your %@ review..."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generando tu resumen de %@..."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation de votre bilan %@..."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Формируем итоги за %@ год..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在生成你的 %@ 年度回顾..."
+          }
+        }
+      }
+    },
+    "Busiest Day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر الأيام نشاطًا"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busiest Day"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día más activo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour le plus actif"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Самый активный день"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最活跃的一天"
+          }
+        }
+      }
+    },
+    "CSV is for analysis and portability, not backup or sync.": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV is for analysis and portability, not backup or sync."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 用于分析和数据迁移，不用于备份或同步。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم CSV للتحليل والنقل فقط، وليس للنسخ الاحتياطي أو المزامنة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le format CSV sert à l’analyse et à la portabilité, pas à la sauvegarde ni à la synchronisation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV предназначен для анализа и переноса данных, а не для резервного копирования или синхронизации."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV sirve para análisis y portabilidad, no para copias de seguridad ni sincronización."
           }
         }
       }
@@ -1728,47 +2550,6 @@
         }
       }
     },
-    "check iCloud sync": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحقق من مزامنة iCloud"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "check iCloud sync"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "comprobar la sincronización de iCloud"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "vérifier la synchronisation iCloud"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "проверить синхронизацию с iCloud"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "检查 iCloud 同步"
-          }
-        }
-      }
-    },
     "Check iCloud Sync": {
       "extractionState": "stale",
       "localizations": {
@@ -1892,46 +2673,6 @@
         }
       }
     },
-    "Choose a Tip": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر إكرامية"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a Tip"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige una propina"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez un pourboire"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выберите чаевые"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择小费档位"
-          }
-        }
-      }
-    },
     "Choose Clear All Data to reset HistoryLib on this device, or Exit App.": {
       "extractionState": "stale",
       "localizations": {
@@ -2009,6 +2750,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择“要求 Face ID”、“Touch ID”或密码。"
+          }
+        }
+      }
+    },
+    "Choose a Tip": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر إكرامية"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Tip"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una propina"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un pourboire"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите чаевые"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择小费档位"
+          }
+        }
+      }
+    },
+    "Choose another year or import more browsing history.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر عامًا آخر أو استورد المزيد من سجل التصفح."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose another year or import more browsing history."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige otro año o importa más historial de navegación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une autre année ou importez plus d'historique de navigation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите другой год или импортируйте больше истории браузера."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择其他年份，或导入更多浏览历史。"
           }
         }
       }
@@ -2213,6 +3034,46 @@
         }
       }
     },
+    "Clear Cache Result": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نتيجة مسح ذاكرة التخزين المؤقت"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Cache Result"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultado del borrado de caché"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultat du vidage du cache"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Результат очистки кэша"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清理缓存结果"
+          }
+        }
+      }
+    },
     "Clear Cache removes disposable files and releases loaded search results. It also asks the database to reclaim completed journals. History, indexes, sync metadata, and busy journals are preserved.": {
       "extractionState": "manual",
       "localizations": {
@@ -2250,46 +3111,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "清理缓存会移除可丢弃文件并释放已加载的搜索结果，同时请求数据库回收已完成的日志。历史记录、索引、同步元数据和仍在使用的日志会保留。"
-          }
-        }
-      }
-    },
-    "Clear Cache Result": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نتيجة مسح ذاكرة التخزين المؤقت"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear Cache Result"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resultado del borrado de caché"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Résultat du vidage du cache"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Результат очистки кэша"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清理缓存结果"
           }
         }
       }
@@ -2543,43 +3364,42 @@
         }
       }
     },
-    "Cloud count is a server snapshot, not sync progress.": {
-      "extractionState": "manual",
+    "Close": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عدد السجلات السحابية لقطة من الخادم، وليس تقدم المزامنة."
+            "value": "إغلاق"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud count is a server snapshot, not sync progress."
+            "value": "Close"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El recuento en la nube es una instantánea del servidor, no el progreso de sincronización."
+            "value": "Cerrar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le nombre dans le cloud est un instantané du serveur, pas la progression de la synchronisation."
+            "value": "Fermer"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Число в облаке — снимок состояния сервера, а не ход синхронизации."
+            "value": "Закрыть"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "云端数量是服务器快照，不代表同步进度。"
+            "value": "关闭"
           }
         }
       }
@@ -2621,6 +3441,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "云端记录"
+          }
+        }
+      }
+    },
+    "Cloud count is a server snapshot, not sync progress.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد السجلات السحابية لقطة من الخادم، وليس تقدم المزامنة."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud count is a server snapshot, not sync progress."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El recuento en la nube es una instantánea del servidor, no el progreso de sincronización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nombre dans le cloud est un instantané du serveur, pas la progression de la synchronisation."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Число в облаке — снимок состояния сервера, а не ход синхронизации."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端数量是服务器快照，不代表同步进度。"
           }
         }
       }
@@ -2822,6 +3683,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "确认清除所有数据"
+          }
+        }
+      }
+    },
+    "Confirm Domain Delete": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Domain Delete"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认按域名删除"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد حذف النطاق"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmer la suppression par domaine"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подтвердите удаление по домену"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmar eliminación por dominio"
           }
         }
       }
@@ -3549,6 +4450,46 @@
         }
       }
     },
+    "Daytime Navigator": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متصفح النهار"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daytime Navigator"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navegador diurno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigateur diurne"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дневной навигатор"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "午后航行者"
+          }
+        }
+      }
+    },
     "Decrypting archive...": {
       "localizations": {
         "ar": {
@@ -3775,83 +4716,42 @@
         }
       }
     },
-    "Delete failed: %@": {
+    "Delete %lld records for %@ on this day? This action cannot be undone.": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فشل الحذف: %@"
-          }
-        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete failed: %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Error al eliminar: %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec de la suppression : %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось удалить: %@"
+            "value": "Delete %lld records for %@ on this day? This action cannot be undone."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除失败：%@"
+            "value": "要删除 %2$@ 在当天的 %1$lld 条记录吗？此操作无法撤销。"
           }
-        }
-      }
-    },
-    "delete records": {
-      "extractionState": "stale",
-      "localizations": {
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حذف السجلات"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "delete records"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "eliminar registros"
+            "value": "هل تريد حذف %1$lld سجل لـ %2$@ في هذا اليوم؟ لا يمكن التراجع عن هذا الإجراء."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "supprimer des enregistrements"
+            "value": "Supprimer %1$lld enregistrements pour %2$@ ce jour-là ? Cette action est irréversible."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "удалить записи"
+            "value": "Удалить %1$lld записей для %2$@ за этот день? Это действие нельзя отменить."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除记录"
+            "value": "¿Eliminar %1$lld registros de %2$@ en este día? Esta acción no se puede deshacer."
           }
         }
       }
@@ -3892,6 +4792,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除记录"
+          }
+        }
+      }
+    },
+    "Delete Site for This Day": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Site for This Day"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除该网站当天的记录"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا الموقع لهذا اليوم"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce site pour ce jour"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить этот сайт за этот день"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar este sitio de este día"
           }
         }
       }
@@ -3972,6 +4912,166 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除的时间范围"
+          }
+        }
+      }
+    },
+    "Delete all records matching %@ and its subdomains? This action cannot be undone.": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all records matching %@ and its subdomains? This action cannot be undone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要删除所有匹配 %@ 及其子域名的记录吗？此操作无法撤销。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@ ونطاقاته الفرعية؟ لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer tous les enregistrements correspondant à %@ et à ses sous-domaines ? Cette action est irréversible."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить все записи для %@ и его поддоменов? Это действие нельзя отменить."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todos los registros que coincidan con %@ y sus subdominios? Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "Delete all records matching %@? This action cannot be undone.": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all records matching %@? This action cannot be undone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要删除所有匹配 %@ 的记录吗？此操作无法撤销。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@؟ لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer tous les enregistrements correspondant à %@ ? Cette action est irréversible."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить все записи для %@? Это действие нельзя отменить."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todos los registros que coincidan con %@? Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "Delete by Domain": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete by Domain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按域名删除"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف حسب النطاق"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer par domaine"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить по домену"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar por dominio"
+          }
+        }
+      }
+    },
+    "Delete failed: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشل الحذف: %@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete failed: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al eliminar: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la suppression : %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除失败：%@"
           }
         }
       }
@@ -4339,6 +5439,46 @@
         }
       }
     },
+    "Domain": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "域名"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النطاق"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domaine"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Домен"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dominio"
+          }
+        }
+      }
+    },
     "Domain (Optional)": {
       "extractionState": "manual",
       "localizations": {
@@ -4376,6 +5516,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "域名（可选）"
+          }
+        }
+      }
+    },
+    "Domain delete failed: %@": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domain delete failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按域名删除失败：%@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشل حذف النطاق: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la suppression par domaine : %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить по домену: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar por dominio: %@"
           }
         }
       }
@@ -4420,6 +5600,46 @@
         }
       }
     },
+    "Download HistoryLib Helper": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزيل مساعد HistoryLib"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download HistoryLib Helper"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar el asistente HistoryLib"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger l'aide HistoryLib"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать помощник HistoryLib"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载 HistoryLib Helper"
+          }
+        }
+      }
+    },
     "Download and open HistoryLib Helper on your computer.": {
       "localizations": {
         "ar": {
@@ -4460,42 +5680,82 @@
         }
       }
     },
-    "Download HistoryLib Helper": {
+    "Early Bird Explorer": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تنزيل مساعد HistoryLib"
+            "value": "مستكشف الصباح الباكر"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download HistoryLib Helper"
+            "value": "Early Bird Explorer"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descargar el asistente HistoryLib"
+            "value": "Explorador madrugador"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Télécharger l'aide HistoryLib"
+            "value": "Explorateur matinal"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скачать помощник HistoryLib"
+            "value": "Ранний исследователь"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "下载 HistoryLib Helper"
+            "value": "清晨探索者"
+          }
+        }
+      }
+    },
+    "Early Morning": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصباح الباكر"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Early Morning"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madrugada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôt le matin"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раннее утро"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清晨"
           }
         }
       }
@@ -4863,6 +6123,86 @@
         }
       }
     },
+    "Evening": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساء"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anochecer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soirée"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вечер"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傍晚"
+          }
+        }
+      }
+    },
+    "Evening Wanderer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متجول المساء"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening Wanderer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caminante vespertino"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flâneur du soir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вечерний странник"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暮色漫游者"
+          }
+        }
+      }
+    },
     "Exit App": {
       "localizations": {
         "ar": {
@@ -4943,6 +6283,86 @@
         }
       }
     },
+    "Explore your browsing rhythm, peak days, and top sites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استكشف إيقاع تصفحك وأيام الذروة وأبرز المواقع"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore your browsing rhythm, peak days, and top sites"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explora tu ritmo de navegación, días pico y sitios favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrez votre rythme de navigation, vos jours records et vos sites phares"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изучите свой ритм просмотров, пиковые дни и главные сайты"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "探索你的浏览节律、高光时刻与常去站点"
+          }
+        }
+      }
+    },
+    "Explore your browsing rhythm, peak days, and top sites across %lld years": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استكشف إيقاع تصفحك وأيام الذروة وأبرز المواقع عبر %lld سنوات"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore your browsing rhythm, peak days, and top sites across %lld years"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explora tu ritmo de navegación, días pico y sitios favoritos en %lld años"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrez votre rythme de navigation, vos jours records et vos sites phares sur %lld ans"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изучите ритм просмотров, пиковые дни и главные сайты за %lld лет"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "探索跨越 %lld 年的浏览节律、高光时刻与常去站点"
+          }
+        }
+      }
+    },
     "Export": {
       "localizations": {
         "ar": {
@@ -5019,6 +6439,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "仍然导出"
+          }
+        }
+      }
+    },
+    "Export Result": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نتيجة التصدير"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Result"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar resultado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter le résultat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортировать результат"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出结果"
           }
         }
       }
@@ -5139,46 +6599,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出失败：%@"
-          }
-        }
-      }
-    },
-    "Export Result": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نتيجة التصدير"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export Result"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar resultado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exporter le résultat"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Экспортировать результат"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出结果"
           }
         }
       }
@@ -6052,6 +7472,46 @@
         }
       }
     },
+    "Hide Site Names": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء أسماء المواقع"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Site Names"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar nombres de sitios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les noms de sites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть названия сайтов"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏站点域名"
+          }
+        }
+      }
+    },
     "History storage could not be opened. Changes are paused. Restart the app after resolving the storage problem.": {
       "extractionState": "manual",
       "localizations": {
@@ -6130,6 +7590,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "历史记录存储不可用，已暂停更改。"
+          }
+        }
+      }
+    },
+    "HistoryLib %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib %@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib %@"
+          }
+        }
+      }
+    },
+    "HistoryLib Helper": {
+      "extractionState": "stale",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساعد HistoryLib"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayudante de HistoryLib"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide HistoryLib"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помощник HistoryLib"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper"
+          }
+        }
+      }
+    },
+    "HistoryLib Helper is a separate local-only tool for Windows and macOS. It reads supported browser history and exports a .hlz file that HistoryLib can import.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper هي أداة محلية منفصلة فقط لنظامي التشغيل Windows وmacOS. يقرأ سجل المتصفح المدعوم ويصدر ملف .hlz الذي يمكن لـ HistoryLib استيراده."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper is a separate local-only tool for Windows and macOS. It reads supported browser history and exports a .hlz file that HistoryLib can import."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper es una herramienta local independiente para Windows y macOS. Lee el historial del navegador compatible y exporta un archivo .hlz que HistoryLib puede importar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper est un outil local distinct pour Windows et macOS. Il lit l'historique du navigateur pris en charge et exporte un fichier .hlz que HistoryLib peut importer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper — это отдельный локальный инструмент для Windows и macOS. Он считывает поддерживаемую историю браузера и экспортирует файл .hlz, который HistoryLib может импортировать."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib Helper 是一款独立且仅在本机运行的 Windows 和 macOS 工具。它可以读取受支持浏览器的历史记录，并导出可由 HistoryLib 导入的 .hlz 文件。"
           }
         }
       }
@@ -6257,87 +7838,6 @@
         }
       }
     },
-    "HistoryLib Helper": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مساعد HistoryLib"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ayudante de HistoryLib"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aide HistoryLib"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Помощник HistoryLib"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper"
-          }
-        }
-      }
-    },
-    "HistoryLib Helper is a separate local-only tool for Windows and macOS. It reads supported browser history and exports a .hlz file that HistoryLib can import.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper هي أداة محلية منفصلة فقط لنظامي التشغيل Windows وmacOS. يقرأ سجل المتصفح المدعوم ويصدر ملف .hlz الذي يمكن لـ HistoryLib استيراده."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper is a separate local-only tool for Windows and macOS. It reads supported browser history and exports a .hlz file that HistoryLib can import."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper es una herramienta local independiente para Windows y macOS. Lee el historial del navegador compatible y exporta un archivo .hlz que HistoryLib puede importar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper est un outil local distinct pour Windows et macOS. Il lit l'historique du navigateur pris en charge et exporte un fichier .hlz que HistoryLib peut importer."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper — это отдельный локальный инструмент для Windows и macOS. Он считывает поддерживаемую историю браузера и экспортирует файл .hlz, который HistoryLib может импортировать."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib Helper 是一款独立且仅在本机运行的 Windows 和 macOS 工具。它可以读取受支持浏览器的历史记录，并导出可由 HistoryLib 导入的 .hlz 文件。"
-          }
-        }
-      }
-    },
     "HistoryLib import supports .hlz, .zip, or a directory.": {
       "localizations": {
         "ar": {
@@ -6458,6 +7958,46 @@
         }
       }
     },
+    "Hour": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الساعة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小时"
+          }
+        }
+      }
+    },
     "How It Works": {
       "localizations": {
         "ar": {
@@ -6498,435 +8038,42 @@
         }
       }
     },
-    "iCloud": {
+    "How you browsed": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud"
+            "value": "كيف تصفحت الإنترنت"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud"
+            "value": "How you browsed"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud"
+            "value": "Cómo navegaste"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud"
+            "value": "Votre répartition par navigateur"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud"
+            "value": "Какие браузеры вы использовали"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud"
-          }
-        }
-      }
-    },
-    "iCloud Account": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حساب iCloud"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud Account"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuenta de iCloud"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compte iCloud"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Учётная запись iCloud"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud 账户"
-          }
-        }
-      }
-    },
-    "iCloud Service": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خدمة iCloud"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud Service"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Servicio de iCloud"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service iCloud"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сервис iCloud"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud 服务"
-          }
-        }
-      }
-    },
-    "iCloud Sync Information": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معلومات مزامنة iCloud"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud Sync Information"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Información de sincronización de iCloud"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informations de synchronisation iCloud"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Информация о синхронизации iCloud"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud 同步信息"
-          }
-        }
-      }
-    },
-    "iCloud sync is disabled in Settings.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم تعطيل مزامنة iCloud في الإعدادات."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud sync is disabled in Settings."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La sincronización de iCloud está deshabilitada en Configuración."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La synchronisation iCloud est désactivée dans Paramètres."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Синхронизация с iCloud отключена в настройках."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已在设置中关闭 iCloud 同步。"
-          }
-        }
-      }
-    },
-    "iCloud sync is disabled in Settings. History changes are stored locally on this device.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم تعطيل مزامنة iCloud في الإعدادات. يتم تخزين تغييرات السجل محليًا على هذا الجهاز."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud sync is disabled in Settings. History changes are stored locally on this device."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La sincronización de iCloud está deshabilitada en Configuración. Los cambios del historial se almacenan localmente en este dispositivo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La synchronisation iCloud est désactivée dans Paramètres. Les modifications de l'historique sont stockées localement sur cet appareil."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Синхронизация с iCloud отключена в настройках. Изменения истории хранятся локально на этом устройстве."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已在设置中关闭 iCloud 同步。历史更改将存储在此设备本地。"
-          }
-        }
-      }
-    },
-    "iCloud sync is on.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مزامنة iCloud قيد التشغيل."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud sync is on."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La sincronización de iCloud está activada."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La synchronisation iCloud est activée."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Синхронизация с iCloud включена."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud 同步已开启。"
-          }
-        }
-      }
-    },
-    "iCloud sync is on.\nRecords on this device: %lld\n%@": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مزامنة iCloud قيد التشغيل.\nعدد السجلات على هذا الجهاز: %lld\n%@"
-          }
-        },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "iCloud sync is on.\nRecord on this device: %lld\n%@"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "iCloud sync is on.\nRecords on this device: %lld\n%@"
-                }
-              }
-            }
-          }
-        },
-        "en-US": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "iCloud sync is on.\nRecord on this device: %lld\n%@"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "iCloud sync is on.\nRecords on this device: %lld\n%@"
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "many": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "La sincronización de iCloud está activada.\nRegistros en este dispositivo: %lld\n%@"
-                }
-              },
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "La sincronización de iCloud está activada.\nRegistro en este dispositivo: %lld\n%@"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "La sincronización de iCloud está activada.\nRegistros en este dispositivo: %lld\n%@"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "many": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "La synchronisation iCloud est activée.\nEnregistrements sur cet appareil : %lld\n%@"
-                }
-              },
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "La synchronisation iCloud est activée.\nEnregistrement sur cet appareil : %lld\n%@"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "La synchronisation iCloud est activée.\nEnregistrements sur cet appareil : %lld\n%@"
-                }
-              }
-            }
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Синхронизация iCloud включена.\nЗаписей на этом устройстве: %lld\n%@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud 同步已开启。\n此设备上的记录数：%1$lld\n%2$@"
-          }
-        }
-      }
-    },
-    "iCloud syncing is handled entirely by Apple. HistoryLib cannot see the current sync progress, force a sync, or control which records sync and when.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تتم معالجة مزامنة iCloud بالكامل بواسطة Apple. لا يمكن لـ HistoryLib رؤية تقدم المزامنة الحالية، أو فرض المزامنة، أو التحكم في السجلات التي تتم مزامنتها ومتى."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud syncing is handled entirely by Apple. HistoryLib cannot see the current sync progress, force a sync, or control which records sync and when."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La sincronización de iCloud está a cargo exclusivamente de Apple. HistoryLib no puede ver el progreso de la sincronización actual, forzar una sincronización ni controlar qué registros se sincronizan y cuándo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La synchronisation iCloud est entièrement gérée par Apple. HistoryLib ne peut pas voir la progression de la synchronisation actuelle, forcer une synchronisation ou contrôler quels enregistrements sont synchronisés et quand."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Синхронизация iCloud полностью осуществляется Apple. HistoryLib не может видеть текущий ход синхронизации, принудительно выполнять синхронизацию или контролировать, какие записи синхронизации и когда."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud 同步完全由 Apple 系统控制。HistoryLib 无法获知当前同步进度、强制开始同步，也无法精细控制哪些记录在何时同步。"
+            "value": "你的浏览器分布"
           }
         }
       }
@@ -7011,47 +8158,6 @@
         }
       }
     },
-    "import": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يستورد"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "импортировать"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入"
-          }
-        }
-      }
-    },
     "Import": {
       "localizations": {
         "ar": {
@@ -7088,86 +8194,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入"
-          }
-        }
-      }
-    },
-    "Import cancelled. Already imported records remain.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم إلغاء الاستيراد. تظل السجلات المستوردة محفوظة."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import cancelled. Already imported records remain."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importación cancelada. Los registros ya importados se conservan."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importation annulée. Les enregistrements déjà importés sont conservés."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Импорт отменен. Уже импортированные записи сохранены."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入已取消。已导入的记录仍会保留。"
-          }
-        }
-      }
-    },
-    "Import history to generate a summary snapshot.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قم باستيراد السجل لإنشاء لقطة ملخصة."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import history to generate a summary snapshot."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importe el historial para generar una instantánea resumida."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importez l’historique pour générer un instantané récapitulatif."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Импортируйте историю, чтобы создать сводный снимок."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入历史记录以生成概览。"
           }
         }
       }
@@ -7289,6 +8315,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入 Safari 或 Chrome Takeout 的 JSON/文件夹/ZIP 文件，或 HistoryLib .hlz 存档文件。"
+          }
+        }
+      }
+    },
+    "Import cancelled. Already imported records remain.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إلغاء الاستيراد. تظل السجلات المستوردة محفوظة."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import cancelled. Already imported records remain."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importación cancelada. Los registros ya importados se conservan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importation annulée. Les enregistrements déjà importés sont conservés."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импорт отменен. Уже импортированные записи сохранены."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入已取消。已导入的记录仍会保留。"
+          }
+        }
+      }
+    },
+    "Import history to generate a summary snapshot.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قم باستيراد السجل لإنشاء لقطة ملخصة."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import history to generate a summary snapshot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe el historial para generar una instantánea resumida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez l’historique pour générer un instantané récapitulatif."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте историю, чтобы создать сводный снимок."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入历史记录以生成概览。"
           }
         }
       }
@@ -7479,6 +8585,46 @@
         }
       }
     },
+    "Include Subdomains": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include Subdomains"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含子域名"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين النطاقات الفرعية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclure les sous-domaines"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить поддомены"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluir subdominios"
+          }
+        }
+      }
+    },
     "Interpret on Device": {
       "extractionState": "manual",
       "localizations": {
@@ -7557,6 +8703,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在解析…"
+          }
+        }
+      }
+    },
+    "Invalid HistoryLib manifest format.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنسيق بيان HistoryLib غير صالح."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid HistoryLib manifest format."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato de manifiesto de HistoryLib no válido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format manifeste HistoryLib non valide."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неверный формат манифеста HistoryLib."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib manifest 格式无效。"
           }
         }
       }
@@ -7721,86 +8907,6 @@
         }
       }
     },
-    "Invalid HistoryLib manifest format.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تنسيق بيان HistoryLib غير صالح."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid HistoryLib manifest format."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Formato de manifiesto de HistoryLib no válido."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Format manifeste HistoryLib non valide."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Неверный формат манифеста HistoryLib."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HistoryLib manifest 格式无效。"
-          }
-        }
-      }
-    },
-    "iOS and iPadOS": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS وiPadOS"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS and iPadOS"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS y iPadOS"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS et iPadOS"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS и iPadOS"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS 和 iPadOS"
-          }
-        }
-      }
-    },
     "It will not unlock anything, and not giving a tip will not restrict your use of HistoryLib.": {
       "localizations": {
         "ar": {
@@ -7837,6 +8943,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "它不会解锁任何内容，不支付小费也不会限制你使用 HistoryLib。"
+          }
+        }
+      }
+    },
+    "Keep visited domains private when sharing": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حافظ على خصوصية النطاقات التي زرتها عند المشاركة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep visited domains private when sharing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén privados los dominios visitados al compartir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préservez la confidentialité des domaines visités lors du partage"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть посещенные домены при публикации"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享海报时保护你访问过的域名隐私"
           }
         }
       }
@@ -7918,6 +9064,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "上次同步于"
+          }
+        }
+      }
+    },
+    "Late Night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت متأخر من الليل"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Late Night"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noche tardía"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tard dans la nuit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поздняя ночь"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深夜"
+          }
+        }
+      }
+    },
+    "Late-Night Explorer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستكشف الليل"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Late-Night Explorer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorador nocturno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorateur nocturne"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ночной исследователь"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深夜探索者"
           }
         }
       }
@@ -8371,83 +9597,42 @@
         }
       }
     },
-    "macOS": {
+    "Longest Streak": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS"
+            "value": "أطول سلسلة متواصلة"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS"
+            "value": "Longest Streak"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS"
+            "value": "Racha más larga"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS"
+            "value": "Plus longue série"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS"
+            "value": "Самая длинная серия"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS"
-          }
-        }
-      }
-    },
-    "macOS: HistoryLib's privacy lock is enabled by default. Open HistoryLib Settings and turn off Require authentication at launch if you do not want it.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS: قفل الخصوصية في HistoryLib مفعّل افتراضياً. افتح إعدادات HistoryLib وعطّل طلب المصادقة عند التشغيل إذا لم ترده."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS: HistoryLib's privacy lock is enabled by default. Open HistoryLib Settings and turn off Require authentication at launch if you do not want it."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS: el bloqueo de privacidad de HistoryLib está activado de forma predeterminada. Abre los ajustes de HistoryLib y desactiva Requerir autenticación al iniciar si no lo quieres."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS : le verrouillage de confidentialité de HistoryLib est activé par défaut. Ouvrez les réglages de HistoryLib et désactivez Exiger une authentification au lancement si vous ne le souhaitez pas."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS: блокировка конфиденциальности HistoryLib включена по умолчанию. Откройте настройки HistoryLib и отключите требование аутентификации при запуске, если оно не нужно."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS：HistoryLib 默认启用隐私锁。如不需要，请打开 HistoryLib 设置并关闭“启动时要求认证”。"
+            "value": "最长连续活跃"
           }
         }
       }
@@ -8653,6 +9838,126 @@
         }
       }
     },
+    "Morning": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصباح"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matin"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утро"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上午"
+          }
+        }
+      }
+    },
+    "Morning Reader": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قارئ الصباح"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning Reader"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lector matutino"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecteur du matin"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утренний читатель"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晨间阅读者"
+          }
+        }
+      }
+    },
+    "My %@ Annual Review in HistoryLib": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعتي السنوية لعام %@ في HistoryLib"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My %@ Annual Review in HistoryLib"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi resumen anual de %@ en HistoryLib"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon bilan annuel %@ dans HistoryLib"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мои итоги %@ года в HistoryLib"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在 HistoryLib 的 %@ 年度回顾"
+          }
+        }
+      }
+    },
     "Natural Language Search": {
       "extractionState": "manual",
       "localizations": {
@@ -8690,6 +9995,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "自然语言搜索"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivant"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Далее"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一页"
           }
         }
       }
@@ -8815,6 +10160,46 @@
         }
       }
     },
+    "No History for %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد سجل لعام %@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No History for %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin historial para %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun historique pour %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет истории за %@ год"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 年暂无历史记录"
+          }
+        }
+      }
+    },
     "No HistoryLib chunk files were found.": {
       "localizations": {
         "ar": {
@@ -8935,6 +10320,86 @@
         }
       }
     },
+    "No Memories for This Day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ذكريات لهذا اليوم"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Memories for This Day"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin recuerdos para este día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun souvenir pour ce jour"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет записей за этот день"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这一天暂无往年记录"
+          }
+        }
+      }
+    },
+    "No Summary Snapshot": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد لقطة ملخصة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Summary Snapshot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin instantánea resumida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun instantané récapitulatif"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет сводного снимка"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有概览"
+          }
+        }
+      }
+    },
     "No records loaded.": {
       "localizations": {
         "ar": {
@@ -9011,46 +10476,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有站点数据。"
-          }
-        }
-      }
-    },
-    "No Summary Snapshot": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا يوجد لقطة ملخصة"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No Summary Snapshot"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin instantánea resumida"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun instantané récapitulatif"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет сводного снимка"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有概览"
           }
         }
       }
@@ -9219,6 +10644,46 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسنًا"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ОК"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Offline. Changes are saved on this device and will sync when you are back online.": {
       "extractionState": "stale",
       "localizations": {
@@ -9256,46 +10721,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已离线。更改已保存在此设备，联网后将自动同步。"
-          }
-        }
-      }
-    },
-    "OK": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حسنًا"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aceptar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ОК"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
           }
         }
       }
@@ -9704,6 +11129,47 @@
         }
       }
     },
+    "Open Link On Tap/Click": {
+      "extractionState": "stale",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الرابط عند النقر/النقر"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Link On Tap/Click"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir enlace al tocar/hacer clic"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le lien en appuyant/cliquant"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть ссылку по касанию/щелчку"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按/点击时打开链接"
+          }
+        }
+      }
+    },
     "Open in Browser": {
       "localizations": {
         "ar": {
@@ -9744,43 +11210,42 @@
         }
       }
     },
-    "Open Link On Tap/Click": {
-      "extractionState": "stale",
+    "Open in Internet Archive": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح الرابط عند النقر/النقر"
-          }
-        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Link On Tap/Click"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir enlace al tocar/hacer clic"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir le lien en appuyant/cliquant"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть ссылку по касанию/щелчку"
+            "value": "Open in Internet Archive"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点按/点击时打开链接"
+            "value": "在 Internet Archive 中打开"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في Internet Archive"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans Internet Archive"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть в Internet Archive"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en Internet Archive"
           }
         }
       }
@@ -10188,6 +11653,126 @@
         }
       }
     },
+    "Peak Moments": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لحظات الذروة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peak Moments"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Momentos destacados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moments forts"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пиковые моменты"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高光时刻"
+          }
+        }
+      }
+    },
+    "Peak hour: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساعة الذروة: %@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peak hour: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora pico: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de pointe : %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час пик: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最活跃时段：%@"
+          }
+        }
+      }
+    },
+    "Poster image saved.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم حفظ صورة الملصق."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster image saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen del póster guardada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image de l'affiche enregistrée."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изображение постера сохранено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海报图片已保存。"
+          }
+        }
+      }
+    },
     "Prepare Natural Language Search": {
       "extractionState": "manual",
       "localizations": {
@@ -10225,46 +11810,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "准备自然语言搜索"
-          }
-        }
-      }
-    },
-    "Preparing export...": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ إعداد التصدير…"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preparing export..."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preparando exportación…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Préparation de l'exportation…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подготовка экспорта…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在准备导出…"
           }
         }
       }
@@ -10309,6 +11854,46 @@
         }
       }
     },
+    "Preparing export...": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ إعداد التصدير…"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing export..."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando exportación…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation de l'exportation…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовка экспорта…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备导出…"
+          }
+        }
+      }
+    },
     "Preparing import...": {
       "localizations": {
         "ar": {
@@ -10345,6 +11930,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在准备导入…"
+          }
+        }
+      }
+    },
+    "Previous": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السابق"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anterior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Précédent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назад"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一页"
           }
         }
       }
@@ -10586,6 +12211,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "购买目前不可用，请稍后再试。"
+          }
+        }
+      }
+    },
+    "Ranked by visits": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرتبة حسب عدد الزيارات"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranked by visits"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenado por visitas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classé par nombre de visites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сортировка по посещениям"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按访问次数排序"
           }
         }
       }
@@ -11104,6 +12769,46 @@
         }
       }
     },
+    "Save Image": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ الصورة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Image"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer l'image"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить изображение"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存图片"
+          }
+        }
+      }
+    },
     "Saved Records": {
       "localizations": {
         "ar": {
@@ -11330,47 +13035,6 @@
         }
       }
     },
-    "Search could not be completed. Please try again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعذر إكمال البحث. حاول مرة أخرى."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search could not be completed. Please try again."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo completar la búsqueda. Inténtalo de nuevo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La recherche n’a pas pu aboutir. Réessayez."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось завершить поиск. Повторите попытку."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未能完成搜索，请重试。"
-          }
-        }
-      }
-    },
     "Search Error": {
       "extractionState": "manual",
       "localizations": {
@@ -11490,6 +13154,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索历史记录"
+          }
+        }
+      }
+    },
+    "Search could not be completed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر إكمال البحث. حاول مرة أخرى."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search could not be completed. Please try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo completar la búsqueda. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La recherche n’a pas pu aboutir. Réessayez."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось завершить поиск. Повторите попытку."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能完成搜索，请重试。"
           }
         }
       }
@@ -11691,6 +13396,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置"
+          }
+        }
+      }
+    },
+    "Share Poster": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة الملصق"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Poster"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir póster"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager l'affiche"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться постером"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享海报"
           }
         }
       }
@@ -12414,47 +14159,6 @@
         }
       }
     },
-    "Sync failed: %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فشلت المزامنة: %@"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sync failed: %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Error de sincronización: %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec de la synchronisation : %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Синхронизация не удалась: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同步失败：%@"
-          }
-        }
-      }
-    },
     "Sync Issue Detected": {
       "extractionState": "manual",
       "localizations": {
@@ -12492,6 +14196,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "检测到同步问题"
+          }
+        }
+      }
+    },
+    "Sync failed: %@": {
+      "extractionState": "stale",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشلت المزامنة: %@"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync failed: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error de sincronización: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la synchronisation : %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация не удалась: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步失败：%@"
           }
         }
       }
@@ -12820,42 +14565,42 @@
         }
       }
     },
-    "the disposable cache": {
+    "The Helper runs locally, opens browser history databases read-only, and does not upload your history.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ذاكرة التخزين المؤقت القابلة للتخلص منها"
+            "value": "يعمل المساعد محليًا، ويفتح قواعد بيانات سجل المتصفح للقراءة فقط، ولا يقوم بتحميل السجل الخاص بك."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the disposable cache"
+            "value": "The Helper runs locally, opens browser history databases read-only, and does not upload your history."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "la caché desechable"
+            "value": "El asistente se ejecuta localmente, abre bases de datos del historial del navegador en modo de solo lectura y no carga su historial."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "le cache temporaire"
+            "value": "L'assistant s'exécute localement, ouvre les bases de données d'historique du navigateur en lecture seule et ne télécharge pas votre historique."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "временный кэш"
+            "value": "Помощник запускается локально, открывает базы данных истории браузера только для чтения и не загружает вашу историю."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "可清理缓存"
+            "value": "Helper 仅在本机运行，以只读方式打开浏览器历史记录数据库，并且不会上传您的历史记录。"
           }
         }
       }
@@ -12937,46 +14682,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "文件中不包含 Chrome 浏览器历史记录。"
-          }
-        }
-      }
-    },
-    "The Helper runs locally, opens browser history databases read-only, and does not upload your history.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يعمل المساعد محليًا، ويفتح قواعد بيانات سجل المتصفح للقراءة فقط، ولا يقوم بتحميل السجل الخاص بك."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Helper runs locally, opens browser history databases read-only, and does not upload your history."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El asistente se ejecuta localmente, abre bases de datos del historial del navegador en modo de solo lectura y no carga su historial."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'assistant s'exécute localement, ouvre les bases de données d'historique du navigateur en lecture seule et ne télécharge pas votre historique."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Помощник запускается локально, открывает базы данных истории браузера только для чтения и не загружает вашу историю."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Helper 仅在本机运行，以只读方式打开浏览器历史记录数据库，并且不会上传您的历史记录。"
           }
         }
       }
@@ -13225,6 +14930,126 @@
         }
       }
     },
+    "There are no saved records from this calendar date in earlier years.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد سجلات محفوظة لهذا التاريخ في السنوات السابقة."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no saved records from this calendar date in earlier years."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay registros guardados para esta fecha en años anteriores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun enregistrement sauvegardé pour cette date les années précédentes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За эту дату в прошлые годы нет сохраненных записей."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在往年的同一天里没有找到已保存的历史记录。"
+          }
+        }
+      }
+    },
+    "This Day in History": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في مثل هذا اليوم"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Day in History"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tal día como hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce jour dans l'historique"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этот день в истории"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史上的今天"
+          }
+        }
+      }
+    },
+    "This HistoryLib archive is password protected.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشيف HistoryLib هذا محمي بكلمة مرور."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This HistoryLib archive is password protected."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo HistoryLib está protegido con contraseña."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette archive HistoryLib est protégée par mot de passe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот архив HistoryLib защищен паролем."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 HistoryLib 归档受密码保护。"
+          }
+        }
+      }
+    },
     "This action cannot be undone.": {
       "localizations": {
         "ar": {
@@ -13301,46 +15126,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "当前 App 构建版本低于上次打开数据时使用的版本。"
-          }
-        }
-      }
-    },
-    "This HistoryLib archive is password protected.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أرشيف HistoryLib هذا محمي بكلمة مرور."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This HistoryLib archive is password protected."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este archivo HistoryLib está protegido con contraseña."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette archive HistoryLib est protégée par mot de passe."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Этот архив HistoryLib защищен паролем."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此 HistoryLib 归档受密码保护。"
           }
         }
       }
@@ -13879,6 +15664,46 @@
         }
       }
     },
+    "Top Sites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر المواقع زيارة"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Sites"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitios principales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sites les plus visités"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Топ сайтов"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "常去站点"
+          }
+        }
+      }
+    },
     "Top Sites by Visits": {
       "localizations": {
         "ar": {
@@ -14202,46 +16027,6 @@
         }
       }
     },
-    "Unsupported encrypted HistoryLib archive format.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تنسيق أرشيف HistoryLib المشفر غير مدعوم."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unsupported encrypted HistoryLib archive format."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Formato de archivo HistoryLib cifrado no compatible."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Format d'archive HistoryLib crypté non pris en charge."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Неподдерживаемый формат зашифрованного архива HistoryLib."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不支持此加密 HistoryLib 归档格式。"
-          }
-        }
-      }
-    },
     "Unsupported HistoryLib format version: %lld.": {
       "localizations": {
         "ar": {
@@ -14278,6 +16063,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "不支持的 HistoryLib 格式版本：%lld。"
+          }
+        }
+      }
+    },
+    "Unsupported encrypted HistoryLib archive format.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنسيق أرشيف HistoryLib المشفر غير مدعوم."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported encrypted HistoryLib archive format."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato de archivo HistoryLib cifrado no compatible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format d'archive HistoryLib crypté non pris en charge."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неподдерживаемый формат зашифрованного архива HistoryLib."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此加密 HistoryLib 归档格式。"
           }
         }
       }
@@ -14454,6 +16279,46 @@
         }
       }
     },
+    "Use Touch ID, Apple Watch, or your Mac password to continue.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم Touch ID أو Apple Watch أو كلمة مرور Mac للمتابعة."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Touch ID, Apple Watch, or your Mac password to continue."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa Touch ID, Apple Watch o la contraseña de tu Mac para continuar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez Touch ID, l’Apple Watch ou le mot de passe de votre Mac pour continuer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте Touch ID, Apple Watch или пароль Mac, чтобы продолжить."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Touch ID、Apple Watch 或 Mac 密码继续。"
+          }
+        }
+      }
+    },
     "Use the device or manufacturer App Lock, or Private Space when available.": {
       "extractionState": "stale",
       "localizations": {
@@ -14491,46 +16356,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用设备或厂商提供的应用锁，或在可用时使用私密空间。"
-          }
-        }
-      }
-    },
-    "Use Touch ID, Apple Watch, or your Mac password to continue.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استخدم Touch ID أو Apple Watch أو كلمة مرور Mac للمتابعة."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use Touch ID, Apple Watch, or your Mac password to continue."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa Touch ID, Apple Watch o la contraseña de tu Mac para continuar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utilisez Touch ID, l’Apple Watch ou le mot de passe de votre Mac pour continuer."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Используйте Touch ID, Apple Watch или пароль Mac, чтобы продолжить."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用 Touch ID、Apple Watch 或 Mac 密码继续。"
           }
         }
       }
@@ -14761,6 +16586,46 @@
         }
       }
     },
+    "Visits by Hour of Day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الزيارات حسب ساعة اليوم"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visits by Hour of Day"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitas por hora del día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visites par heure"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посещения по часам"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 小时访问分布"
+          }
+        }
+      }
+    },
     "Want more browsers?": {
       "localizations": {
         "ar": {
@@ -14877,6 +16742,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "密码强度较弱"
+          }
+        }
+      }
+    },
+    "Weekday vs. Weekend": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام العمل مقابل عطلة نهاية الأسبوع"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekday vs. Weekend"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre semana y fin de semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine vs week-end"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будни и выходные"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作日与周末"
+          }
+        }
+      }
+    },
+    "Weekdays · %lld%%": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام العمل · %lld%%"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdays · %lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre semana · %lld%%"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine · %lld%%"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будни · %lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作日 · %lld%%"
+          }
+        }
+      }
+    },
+    "Weekends · %lld%%": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عطلة نهاية الأسبوع · %lld%%"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekends · %lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin de semana · %lld%%"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week-end · %lld%%"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выходные · %lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "周末 · %lld%%"
           }
         }
       }
@@ -15078,6 +17063,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "昨天"
+          }
+        }
+      }
+    },
+    "Your most active month of the year": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر شهر نشاطًا لك خلال العام"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your most active month of the year"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu mes más activo del año"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre mois le plus actif de l'année"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш самый активный месяц года"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这一年你最活跃的月份"
+          }
+        }
+      }
+    },
+    "Your most visited places": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر الأماكن التي زرتها"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your most visited places"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus lugares más visitados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos destinations les plus fréquentes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваши самые частые сайты"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你最常驻足的地方"
           }
         }
       }
@@ -15325,442 +17390,719 @@
         }
       }
     },
-    "Open in Internet Archive": {
+    "check iCloud sync": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in Internet Archive"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Internet Archive 中打开"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "فتح في Internet Archive"
+            "value": "تحقق من مزامنة iCloud"
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir dans Internet Archive"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть в Internet Archive"
+            "value": "check iCloud sync"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir en Internet Archive"
+            "value": "comprobar la sincronización de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vérifier la synchronisation iCloud"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "проверить синхронизацию с iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查 iCloud 同步"
           }
         }
       }
     },
-    "CSV is for analysis and portability, not backup or sync.": {
+    "delete records": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CSV is for analysis and portability, not backup or sync."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CSV 用于分析和数据迁移，不用于备份或同步。"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يُستخدم CSV للتحليل والنقل فقط، وليس للنسخ الاحتياطي أو المزامنة."
+            "value": "حذف السجلات"
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le format CSV sert à l’analyse et à la portabilité, pas à la sauvegarde ni à la synchronisation."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CSV предназначен для анализа и переноса данных, а не для резервного копирования или синхронизации."
+            "value": "delete records"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "CSV sirve para análisis y portabilidad, no para copias de seguridad ni sincronización."
+            "value": "eliminar registros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "supprimer des enregistrements"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "удалить записи"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除记录"
           }
         }
       }
     },
-    "Delete by Domain": {
+    "iCloud": {
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete by Domain"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按域名删除"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حذف حسب النطاق"
+            "value": "iCloud"
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer par domaine"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить по домену"
+            "value": "iCloud"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar por dominio"
+            "value": "iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
           }
         }
       }
     },
-    "Include Subdomains": {
+    "iCloud Account": {
+      "extractionState": "manual",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Include Subdomains"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "包含子域名"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تضمين النطاقات الفرعية"
+            "value": "حساب iCloud"
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inclure les sous-domaines"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включить поддомены"
+            "value": "iCloud Account"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Incluir subdominios"
+            "value": "Cuenta de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte iCloud"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учётная запись iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 账户"
           }
         }
       }
     },
-    "Confirm Domain Delete": {
+    "iCloud Service": {
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confirm Domain Delete"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "确认按域名删除"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تأكيد حذف النطاق"
+            "value": "خدمة iCloud"
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirmer la suppression par domaine"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подтвердите удаление по домену"
+            "value": "iCloud Service"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirmar eliminación por dominio"
+            "value": "Servicio de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service iCloud"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервис iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 服务"
           }
         }
       }
     },
-    "Delete all records matching %@ and its subdomains? This action cannot be undone.": {
+    "iCloud Sync Information": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete all records matching %@ and its subdomains? This action cannot be undone."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要删除所有匹配 %@ 及其子域名的记录吗？此操作无法撤销。"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@ ونطاقاته الفرعية؟ لا يمكن التراجع عن هذا الإجراء."
+            "value": "معلومات مزامنة iCloud"
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer tous les enregistrements correspondant à %@ et à ses sous-domaines ? Cette action est irréversible."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить все записи для %@ и его поддоменов? Это действие нельзя отменить."
+            "value": "iCloud Sync Information"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar todos los registros que coincidan con %@ y sus subdominios? Esta acción no se puede deshacer."
+            "value": "Información de sincronización de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informations de synchronisation iCloud"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Информация о синхронизации iCloud"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步信息"
           }
         }
       }
     },
-    "Delete all records matching %@? This action cannot be undone.": {
+    "iCloud sync is disabled in Settings.": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete all records matching %@? This action cannot be undone."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要删除所有匹配 %@ 的记录吗？此操作无法撤销。"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@؟ لا يمكن التراجع عن هذا الإجراء."
+            "value": "تم تعطيل مزامنة iCloud في الإعدادات."
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer tous les enregistrements correspondant à %@ ? Cette action est irréversible."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить все записи для %@? Это действие нельзя отменить."
+            "value": "iCloud sync is disabled in Settings."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar todos los registros que coincidan con %@? Esta acción no se puede deshacer."
+            "value": "La sincronización de iCloud está deshabilitada en Configuración."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synchronisation iCloud est désactivée dans Paramètres."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация с iCloud отключена в настройках."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在设置中关闭 iCloud 同步。"
           }
         }
       }
     },
-    "Delete Site for This Day": {
+    "iCloud sync is disabled in Settings. History changes are stored locally on this device.": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete Site for This Day"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除该网站当天的记录"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حذف هذا الموقع لهذا اليوم"
+            "value": "تم تعطيل مزامنة iCloud في الإعدادات. يتم تخزين تغييرات السجل محليًا على هذا الجهاز."
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer ce site pour ce jour"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить этот сайт за этот день"
+            "value": "iCloud sync is disabled in Settings. History changes are stored locally on this device."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar este sitio de este día"
+            "value": "La sincronización de iCloud está deshabilitada en Configuración. Los cambios del historial se almacenan localmente en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synchronisation iCloud est désactivée dans Paramètres. Les modifications de l'historique sont stockées localement sur cet appareil."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация с iCloud отключена в настройках. Изменения истории хранятся локально на этом устройстве."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在设置中关闭 iCloud 同步。历史更改将存储在此设备本地。"
           }
         }
       }
     },
-    "Delete %lld records for %@ on this day? This action cannot be undone.": {
+    "iCloud sync is on.": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete %lld records for %@ on this day? This action cannot be undone."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要删除 %2$@ 在当天的 %1$lld 条记录吗？此操作无法撤销。"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هل تريد حذف %1$lld سجل لـ %2$@ في هذا اليوم؟ لا يمكن التراجع عن هذا الإجراء."
+            "value": "مزامنة iCloud قيد التشغيل."
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer %1$lld enregistrements pour %2$@ ce jour-là ? Cette action est irréversible."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить %1$lld записей для %2$@ за этот день? Это действие нельзя отменить."
+            "value": "iCloud sync is on."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar %1$lld registros de %2$@ en este día? Esta acción no se puede deshacer."
+            "value": "La sincronización de iCloud está activada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synchronisation iCloud est activée."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация с iCloud включена."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步已开启。"
           }
         }
       }
     },
-    "Domain delete failed: %@": {
+    "iCloud sync is on.\nRecords on this device: %lld\n%@": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Domain delete failed: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按域名删除失败：%@"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "فشل حذف النطاق: %@"
+            "value": "مزامنة iCloud قيد التشغيل.\nعدد السجلات على هذا الجهاز: %lld\n%@"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "iCloud sync is on.\nRecord on this device: %lld\n%@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "iCloud sync is on.\nRecords on this device: %lld\n%@"
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "iCloud sync is on.\nRecord on this device: %lld\n%@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "iCloud sync is on.\nRecords on this device: %lld\n%@"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La sincronización de iCloud está activada.\nRegistros en este dispositivo: %lld\n%@"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La sincronización de iCloud está activada.\nRegistro en este dispositivo: %lld\n%@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La sincronización de iCloud está activada.\nRegistros en este dispositivo: %lld\n%@"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec de la suppression par domaine : %@"
+          "variations": {
+            "plural": {
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La synchronisation iCloud est activée.\nEnregistrements sur cet appareil : %lld\n%@"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La synchronisation iCloud est activée.\nEnregistrement sur cet appareil : %lld\n%@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La synchronisation iCloud est activée.\nEnregistrements sur cet appareil : %lld\n%@"
+                }
+              }
+            }
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось удалить по домену: %@"
+            "value": "Синхронизация iCloud включена.\nЗаписей на этом устройстве: %lld\n%@"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar por dominio: %@"
+            "value": "iCloud 同步已开启。\n此设备上的记录数：%1$lld\n%2$@"
           }
         }
       }
     },
-    "Domain": {
+    "iCloud syncing is handled entirely by Apple. HistoryLib cannot see the current sync progress, force a sync, or control which records sync and when.": {
+      "extractionState": "stale",
       "localizations": {
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Domain"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "域名"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "النطاق"
+            "value": "تتم معالجة مزامنة iCloud بالكامل بواسطة Apple. لا يمكن لـ HistoryLib رؤية تقدم المزامنة الحالية، أو فرض المزامنة، أو التحكم في السجلات التي تتم مزامنتها ومتى."
           }
         },
-        "fr": {
+        "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domaine"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Домен"
+            "value": "iCloud syncing is handled entirely by Apple. HistoryLib cannot see the current sync progress, force a sync, or control which records sync and when."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dominio"
+            "value": "La sincronización de iCloud está a cargo exclusivamente de Apple. HistoryLib no puede ver el progreso de la sincronización actual, forzar una sincronización ni controlar qué registros se sincronizan y cuándo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synchronisation iCloud est entièrement gérée par Apple. HistoryLib ne peut pas voir la progression de la synchronisation actuelle, forcer une synchronisation ou contrôler quels enregistrements sont synchronisés et quand."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация iCloud полностью осуществляется Apple. HistoryLib не может видеть текущий ход синхронизации, принудительно выполнять синхронизацию или контролировать, какие записи синхронизации и когда."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步完全由 Apple 系统控制。HistoryLib 无法获知当前同步进度、强制开始同步，也无法精细控制哪些记录在何时同步。"
+          }
+        }
+      }
+    },
+    "iOS and iPadOS": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS وiPadOS"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS and iPadOS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS y iPadOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS et iPadOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS и iPadOS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 和 iPadOS"
+          }
+        }
+      }
+    },
+    "import": {
+      "extractionState": "stale",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستورد"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "импортировать"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入"
+          }
+        }
+      }
+    },
+    "macOS": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        }
+      }
+    },
+    "macOS: HistoryLib's privacy lock is enabled by default. Open HistoryLib Settings and turn off Require authentication at launch if you do not want it.": {
+      "extractionState": "stale",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS: قفل الخصوصية في HistoryLib مفعّل افتراضياً. افتح إعدادات HistoryLib وعطّل طلب المصادقة عند التشغيل إذا لم ترده."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS: HistoryLib's privacy lock is enabled by default. Open HistoryLib Settings and turn off Require authentication at launch if you do not want it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS: el bloqueo de privacidad de HistoryLib está activado de forma predeterminada. Abre los ajustes de HistoryLib y desactiva Requerir autenticación al iniciar si no lo quieres."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS : le verrouillage de confidentialité de HistoryLib est activé par défaut. Ouvrez les réglages de HistoryLib et désactivez Exiger une authentification au lancement si vous ne le souhaitez pas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS: блокировка конфиденциальности HistoryLib включена по умолчанию. Откройте настройки HistoryLib и отключите требование аутентификации при запуске, если оно не нужно."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS：HistoryLib 默认启用隐私锁。如不需要，请打开 HistoryLib 设置并关闭“启动时要求认证”。"
+          }
+        }
+      }
+    },
+    "the disposable cache": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذاكرة التخزين المؤقت القابلة للتخلص منها"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the disposable cache"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la caché desechable"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le cache temporaire"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "временный кэш"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可清理缓存"
           }
         }
       }

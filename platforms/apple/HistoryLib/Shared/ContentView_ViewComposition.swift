@@ -211,6 +211,9 @@ extension ContentView {
                 snapshot: latestSummarySnapshot,
                 onSearchHost: { host in
                     applySearchFilter(HistorySearchFilter(domain: host))
+                },
+                onCopyURL: { url in
+                    copyFullURLWithFeedback(url)
                 }
             )
         }
