@@ -30,14 +30,6 @@ struct LibrarySearchField: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 44)
         .searchFieldSurface()
-        .overlay(
-            Capsule()
-                .strokeBorder(
-                    isFocused ? Color.accentColor.opacity(0.6) : Color.primary.opacity(0.08),
-                    lineWidth: isFocused ? 1.5 : 0.75
-                )
-                .allowsHitTesting(false)
-        )
         .contentShape(Capsule())
         .onTapGesture {
             if !isFocused {
