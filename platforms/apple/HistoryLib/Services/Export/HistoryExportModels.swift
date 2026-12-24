@@ -2,10 +2,11 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-enum HistoryExportFormat: String, CaseIterable, Identifiable {
+nonisolated enum HistoryExportFormat: String, CaseIterable, Identifiable, Sendable {
     case historyLib
     case safari
     case googleTakeout
+    case csv
 
     var id: String { rawValue }
 
@@ -17,6 +18,8 @@ enum HistoryExportFormat: String, CaseIterable, Identifiable {
             return "Safari"
         case .googleTakeout:
             return "Google Takeout"
+        case .csv:
+            return "CSV"
         }
     }
 
@@ -28,11 +31,13 @@ enum HistoryExportFormat: String, CaseIterable, Identifiable {
             return "safari"
         case .googleTakeout:
             return "google-takeout"
+        case .csv:
+            return "historylib-csv"
         }
     }
 }
 
-enum HistoryExportSplit: String, CaseIterable, Identifiable {
+nonisolated enum HistoryExportSplit: String, CaseIterable, Identifiable, Sendable {
     case single
     case year
     case month
@@ -67,15 +72,15 @@ enum HistoryExportSplit: String, CaseIterable, Identifiable {
     }
 }
 
-struct PreparedExportFile {
+nonisolated struct PreparedExportFile: Sendable {
     let fileURL: URL
     let contentType: UTType
     let defaultFilename: String
     let cleanupDirectoryURL: URL
 }
 
-struct HistoryExportProgress {
-    enum Phase {
+nonisolated struct HistoryExportProgress: Sendable {
+    enum Phase: Sendable {
         case preparing
         case exporting
         case packaging
@@ -86,8 +91,10 @@ struct HistoryExportProgress {
     let message: String
 }
 
+typealias HistoryExportProgressHandler = @Sendable (HistoryExportProgress) -> Void
+
 struct ExportFileDocument: FileDocument {
-    static var readableContentTypes: [UTType] = [.json, .zip, .data]
+    static var readableContentTypes: [UTType] = [.json, .zip, .commaSeparatedText, .data]
 
     let sourceFileURL: URL
 

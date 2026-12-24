@@ -1,6 +1,6 @@
 import Foundation
 
-enum ChromeTakeoutStreamError: LocalizedError {
+nonisolated enum ChromeTakeoutStreamError: LocalizedError, Sendable {
     case missingHistoryArray
     case truncatedJSON
 
@@ -14,7 +14,7 @@ enum ChromeTakeoutStreamError: LocalizedError {
     }
 }
 
-struct ChromeTakeoutRecord: Decodable {
+nonisolated struct ChromeTakeoutRecord: Decodable {
     let url: String?
     let title: String?
     let timeUsec: Int64?
@@ -34,7 +34,7 @@ struct ChromeTakeoutRecord: Decodable {
 }
 
 /// One bounded JSON value is read on a background actor at a time.
-struct ChromeTakeoutStreamParser {
+nonisolated struct ChromeTakeoutStreamParser {
     func parse(url: URL, onRecord: (ChromeTakeoutRecord) throws -> Void) async throws -> Int {
         let reader = try HistoryJSONArrayReader(url: url, arrayKey: "Browser History")
         var malformedRecordCount = 0

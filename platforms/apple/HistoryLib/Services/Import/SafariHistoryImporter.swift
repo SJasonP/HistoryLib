@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 import ZIPFoundation
 
-struct SafariImportReport {
+nonisolated struct SafariImportReport: Sendable {
     let scannedJSONFileCount: Int
     let validJSONFileCount: Int
     let importedRecordCount: Int
@@ -10,7 +10,7 @@ struct SafariImportReport {
     let failures: [ImportFileFailure]
 }
 
-enum SafariImportError: LocalizedError {
+nonisolated enum SafariImportError: LocalizedError, Sendable {
     case unsupportedInputType
     case unzipFailed(message: String)
 
@@ -24,7 +24,7 @@ enum SafariImportError: LocalizedError {
     }
 }
 
-final class SafariHistoryImporter {
+nonisolated final class SafariHistoryImporter {
     private let insertBatchSize = 1_000
 
     func looksLikeSafariHistorySource(_ url: URL) async -> Bool {
@@ -50,6 +50,7 @@ final class SafariHistoryImporter {
     func importFrom(
         url: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer? = nil,
         dedupOptions: ImportDedupOptions = ImportDedupOptions(),
         progress: HistoryImportProgressHandler? = nil
     ) async throws -> SafariImportReport {
@@ -58,15 +59,15 @@ final class SafariHistoryImporter {
         _ = fm.fileExists(atPath: url.path, isDirectory: &isDirectory)
 
         if isDirectory.boolValue {
-            return try await importFromDirectory(url, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importFromDirectory(url, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
 
         let ext = url.pathExtension.lowercased()
         if ext == "json" {
-            return try await importJSONFiles([url], modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importJSONFiles([url], modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
         if ext == "zip" {
-            return try await importFromZip(url, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importFromZip(url, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
 
         throw SafariImportError.unsupportedInputType
@@ -75,11 +76,12 @@ final class SafariHistoryImporter {
     private func importFromDirectory(
         _ directoryURL: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> SafariImportReport {
         let jsonFiles = collectJSONFiles(in: directoryURL)
-        return try await importJSONFiles(jsonFiles, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+        return try await importJSONFiles(jsonFiles, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
     }
 
     private func collectJSONFiles(in directoryURL: URL) -> [URL] {
@@ -141,6 +143,7 @@ final class SafariHistoryImporter {
     private func importJSONFiles(
         _ files: [URL],
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> SafariImportReport {
@@ -150,6 +153,8 @@ final class SafariHistoryImporter {
         var failures: [ImportFileFailure] = []
         var pendingRecords: [PendingImportRecord] = []
         var pendingBytes = 0
+        var activeContext = modelContext
+        var flushCount = 0
         let recordDecoder = JSONDecoder()
 
         let totalFiles = max(files.count, 1)
@@ -210,12 +215,16 @@ final class SafariHistoryImporter {
                     if pendingRecords.count >= insertBatchSize || pendingBytes >= HistoryTransferLimits.batchBytes {
                         let flushResult = try ImportDeduplicator.flush(
                             &pendingRecords,
-                            modelContext: modelContext,
+                            modelContext: activeContext,
                             dedupOptions: dedupOptions
                         )
                         importedRecordCount += flushResult.imported
                         skippedRecordCount += flushResult.skipped
                         pendingBytes = 0
+                        flushCount += 1
+                        if let modelContainer, flushCount.isMultiple(of: 10) {
+                            activeContext = ModelContext(modelContainer)
+                        }
                         progress?(HistoryImportProgress(
                             fraction: Double(fileIndex) / Double(totalFiles),
                             message: String(localized: "Importing records (\(importedRecordCount))..."),
@@ -237,7 +246,7 @@ final class SafariHistoryImporter {
         if !pendingRecords.isEmpty {
             let flushResult = try ImportDeduplicator.flush(
                 &pendingRecords,
-                modelContext: modelContext,
+                modelContext: activeContext,
                 dedupOptions: dedupOptions
             )
             importedRecordCount += flushResult.imported
@@ -256,6 +265,7 @@ final class SafariHistoryImporter {
     private func importFromZip(
         _ zipURL: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> SafariImportReport {
@@ -276,7 +286,7 @@ final class SafariHistoryImporter {
             throw SafariImportError.unzipFailed(message: error.localizedDescription)
         }
 
-        return try await importFromDirectory(tempDir, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+        return try await importFromDirectory(tempDir, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
     }
 }
 

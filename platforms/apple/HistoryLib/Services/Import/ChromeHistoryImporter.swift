@@ -18,7 +18,7 @@ import ZIPFoundation
 // Takeout carries no visit_count, no redirect chain, and no metadata block, so
 // those fields are left at their defaults.
 
-enum ChromeImportError: LocalizedError {
+nonisolated enum ChromeImportError: LocalizedError, Sendable {
     case unsupportedInputType
     case unzipFailed(message: String)
 
@@ -34,7 +34,7 @@ enum ChromeImportError: LocalizedError {
     }
 }
 
-final class ChromeHistoryImporter {
+nonisolated final class ChromeHistoryImporter {
     private let insertBatchSize = 1_000
 
     /// Bytes inspected when sniffing a file. Takeout history files are commonly
@@ -65,6 +65,7 @@ final class ChromeHistoryImporter {
     func importFrom(
         url: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer? = nil,
         dedupOptions: ImportDedupOptions = ImportDedupOptions(),
         progress: HistoryImportProgressHandler? = nil
     ) async throws -> HistoryImportReport {
@@ -73,7 +74,7 @@ final class ChromeHistoryImporter {
         _ = fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory)
 
         if isDirectory.boolValue {
-            return try await importFromDirectory(url, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importFromDirectory(url, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
 
         let ext = url.pathExtension.lowercased()
@@ -82,12 +83,13 @@ final class ChromeHistoryImporter {
                 [url],
                 scannedFileCount: 1,
                 modelContext: modelContext,
+                modelContainer: modelContainer,
                 dedupOptions: dedupOptions,
                 progress: progress
             )
         }
         if ext == "zip" {
-            return try await importFromZip(url, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importFromZip(url, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
 
         throw ChromeImportError.unsupportedInputType
@@ -96,6 +98,7 @@ final class ChromeHistoryImporter {
     private func importFromDirectory(
         _ directoryURL: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
@@ -108,6 +111,7 @@ final class ChromeHistoryImporter {
             historyFiles,
             scannedFileCount: jsonFiles.count,
             modelContext: modelContext,
+            modelContainer: modelContainer,
             dedupOptions: dedupOptions,
             progress: progress
         )
@@ -116,6 +120,7 @@ final class ChromeHistoryImporter {
     private func importFromZip(
         _ zipURL: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
@@ -136,13 +141,14 @@ final class ChromeHistoryImporter {
             throw ChromeImportError.unzipFailed(message: error.localizedDescription)
         }
 
-        return try await importFromDirectory(tempDir, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+        return try await importFromDirectory(tempDir, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
     }
 
     private func importJSONFiles(
         _ files: [URL],
         scannedFileCount: Int,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
@@ -152,6 +158,8 @@ final class ChromeHistoryImporter {
         var failures: [ImportFileFailure] = []
         var pendingRecords: [PendingImportRecord] = []
         var pendingBytes = 0
+        var activeContext = modelContext
+        var flushCount = 0
 
         let totalFiles = max(files.count, 1)
         for (fileIndex, file) in files.enumerated() {
@@ -206,12 +214,16 @@ final class ChromeHistoryImporter {
                     if pendingRecords.count >= insertBatchSize || pendingBytes >= HistoryTransferLimits.batchBytes {
                         let flushResult = try ImportDeduplicator.flush(
                             &pendingRecords,
-                            modelContext: modelContext,
+                            modelContext: activeContext,
                             dedupOptions: dedupOptions
                         )
                         importedRecordCount += flushResult.imported
                         skippedRecordCount += flushResult.skipped
                         pendingBytes = 0
+                        flushCount += 1
+                        if let modelContainer, flushCount.isMultiple(of: 10) {
+                            activeContext = ModelContext(modelContainer)
+                        }
                         progress?(HistoryImportProgress(
                             fraction: Double(fileIndex) / Double(totalFiles),
                             message: String(localized: "Importing records (\(importedRecordCount))..."),
@@ -233,7 +245,7 @@ final class ChromeHistoryImporter {
         if !pendingRecords.isEmpty {
             let flushResult = try ImportDeduplicator.flush(
                 &pendingRecords,
-                modelContext: modelContext,
+                modelContext: activeContext,
                 dedupOptions: dedupOptions
             )
             importedRecordCount += flushResult.imported

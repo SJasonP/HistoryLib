@@ -2,13 +2,13 @@ import Foundation
 import SwiftData
 import UniformTypeIdentifiers
 
-extension HistoryExporter {
+nonisolated extension HistoryExporter {
     func prepareSafariExport(
-        modelContext: ModelContext,
+        modelContainer: ModelContainer,
         totalRecords: Int,
         split: HistoryExportSplit,
         tempRoot: URL,
-        progress: ((HistoryExportProgress) -> Void)?
+        progress: HistoryExportProgressHandler?
     ) async throws -> PreparedExportFile {
         let fileManager = FileManager.default
         let exportTime = Date()
@@ -22,7 +22,7 @@ extension HistoryExporter {
         var currentWriter: JSONHistoryFileWriter?
         var progressThrottle = ExportProgressThrottle()
 
-        try await enumerateAllItems(modelContext: modelContext) { item in
+        try await enumerateAllItems(modelContainer: modelContainer) { item in
             let relativePath = safariGroupedRelativePath(for: item.visitedAt, split: split)
             if currentRelativePath != relativePath {
                 try currentWriter?.finish()

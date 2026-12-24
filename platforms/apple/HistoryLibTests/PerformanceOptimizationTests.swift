@@ -1,4 +1,5 @@
 import Foundation
+import os
 import SwiftData
 import Testing
 @testable import History_Lib
@@ -186,22 +187,24 @@ struct PerformanceOptimizationTests {
         }
 
         for format in [HistoryExportFormat.safari, .googleTakeout, .historyLib] {
-            var callbackCount = 0
-            var lastFraction = 0.0
+            let progressState = OSAllocatedUnfairLock(initialState: (count: 0, lastFraction: 0.0))
             let prepared = try await HistoryExporter().prepareExportFile(
                 modelContext: source.context,
                 format: format,
                 split: .single,
                 password: nil,
                 progress: { progress in
-                    callbackCount += 1
-                    lastFraction = progress.fraction
+                    progressState.withLock { state in
+                        state.count += 1
+                        state.lastFraction = progress.fraction
+                    }
                 }
             )
             defer { try? FileManager.default.removeItem(at: prepared.cleanupDirectoryURL) }
 
-            #expect(callbackCount < 50)
-            #expect(lastFraction == 1.0)
+            let finalState = progressState.withLock { $0 }
+            #expect(finalState.count < 50)
+            #expect(finalState.lastFraction == 1.0)
 
             if format == .historyLib || format == .safari {
                 let target = try TestFixture()

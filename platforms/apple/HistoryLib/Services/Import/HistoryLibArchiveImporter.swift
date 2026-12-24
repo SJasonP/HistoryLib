@@ -3,7 +3,7 @@ import Foundation
 import SwiftData
 import ZIPFoundation
 
-enum HistoryLibImportError: LocalizedError {
+nonisolated enum HistoryLibImportError: LocalizedError, Sendable {
     case unsupportedInputType
     case missingManifest
     case invalidManifest
@@ -44,7 +44,7 @@ enum HistoryLibImportError: LocalizedError {
     }
 }
 
-final class HistoryLibArchiveImporter {
+nonisolated final class HistoryLibArchiveImporter {
     private let insertBatchSize = 1_000
     private let decoder = JSONDecoder()
     private let maxManifestBytes = 1 * 1024 * 1024
@@ -53,6 +53,7 @@ final class HistoryLibArchiveImporter {
     func importFrom(
         url: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer? = nil,
         password: String? = nil,
         dedupOptions: ImportDedupOptions = ImportDedupOptions(),
         progress: HistoryImportProgressHandler? = nil
@@ -62,7 +63,7 @@ final class HistoryLibArchiveImporter {
         _ = fm.fileExists(atPath: url.path, isDirectory: &isDirectory)
 
         if isDirectory.boolValue {
-            return try await importFromDirectory(url, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importFromDirectory(url, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
 
         let ext = url.pathExtension.lowercased()
@@ -76,11 +77,12 @@ final class HistoryLibArchiveImporter {
                     url,
                     password: normalizedPassword,
                     modelContext: modelContext,
+                    modelContainer: modelContainer,
                     dedupOptions: dedupOptions,
                     progress: progress
                 )
             }
-            return try await importFromZipFile(url, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+            return try await importFromZipFile(url, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
         }
 
         throw HistoryLibImportError.unsupportedInputType
@@ -90,6 +92,7 @@ final class HistoryLibArchiveImporter {
         _ encryptedURL: URL,
         password: String,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
@@ -118,6 +121,7 @@ final class HistoryLibArchiveImporter {
         return try await importFromZipFile(
             decryptedURL,
             modelContext: modelContext,
+            modelContainer: modelContainer,
             dedupOptions: dedupOptions,
             progress: progress
         )
@@ -146,6 +150,7 @@ final class HistoryLibArchiveImporter {
     private func importFromZipFile(
         _ zipURL: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
@@ -161,12 +166,13 @@ final class HistoryLibArchiveImporter {
         progress?(HistoryImportProgress(fraction: nil, message: String(localized: "Extracting archive...")))
         await Task.yield()
         try await ImportZipArchive.extractInBackground(at: zipURL, to: tempDir)
-        return try await importFromDirectory(tempDir, modelContext: modelContext, dedupOptions: dedupOptions, progress: progress)
+        return try await importFromDirectory(tempDir, modelContext: modelContext, modelContainer: modelContainer, dedupOptions: dedupOptions, progress: progress)
     }
 
     private func importFromDirectory(
         _ directoryURL: URL,
         modelContext: ModelContext,
+        modelContainer: ModelContainer?,
         dedupOptions: ImportDedupOptions,
         progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
@@ -193,6 +199,8 @@ final class HistoryLibArchiveImporter {
         var processedRecords = 0
         var pendingRecords: [PendingImportRecord] = []
         var pendingBytes = 0
+        var activeContext = modelContext
+        var flushCount = 0
 
         // Flush inside a chunk, bounded by both count and retained string bytes.
         for entry in chunkEntries {
@@ -207,12 +215,16 @@ final class HistoryLibArchiveImporter {
                 if pendingRecords.count >= self.insertBatchSize || pendingBytes >= HistoryTransferLimits.batchBytes {
                     let flushResult = try ImportDeduplicator.flush(
                         &pendingRecords,
-                        modelContext: modelContext,
+                        modelContext: activeContext,
                         dedupOptions: dedupOptions
                     )
                     importedRecordCount += flushResult.imported
                     skippedRecordCount += flushResult.skipped
                     pendingBytes = 0
+                    flushCount += 1
+                    if let modelContainer, flushCount.isMultiple(of: 10) {
+                        activeContext = ModelContext(modelContainer)
+                    }
                     await Task.yield()
                 }
             }
@@ -230,7 +242,7 @@ final class HistoryLibArchiveImporter {
         if !pendingRecords.isEmpty {
             let flushResult = try ImportDeduplicator.flush(
                 &pendingRecords,
-                modelContext: modelContext,
+                modelContext: activeContext,
                 dedupOptions: dedupOptions
             )
             importedRecordCount += flushResult.imported
@@ -552,7 +564,7 @@ final class HistoryLibArchiveImporter {
     }
 }
 
-private struct HLManifestEnvelope: Decodable {
+private nonisolated struct HLManifestEnvelope: Decodable {
     let format: String
     let formatVersion: Int
     let recordCount: Int
@@ -568,11 +580,11 @@ private struct HLManifestEnvelope: Decodable {
     }
 }
 
-private struct HLManifestIndexesEnvelope: Decodable {
+private nonisolated struct HLManifestIndexesEnvelope: Decodable {
     let chunks: String?
 }
 
-private struct HLChunkIndexEntryEnvelope: Decodable {
+private nonisolated struct HLChunkIndexEntryEnvelope: Decodable {
     let id: Int
     let path: String
     let recordCount: Int
@@ -590,7 +602,7 @@ private struct HLChunkIndexEntryEnvelope: Decodable {
     }
 }
 
-private struct HLChunkRecord: Decodable {
+private nonisolated struct HLChunkRecord: Decodable {
     let u: String?
     let ts: Int64?
     let t: String?

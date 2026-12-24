@@ -1,16 +1,16 @@
 import Foundation
 import UniformTypeIdentifiers
 
-struct ImportFileFailure {
+nonisolated struct ImportFileFailure: Sendable {
     let fileName: String
     let reason: String
 }
 
-struct ImportDedupOptions: Sendable {
+nonisolated struct ImportDedupOptions: Sendable {
     var enableNearDuplicateTolerance: Bool
     var nearDuplicateToleranceSeconds: Int64
 
-    nonisolated init(
+    init(
         enableNearDuplicateTolerance: Bool = true,
         nearDuplicateToleranceSeconds: Int64 = 1
     ) {
@@ -19,7 +19,7 @@ struct ImportDedupOptions: Sendable {
     }
 }
 
-enum HistoryImportFormatResolved: String {
+nonisolated enum HistoryImportFormatResolved: String, Sendable {
     case safari
     case chrome
     case historyLib
@@ -36,7 +36,7 @@ enum HistoryImportFormatResolved: String {
     }
 }
 
-enum HistoryImportError: LocalizedError {
+nonisolated enum HistoryImportError: LocalizedError, Sendable {
     case unrecognizedFormat
 
     var errorDescription: String? {
@@ -47,7 +47,7 @@ enum HistoryImportError: LocalizedError {
     }
 }
 
-struct HistoryImportReport {
+nonisolated struct HistoryImportReport: Sendable {
     let format: HistoryImportFormatResolved
     let scannedFileCount: Int
     let validFileCount: Int
@@ -58,7 +58,7 @@ struct HistoryImportReport {
 
 /// Progress for a running import. `fraction` is nil when the total is not yet
 /// known (shown as an indeterminate bar).
-struct HistoryImportProgress {
+nonisolated struct HistoryImportProgress: Sendable {
     let fraction: Double?
     let message: String
     let importedRecordCount: Int
@@ -77,7 +77,7 @@ struct HistoryImportProgress {
     }
 }
 
-typealias HistoryImportProgressHandler = (HistoryImportProgress) -> Void
+typealias HistoryImportProgressHandler = @Sendable (HistoryImportProgress) -> Void
 
 extension UTType {
     static var historyLibArchive: UTType {

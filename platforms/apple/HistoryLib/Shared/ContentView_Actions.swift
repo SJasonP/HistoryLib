@@ -63,7 +63,7 @@ extension ContentView {
     /// security-scoped access window so iCloud items are materialized and the
     /// sandbox permits the copy. The caller owns cleanup of the returned URL's
     /// parent staging directory.
-    func stageImportedItem(_ sourceURL: URL) throws -> URL {
+    nonisolated static func stageImportedItem(_ sourceURL: URL) throws -> URL {
         let fileManager = FileManager.default
         let stagingRoot = fileManager.temporaryDirectory
             .appendingPathComponent("Staging", isDirectory: true)
@@ -151,7 +151,9 @@ extension ContentView {
                 // elsewhere (Files / iCloud Drive); reading or memory-mapping it in
                 // place can be denied by the sandbox on iOS. Working on a local
                 // copy avoids that and any security-scope lifetime issues.
-                let localURL = try stageImportedItem(url)
+                let localURL = try await Task.detached(priority: .userInitiated) {
+                    try Self.stageImportedItem(url)
+                }.value
                 stagedURL = localURL
 
                 if HistoryLibEncryptedArchive.isEncryptedArchive(localURL) {
@@ -165,12 +167,14 @@ extension ContentView {
 
                 let report = try await importer.importFrom(
                     url: localURL,
-                    modelContext: modelContext,
+                    modelContainer: modelContext.container,
                     progress: { progress in
-                        importProgressFraction = progress.fraction
-                        importProgressMessage = progress.message
-                        importProgressImportedRecordCount = progress.importedRecordCount
-                        importProgressSkippedRecordCount = progress.skippedRecordCount
+                        Task { @MainActor in
+                            importProgressFraction = progress.fraction
+                            importProgressMessage = progress.message
+                            importProgressImportedRecordCount = progress.importedRecordCount
+                            importProgressSkippedRecordCount = progress.skippedRecordCount
+                        }
                     }
                 )
 
@@ -219,13 +223,15 @@ extension ContentView {
             do {
                 let report = try await importer.importFrom(
                     url: stagedURL,
-                    modelContext: modelContext,
+                    modelContainer: modelContext.container,
                     password: password,
                     progress: { progress in
-                        importProgressFraction = progress.fraction
-                        importProgressMessage = progress.message
-                        importProgressImportedRecordCount = progress.importedRecordCount
-                        importProgressSkippedRecordCount = progress.skippedRecordCount
+                        Task { @MainActor in
+                            importProgressFraction = progress.fraction
+                            importProgressMessage = progress.message
+                            importProgressImportedRecordCount = progress.importedRecordCount
+                            importProgressSkippedRecordCount = progress.skippedRecordCount
+                        }
                     }
                 )
                 applyImportReport(report)
@@ -486,62 +492,37 @@ extension ContentView {
             || item.title.localizedCaseInsensitiveContains(query)
     }
 
-    func countRecords(in range: ClosedRange<Date>) -> Int {
-        let start = range.lowerBound
-        let end = range.upperBound
-        let descriptor = FetchDescriptor<Item>(
-            predicate: #Predicate<Item> { item in
-                item.visitedAt >= start && item.visitedAt <= end
-            }
-        )
-
+    func countRecords(in range: ClosedRange<Date>) async -> Int {
         do {
-            return try modelContext.fetchCount(descriptor)
+            let deleter = HistoryBatchDeleter(modelContainer: modelContext.container)
+            return try await deleter.countRecords(in: range)
         } catch {
             return 0
         }
     }
 
-    func deleteRecordsInRange(_ range: ClosedRange<Date>) -> Int {
+    func deleteRecordsInRange(_ range: ClosedRange<Date>) async -> Int {
         guard canMutateHistoryData else {
             deleteFeedbackMessage = storageModeMessage
             showingDeleteFeedback = true
             return 0
         }
 
-        let start = range.lowerBound
-        let end = range.upperBound
-        var deletedTotal = 0
-
         do {
-            while true {
-                var descriptor = FetchDescriptor<Item>(
-                    predicate: #Predicate<Item> { item in
-                        item.visitedAt >= start && item.visitedAt <= end
-                    },
-                    sortBy: [SortDescriptor(\Item.visitedAt, order: .forward)]
-                )
-                descriptor.fetchLimit = 500
-
-                let records = try modelContext.fetch(descriptor)
-                if records.isEmpty {
-                    break
-                }
-
-                for item in records {
-                    modelContext.delete(item)
-                }
-
+            if modelContext.hasChanges {
                 try modelContext.save()
-                deletedTotal += records.count
             }
-
+            let deleter = HistoryBatchDeleter(modelContainer: modelContext.container)
+            let deletedTotal = try await deleter.deleteRecords(in: range, batchSize: 500)
             scheduleDerivedDataRefresh()
             return deletedTotal
+        } catch is CancellationError {
+            scheduleDerivedDataRefresh()
+            return 0
         } catch {
             deleteFeedbackMessage = String(localized: "Batch delete failed: \(error.localizedDescription)")
             showingDeleteFeedback = true
-            return deletedTotal
+            return 0
         }
     }
 
@@ -590,14 +571,19 @@ extension ContentView {
 
             do {
                 cleanupPreparedExportFiles()
+                if modelContext.hasChanges {
+                    try modelContext.save()
+                }
                 let prepared = try await exporter.prepareExportFile(
-                    modelContext: modelContext,
+                    modelContainer: modelContext.container,
                     format: format,
                     split: split,
                     password: password,
                     progress: { progress in
-                        exportProgressFraction = progress.fraction
-                        exportProgressMessage = progress.message
+                        Task { @MainActor in
+                            exportProgressFraction = progress.fraction
+                            exportProgressMessage = progress.message
+                        }
                     }
                 )
                 try Task.checkCancellation()

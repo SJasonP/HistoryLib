@@ -2,12 +2,12 @@ import Foundation
 import SwiftData
 import UniformTypeIdentifiers
 
-extension HistoryExporter {
+nonisolated extension HistoryExporter {
     func prepareGoogleTakeoutExport(
-        modelContext: ModelContext,
+        modelContainer: ModelContainer,
         totalRecords: Int,
         tempRoot: URL,
-        progress: ((HistoryExportProgress) -> Void)?
+        progress: HistoryExportProgressHandler?
     ) async throws -> PreparedExportFile {
         let fileManager = FileManager.default
         let outputURL = tempRoot.appendingPathComponent("google-takeout.json")
@@ -20,7 +20,7 @@ extension HistoryExporter {
         var progressThrottle = ExportProgressThrottle()
 
         do {
-            try await enumerateAllItems(modelContext: modelContext) { item in
+            try await enumerateAllItems(modelContainer: modelContainer) { item in
                 try writer.appendGoogleTakeout(item: item)
             } onItemProcessed: {
                 processedRecords += 1

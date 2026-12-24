@@ -1,7 +1,7 @@
 import Foundation
 import Sodium
 
-enum HistoryLibEncryptedArchiveError: LocalizedError {
+nonisolated enum HistoryLibEncryptedArchiveError: LocalizedError, Sendable {
     case passwordRequired
     case unsupportedFormat
     case invalidParameters
@@ -24,7 +24,7 @@ enum HistoryLibEncryptedArchiveError: LocalizedError {
     }
 }
 
-enum HistoryLibEncryptedArchive {
+nonisolated enum HistoryLibEncryptedArchive {
     static let chunkSize = 1_048_576
     static let weakPasswordLength = 12
 
@@ -322,7 +322,7 @@ enum HistoryLibEncryptedArchive {
 
 }
 
-enum HistoryLibSensitiveFiles {
+nonisolated enum HistoryLibSensitiveFiles {
     static func applyAttributes(to url: URL) {
         var mutableURL = url
         var values = URLResourceValues()

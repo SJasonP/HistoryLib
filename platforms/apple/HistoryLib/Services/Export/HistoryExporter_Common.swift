@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-extension HistoryExporter {
+nonisolated extension HistoryExporter {
     struct ExportProgressThrottle {
         private let stepSize: Int
         private let minInterval: Duration
@@ -29,16 +29,18 @@ extension HistoryExporter {
     }
 
     func enumerateAllItems(
-        modelContext: ModelContext,
+        modelContainer: ModelContainer,
         handler: (Item) throws -> Void,
         onItemProcessed: (() -> Void)? = nil
     ) async throws {
         var cursor = HistoryKeysetCursor.start
+        var batchCount = 0
+        var context = ModelContext(modelContainer)
 
         while !cursor.isExhausted {
             try Task.checkCancellation()
             let batch = try HistoryKeysetScanner.fetchNextBatch(
-                in: modelContext,
+                in: context,
                 cursor: &cursor,
                 ascending: true,
                 chunkSize: fetchChunkSize
@@ -55,6 +57,11 @@ extension HistoryExporter {
                     await Task.yield()
                 }
             }
+
+            batchCount += 1
+            if batchCount.isMultiple(of: 4) {
+                context = ModelContext(modelContainer)
+            }
         }
     }
 
@@ -69,7 +76,7 @@ extension HistoryExporter {
         total: Int,
         start: Double,
         end: Double,
-        progress: ((HistoryExportProgress) -> Void)?
+        progress: HistoryExportProgressHandler?
     ) {
         guard total > 0 else {
             progress?(.init(phase: phase, fraction: end, message: String(localized: "Exporting records...")))

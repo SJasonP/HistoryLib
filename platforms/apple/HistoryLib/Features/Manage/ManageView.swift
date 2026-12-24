@@ -31,8 +31,8 @@ struct ManageView: View {
     let onExport: (HistoryExportFormat, HistoryExportSplit, String?) -> Void
     let onMeasureStorageUsage: () async -> ClearCacheStorageUsage
     let onClearCache: () async -> DatabaseJournalMaintenance.Outcome
-    let onBatchDelete: (ClosedRange<Date>) -> Int
-    let onCountRecordsInRange: (ClosedRange<Date>) -> Int
+    let onBatchDelete: (ClosedRange<Date>) async -> Int
+    let onCountRecordsInRange: (ClosedRange<Date>) async -> Int
 
     @State private var selectedExportFormat: HistoryExportFormat = .historyLib
     @State private var selectedExportSplit: HistoryExportSplit = .single
@@ -213,7 +213,7 @@ struct ManageView: View {
                 // Debounce rapid date-picker changes, then recompute once.
                 try? await Task.sleep(nanoseconds: 250_000_000)
                 guard !Task.isCancelled else { return }
-                recomputeMatchingDeleteCount()
+                await recomputeMatchingDeleteCount()
             }
             .onChange(of: startDate) { _, newValue in
                 if endDate < newValue {
@@ -246,8 +246,10 @@ struct ManageView: View {
                 Button("Cancel", role: .cancel) { }
                 Button("Delete \(confirmedDeleteCount) Records", role: .destructive) {
                     guard let confirmedDeleteRange else { return }
-                    _ = onBatchDelete(confirmedDeleteRange)
-                    isShowingBatchDeleteSheet = false
+                    Task {
+                        _ = await onBatchDelete(confirmedDeleteRange)
+                        isShowingBatchDeleteSheet = false
+                    }
                 }
             } message: {
                 Text("This action cannot be undone.")
@@ -313,8 +315,15 @@ struct ManageView: View {
         "\(startDate.timeIntervalSince1970)-\(endDate.timeIntervalSince1970)"
     }
 
-    private func recomputeMatchingDeleteCount() {
-        matchingDeleteCount = validRange.map(onCountRecordsInRange) ?? 0
+    private func recomputeMatchingDeleteCount() async {
+        if let validRange {
+            let count = await onCountRecordsInRange(validRange)
+            if !Task.isCancelled {
+                matchingDeleteCount = count
+            }
+        } else {
+            matchingDeleteCount = 0
+        }
     }
 
     private var validRange: ClosedRange<Date>? {

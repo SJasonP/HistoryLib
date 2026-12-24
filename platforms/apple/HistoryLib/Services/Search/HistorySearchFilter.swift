@@ -1,7 +1,7 @@
 import Foundation
 
 /// Validated values, never executable predicates or model-generated queries.
-struct HistorySearchFilter: Equatable, Sendable {
+nonisolated struct HistorySearchFilter: Equatable, Sendable {
     var keywords: [String] = []
     var domain: String = ""
     var browser: String = ""
@@ -71,7 +71,7 @@ struct HistorySearchFilter: Equatable, Sendable {
     }
 }
 
-enum HistorySearchError: LocalizedError {
+nonisolated enum HistorySearchError: LocalizedError, Sendable {
     case invalidCriteria, invalidDomain, invalidDateRange, unavailable, interpretationFailed
 
     var errorDescription: String? {

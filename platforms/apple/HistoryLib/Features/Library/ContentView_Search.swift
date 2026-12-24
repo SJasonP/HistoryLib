@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 extension ContentView {
     var effectiveSearchFilter: HistorySearchFilter {
@@ -47,9 +48,13 @@ extension ContentView {
                 if generation == searchGeneration { isLoadingSearchResults = false }
             }
             do {
-                let page = try await HistorySearchEngine.page(
-                    in: modelContext, filter: filter, cursor: cursor,
-                    scanLimit: searchScanChunkSize, targetMatches: searchPageSize
+                let page = try await HistorySearchEngine.pageInBackground(
+                    container: modelContext.container,
+                    resolvingIn: modelContext,
+                    filter: filter,
+                    cursor: cursor,
+                    scanLimit: searchScanChunkSize,
+                    targetMatches: searchPageSize
                 )
                 try Task.checkCancellation()
                 guard generation == searchGeneration, filter == effectiveSearchFilter else { return }

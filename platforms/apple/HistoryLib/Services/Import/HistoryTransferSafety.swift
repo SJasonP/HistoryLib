@@ -1,6 +1,6 @@
 import Foundation
 
-enum HistoryTransferError: LocalizedError {
+nonisolated enum HistoryTransferError: LocalizedError, Sendable {
     case resourceLimitExceeded
     case invalidJSON
     case invalidTimestamp
@@ -36,7 +36,7 @@ enum HistoryVisitCount {
     }
 }
 
-enum HistoryTimestamp {
+nonisolated enum HistoryTimestamp {
     static func microseconds(from date: Date) throws -> Int64 {
         let rounded = (date.timeIntervalSince1970 * 1_000_000).rounded()
         guard let value = Int64(exactly: rounded) else {

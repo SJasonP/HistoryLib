@@ -1,7 +1,7 @@
 import Foundation
 import ZIPFoundation
 
-enum MinimalZipArchive {
+nonisolated enum MinimalZipArchive {
     static func createZip(fromDirectory directoryURL: URL, to zipURL: URL) throws {
         let fileManager = FileManager.default
         if fileManager.fileExists(atPath: zipURL.path) {

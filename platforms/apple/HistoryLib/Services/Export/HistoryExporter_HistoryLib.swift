@@ -3,13 +3,13 @@ import Foundation
 import SwiftData
 import UniformTypeIdentifiers
 
-extension HistoryExporter {
+nonisolated extension HistoryExporter {
     func prepareHistoryLibExport(
-        modelContext: ModelContext,
+        modelContainer: ModelContainer,
         totalRecords: Int,
         tempRoot: URL,
         password: String?,
-        progress: ((HistoryExportProgress) -> Void)?
+        progress: HistoryExportProgressHandler?
     ) async throws -> PreparedExportFile {
         let fileManager = FileManager.default
         let exportTime = Date()
@@ -37,7 +37,7 @@ extension HistoryExporter {
 
         var processedRecords = 0
         var progressThrottle = ExportProgressThrottle()
-        try await enumerateAllItems(modelContext: modelContext) { item in
+        try await enumerateAllItems(modelContainer: modelContainer) { item in
             let tsUsec = try recordTimeUsec(from: item)
             let record = try HLRecord(from: item, tsUsec: tsUsec)
 
@@ -141,7 +141,8 @@ extension HistoryExporter {
 
         var summaryPath: String?
         var featureFlags = ["prebuilt_time_indexes_v1"]
-        if let snapshot = try latestSummarySnapshot(modelContext: modelContext) {
+        let summaryContext = ModelContext(modelContainer)
+        if let snapshot = try latestSummarySnapshot(modelContext: summaryContext) {
             try fileManager.createDirectory(at: summaryDirectory, withIntermediateDirectories: true)
             summaryPath = "summary/snapshot.json"
             featureFlags.append("summary_snapshot_v1")

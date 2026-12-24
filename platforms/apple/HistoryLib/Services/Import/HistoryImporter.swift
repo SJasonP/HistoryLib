@@ -1,17 +1,57 @@
 import Foundation
 import SwiftData
 
-final class HistoryImporter {
-    private let safariImporter = SafariHistoryImporter()
-    private let chromeImporter = ChromeHistoryImporter()
-    private let historyLibImporter = HistoryLibArchiveImporter()
+nonisolated final class HistoryImporter {
+    private let worker = BackgroundHistoryImportWorker()
 
+    func importFrom(
+        url: URL,
+        modelContainer: ModelContainer,
+        password: String? = nil,
+        dedupOptions: ImportDedupOptions = ImportDedupOptions(),
+        progress: HistoryImportProgressHandler? = nil
+    ) async throws -> HistoryImportReport {
+        try await worker.importFrom(
+            url: url,
+            modelContainer: modelContainer,
+            password: password,
+            dedupOptions: dedupOptions,
+            progress: progress
+        )
+    }
+
+    @MainActor
     func importFrom(
         url: URL,
         modelContext: ModelContext,
         password: String? = nil,
         dedupOptions: ImportDedupOptions = ImportDedupOptions(),
         progress: HistoryImportProgressHandler? = nil
+    ) async throws -> HistoryImportReport {
+        if modelContext.hasChanges {
+            try modelContext.save()
+        }
+        return try await worker.importFrom(
+            url: url,
+            modelContainer: modelContext.container,
+            password: password,
+            dedupOptions: dedupOptions,
+            progress: progress
+        )
+    }
+}
+
+private actor BackgroundHistoryImportWorker {
+    private let safariImporter = SafariHistoryImporter()
+    private let chromeImporter = ChromeHistoryImporter()
+    private let historyLibImporter = HistoryLibArchiveImporter()
+
+    func importFrom(
+        url: URL,
+        modelContainer: ModelContainer,
+        password: String?,
+        dedupOptions: ImportDedupOptions,
+        progress: HistoryImportProgressHandler?
     ) async throws -> HistoryImportReport {
         // ZIP inspection shares the bounded disk extractor with import. Never
         // inflate an unknown JSON member into memory just to identify a format.
@@ -29,12 +69,14 @@ final class HistoryImporter {
             sourceURL = root
         }
         let resolvedFormat = try await resolveFormat(url: sourceURL)
+        let modelContext = ModelContext(modelContainer)
 
         switch resolvedFormat {
         case .safari:
             let report = try await safariImporter.importFrom(
                 url: sourceURL,
                 modelContext: modelContext,
+                modelContainer: modelContainer,
                 dedupOptions: dedupOptions,
                 progress: progress
             )
@@ -50,6 +92,7 @@ final class HistoryImporter {
             return try await chromeImporter.importFrom(
                 url: sourceURL,
                 modelContext: modelContext,
+                modelContainer: modelContainer,
                 dedupOptions: dedupOptions,
                 progress: progress
             )
@@ -57,6 +100,7 @@ final class HistoryImporter {
             return try await historyLibImporter.importFrom(
                 url: sourceURL,
                 modelContext: modelContext,
+                modelContainer: modelContainer,
                 password: password,
                 dedupOptions: dedupOptions,
                 progress: progress

@@ -10,6 +10,33 @@ enum HistorySearchEngine {
         let hasMore: Bool
     }
 
+    nonisolated struct SearchIDPage: Sendable {
+        let matchedIDs: [PersistentIdentifier]
+        let nextCursor: HistoryKeysetCursor
+        let hasMore: Bool
+    }
+
+    static func pageInBackground(
+        container: ModelContainer,
+        resolvingIn context: ModelContext,
+        filter: HistorySearchFilter,
+        cursor: HistoryKeysetCursor,
+        scanLimit: Int = 1_000,
+        targetMatches: Int = 300
+    ) async throws -> Page {
+        let worker = BackgroundHistorySearchWorker()
+        let idPage = try await worker.pageIDs(
+            modelContainer: container,
+            filter: filter,
+            cursor: cursor,
+            scanLimit: scanLimit,
+            targetMatches: targetMatches
+        )
+        try Task.checkCancellation()
+        let records = idPage.matchedIDs.compactMap { context.model(for: $0) as? Item }
+        return Page(records: records, nextCursor: idPage.nextCursor, nextOffset: 0, hasMore: idPage.hasMore)
+    }
+
     static func page(
         in context: ModelContext,
         filter: HistorySearchFilter,
@@ -29,7 +56,7 @@ enum HistorySearchEngine {
         while !nextCursor.isExhausted {
             try Task.checkCancellation()
             let fetchLimit = scanLimit + nextCursor.seenIDsAtLastVisitedAt.count
-            var descriptor = descriptor(for: filter, upperInclusive: nextCursor.lastVisitedAt)
+            var descriptor = Self.descriptor(for: filter, upperInclusive: nextCursor.lastVisitedAt)
             descriptor.fetchLimit = fetchLimit
 
             let rawBatch = try context.fetch(descriptor)
@@ -87,7 +114,7 @@ enum HistorySearchEngine {
         var records: [Item] = []
         while true {
             try Task.checkCancellation()
-            var descriptor = descriptor(for: filter, upperInclusive: nil)
+            var descriptor = Self.descriptor(for: filter, upperInclusive: nil)
             descriptor.fetchLimit = scanLimit
             descriptor.fetchOffset = cursor
             let scanned = try context.fetch(descriptor)
@@ -107,7 +134,7 @@ enum HistorySearchEngine {
         }
     }
 
-    private static func descriptor(for filter: HistorySearchFilter, upperInclusive: Date?) -> FetchDescriptor<Item> {
+    nonisolated static func descriptor(for filter: HistorySearchFilter, upperInclusive: Date?) -> FetchDescriptor<Item> {
         let browser = filter.browser
         let hasBrowser = !browser.isEmpty
         let domain = filter.domain
@@ -226,5 +253,83 @@ enum HistorySearchEngine {
             predicate: predicate,
             sortBy: [SortDescriptor(\Item.visitedAt, order: .reverse), SortDescriptor(\Item.uniqueKey)]
         )
+    }
+}
+
+private actor BackgroundHistorySearchWorker {
+    func pageIDs(
+        modelContainer: ModelContainer,
+        filter: HistorySearchFilter,
+        cursor: HistoryKeysetCursor,
+        scanLimit: Int,
+        targetMatches: Int
+    ) async throws -> HistorySearchEngine.SearchIDPage {
+        let validated = try filter.validated()
+        guard scanLimit > 0, targetMatches > 0 else { throw HistorySearchError.invalidCriteria }
+        if cursor.isExhausted {
+            return HistorySearchEngine.SearchIDPage(matchedIDs: [], nextCursor: cursor, hasMore: false)
+        }
+
+        var nextCursor = cursor
+        var matchedIDs: [PersistentIdentifier] = []
+        var context = ModelContext(modelContainer)
+        var batchCount = 0
+
+        while !nextCursor.isExhausted {
+            try Task.checkCancellation()
+            let fetchLimit = scanLimit + nextCursor.seenIDsAtLastVisitedAt.count
+            var descriptor = HistorySearchEngine.descriptor(for: validated, upperInclusive: nextCursor.lastVisitedAt)
+            descriptor.fetchLimit = fetchLimit
+
+            let rawBatch = try context.fetch(descriptor)
+            let unseen: [Item]
+            if nextCursor.seenIDsAtLastVisitedAt.isEmpty {
+                unseen = rawBatch
+            } else {
+                unseen = rawBatch.filter { !nextCursor.seenIDsAtLastVisitedAt.contains($0.persistentModelID) }
+            }
+
+            if rawBatch.count < fetchLimit {
+                nextCursor.isExhausted = true
+            }
+
+            if let newLastDate = unseen.last?.visitedAt {
+                if newLastDate == nextCursor.lastVisitedAt {
+                    nextCursor.seenIDsAtLastVisitedAt.formUnion(unseen.lazy.map(\.persistentModelID))
+                } else {
+                    nextCursor.lastVisitedAt = newLastDate
+                    nextCursor.seenIDsAtLastVisitedAt = Set(
+                        unseen.lazy.filter { $0.visitedAt == newLastDate }.map(\.persistentModelID)
+                    )
+                }
+            } else {
+                nextCursor.isExhausted = true
+            }
+
+            for item in unseen where validated.matches(
+                url: item.url,
+                title: item.title,
+                browser: item.sourceBrowser,
+                visitedAt: item.visitedAt
+            ) {
+                matchedIDs.append(item.persistentModelID)
+            }
+
+            if nextCursor.isExhausted || matchedIDs.count >= targetMatches {
+                return HistorySearchEngine.SearchIDPage(
+                    matchedIDs: matchedIDs,
+                    nextCursor: nextCursor,
+                    hasMore: !nextCursor.isExhausted
+                )
+            }
+
+            batchCount += 1
+            if batchCount.isMultiple(of: 4) {
+                context = ModelContext(modelContainer)
+            }
+            await Task.yield()
+        }
+
+        return HistorySearchEngine.SearchIDPage(matchedIDs: matchedIDs, nextCursor: nextCursor, hasMore: false)
     }
 }

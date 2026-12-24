@@ -1,6 +1,6 @@
 import Foundation
 
-final class JSONHistoryFileWriter {
+nonisolated final class JSONHistoryFileWriter {
     private let fileHandle: FileHandle
     private let encoder = JSONEncoder()
     private let format: HistoryExportFormat
@@ -85,7 +85,7 @@ final class JSONHistoryFileWriter {
             header = "{\"metadata\":{\"browser_name\":\"Safari\",\"browser_version\":\"HistoryLib\",\"data_type\":\"history\",\"export_time_usec\":\(exportTimeUsec),\"schema_version\":1},\"history\":["
         case .historyLib:
             header = "{\"metadata\":{\"format\":\"historylib\",\"app\":\"HistoryLib\",\"data_type\":\"history\",\"export_time_usec\":\(exportTimeUsec),\"schema_version\":1},\"history\":["
-        case .googleTakeout:
+        case .googleTakeout, .csv:
             header = "{\"Browser History\":["
         }
 
@@ -93,7 +93,7 @@ final class JSONHistoryFileWriter {
     }
 }
 
-private struct SafariExportRecord: Encodable {
+private nonisolated struct SafariExportRecord: Encodable {
     let url: String
     let timeUsec: Int64
     let visitCount: Int
@@ -129,7 +129,7 @@ private struct SafariExportRecord: Encodable {
     }
 }
 
-private struct GoogleTakeoutExportRecord: Encodable {
+private nonisolated struct GoogleTakeoutExportRecord: Encodable {
     let url: String
     let title: String
     let timeUsec: Int64

@@ -8,7 +8,7 @@ import SwiftData
 
 // MARK: - Dedup signatures
 
-struct DedupEntry {
+nonisolated struct DedupEntry {
     let signature: String
     let visitedSecond: Int64
     let normalizedURL: String
@@ -18,7 +18,7 @@ struct DedupEntry {
 // Pure, stateless helpers — explicitly nonisolated so the background duplicate
 // cleaner (an actor) can call them. Under "main actor by default" isolation they
 // would otherwise be MainActor-isolated.
-enum ImportDedup {
+nonisolated enum ImportDedup {
     nonisolated static func makeEntry(rawURL: String, visitedAt: Date, browserName: String) -> DedupEntry {
         let normalizedURL = normalizeURLForDedup(rawURL)
         let normalizedBrowser = browserName
@@ -93,7 +93,7 @@ enum ImportDedup {
 
 // MARK: - Pending record + dedup-aware insertion
 
-struct PendingImportRecord {
+nonisolated struct PendingImportRecord {
     let uniqueKey: String
     let dedup: DedupEntry
     let url: String
@@ -118,12 +118,12 @@ struct PendingImportRecord {
     }
 }
 
-struct ImportFlushResult {
+nonisolated struct ImportFlushResult {
     let imported: Int
     let skipped: Int
 }
 
-enum ImportDeduplicator {
+nonisolated enum ImportDeduplicator {
     private static let signatureLookupChunkSize = 800
 
     /// Inserts pending records, deduplicating against already-stored and
