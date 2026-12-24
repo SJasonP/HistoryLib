@@ -12,6 +12,7 @@ struct HistoryMonthNavigationList: View {
     let dayIsLoadingProvider: (Date) -> Bool
     let onOpenItem: (Item) -> Void
     let onDeleteItem: (Item) -> Void
+    let onRequestDeleteSiteForDay: (Item) -> Void
     let onCopyURL: (String) -> Void
     let onEnsureDayCount: (Date) -> Void
     let onEnsureDayItems: (Date) -> Void
@@ -33,6 +34,7 @@ struct HistoryMonthNavigationList: View {
                         dayIsLoadingProvider: dayIsLoadingProvider,
                         onOpenItem: onOpenItem,
                         onDeleteItem: onDeleteItem,
+                        onRequestDeleteSiteForDay: onRequestDeleteSiteForDay,
                         onCopyURL: onCopyURL,
                         onEnsureDayCount: onEnsureDayCount,
                         onEnsureDayItems: onEnsureDayItems,
@@ -80,6 +82,7 @@ private struct HistoryDayNavigationList: View {
     let dayIsLoadingProvider: (Date) -> Bool
     let onOpenItem: (Item) -> Void
     let onDeleteItem: (Item) -> Void
+    let onRequestDeleteSiteForDay: (Item) -> Void
     let onCopyURL: (String) -> Void
     let onEnsureDayCount: (Date) -> Void
     let onEnsureDayItems: (Date) -> Void
@@ -101,6 +104,7 @@ private struct HistoryDayNavigationList: View {
                         dayIsLoadingProvider: dayIsLoadingProvider,
                         onOpenItem: onOpenItem,
                         onDeleteItem: onDeleteItem,
+                        onRequestDeleteSiteForDay: onRequestDeleteSiteForDay,
                         onCopyURL: onCopyURL,
                         onEnsureDayItems: onEnsureDayItems,
                         onLoadMoreDayItems: onLoadMoreDayItems
@@ -139,6 +143,7 @@ private struct HistoryRecordList: View {
     let dayIsLoadingProvider: (Date) -> Bool
     let onOpenItem: (Item) -> Void
     let onDeleteItem: (Item) -> Void
+    let onRequestDeleteSiteForDay: (Item) -> Void
     let onCopyURL: (String) -> Void
     let onEnsureDayItems: (Date) -> Void
     let onLoadMoreDayItems: (Date) -> Void
@@ -170,6 +175,7 @@ private struct HistoryRecordList: View {
                         enableDelete: enableDelete,
                         onOpenItem: onOpenItem,
                         onDeleteItem: onDeleteItem,
+                        onRequestDeleteSiteForDay: onRequestDeleteSiteForDay,
                         onCopyURL: onCopyURL
                     )
                 }
@@ -204,6 +210,7 @@ struct HistoryRecordRow: View {
     let enableDelete: Bool
     let onOpenItem: (Item) -> Void
     let onDeleteItem: (Item) -> Void
+    let onRequestDeleteSiteForDay: (Item) -> Void
     let onCopyURL: (String) -> Void
     @Environment(\.openURL) private var openURL
 
@@ -226,6 +233,14 @@ struct HistoryRecordRow: View {
                     Label("Open in Browser", systemImage: "safari")
                 }
 
+                if let archiveURL = InternetArchiveURLBuilder.waybackURL(for: item.url) {
+                    Button {
+                        openURL(archiveURL)
+                    } label: {
+                        Label("Open in Internet Archive", systemImage: "archivebox")
+                    }
+                }
+
                 Button {
                     onCopyURL(item.url)
                 } label: {
@@ -234,6 +249,13 @@ struct HistoryRecordRow: View {
 
                 if enableDelete {
                     Divider()
+                    if FastURLHost.extractLowercasedHost(from: item.url) != nil {
+                        Button(role: .destructive) {
+                            onRequestDeleteSiteForDay(item)
+                        } label: {
+                            Label("Delete Site for This Day", systemImage: "trash.slash")
+                        }
+                    }
                     Button(role: .destructive) {
                         onDeleteItem(item)
                     } label: {

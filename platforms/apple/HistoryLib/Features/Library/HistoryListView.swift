@@ -102,6 +102,7 @@ struct HistoryListView: View {
     let dayIsLoadingProvider: (Date) -> Bool
     let onOpenItem: (Item) -> Void
     let onDeleteItem: (Item) -> Void
+    let onRequestDeleteSiteForDay: (Item) -> Void
     let onCopyURL: (String) -> Void
     let onEnsureDayCount: (Date) -> Void
     let onEnsureDayItems: (Date) -> Void
@@ -151,6 +152,7 @@ struct HistoryListView: View {
                     dayIsLoadingProvider: dayIsLoadingProvider,
                     onOpenItem: onOpenItem,
                     onDeleteItem: onDeleteItem,
+                    onRequestDeleteSiteForDay: onRequestDeleteSiteForDay,
                     onCopyURL: onCopyURL,
                     onEnsureDayCount: onEnsureDayCount,
                     onEnsureDayItems: onEnsureDayItems,
@@ -314,6 +316,7 @@ struct HistoryListView: View {
                     enableDelete: enableDelete,
                     onOpenItem: onOpenItem,
                     onDeleteItem: onDeleteItem,
+                    onRequestDeleteSiteForDay: onRequestDeleteSiteForDay,
                     onCopyURL: onCopyURL
                 )
             }
@@ -351,6 +354,7 @@ struct HistoryListView: View {
                             enableDelete: enableDelete,
                             onOpenItem: onOpenItem,
                             onDeleteItem: onDeleteItem,
+                            onRequestDeleteSiteForDay: onRequestDeleteSiteForDay,
                             onCopyURL: onCopyURL
                         )
                     }

@@ -181,6 +181,9 @@ extension ContentView {
                 .tabItem { Text("Manage") }
                 .tag(AppTab.manage)
         }
+        .background {
+            macKeyboardShortcuts
+        }
 #else
         // Keep one tab/navigation tree as the window changes size. The system
         // moves the same controls between tab bar, vertical bar, and sidebar.
@@ -226,6 +229,7 @@ extension ContentView {
                             .foregroundStyle(.secondary)
                         TextField("Search keywords", text: $searchText)
                             .textFieldStyle(.plain)
+                            .focused($isSearchFieldFocused)
                             .onSubmit {
                                 submitSearch()
                             }
@@ -305,6 +309,7 @@ extension ContentView {
             dayIsLoadingProvider: isDayItemsLoading(for:),
             onOpenItem: openRecordInBrowserIfNeeded,
             onDeleteItem: deleteSingleRecord,
+            onRequestDeleteSiteForDay: requestDeleteSiteForDay,
             onCopyURL: copyFullURLWithFeedback,
             onEnsureDayCount: ensureDayCountLoaded,
             onEnsureDayItems: ensureDayItemsLoaded,
@@ -331,7 +336,9 @@ extension ContentView {
                 onMeasureStorageUsage: measureClearCacheStorageUsage,
                 onClearCache: clearCaches,
                 onBatchDelete: deleteRecordsInRange,
-                onCountRecordsInRange: countRecords
+                onCountRecordsInRange: countRecords,
+                onCountRecordsForDomain: countRecords,
+                onDeleteDomain: deleteRecords
             )
         }
     }
@@ -412,6 +419,9 @@ extension ContentView {
                 Label("Import", systemImage: "square.and.arrow.down")
             }
             .disabled(!canMutateHistoryData)
+#if os(macOS)
+            .keyboardShortcut("i", modifiers: .command)
+#endif
 
 #if os(macOS)
             Button {
@@ -447,4 +457,35 @@ extension ContentView {
         }
         return AppTab(rawValue: rawValue) ?? .summary
     }
+
+#if os(macOS)
+    private var macKeyboardShortcuts: some View {
+        Group {
+            Button("") {
+                selectedTab = .library
+                if showsKeywordSearchField {
+                    isSearchFieldFocused = true
+                } else if isAdvancedSearchEnabled {
+                    naturalSearchRequest = ""
+                    showingSearchFilters = true
+                }
+            }
+            .keyboardShortcut("f", modifiers: .command)
+
+            Button("") { selectedTab = .summary }
+                .keyboardShortcut("1", modifiers: .command)
+
+            Button("") { selectedTab = .library }
+                .keyboardShortcut("2", modifiers: .command)
+
+            Button("") { selectedTab = .manage }
+                .keyboardShortcut("3", modifiers: .command)
+        }
+        .labelsHidden()
+        .frame(width: 0, height: 0)
+        .opacity(0)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+#endif
 }

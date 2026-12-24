@@ -508,6 +508,9 @@ extension ContentView {
             return 0
         }
 
+        isBatchDeleting = true
+        defer { isBatchDeleting = false }
+
         do {
             if modelContext.hasChanges {
                 try modelContext.save()
@@ -523,6 +526,101 @@ extension ContentView {
             deleteFeedbackMessage = String(localized: "Batch delete failed: \(error.localizedDescription)")
             showingDeleteFeedback = true
             return 0
+        }
+    }
+
+    func countRecords(matchingDomain domain: String, includeSubdomains: Bool) async -> Int {
+        do {
+            let deleter = HistoryBatchDeleter(modelContainer: modelContext.container)
+            return try await deleter.countRecords(matchingDomain: domain, includeSubdomains: includeSubdomains)
+        } catch {
+            return 0
+        }
+    }
+
+    func deleteRecords(matchingDomain domain: String, includeSubdomains: Bool) async -> Int {
+        guard canMutateHistoryData else {
+            deleteFeedbackMessage = storageModeMessage
+            showingDeleteFeedback = true
+            return 0
+        }
+
+        isBatchDeleting = true
+        defer { isBatchDeleting = false }
+
+        do {
+            if modelContext.hasChanges {
+                try modelContext.save()
+            }
+            let deleter = HistoryBatchDeleter(modelContainer: modelContext.container)
+            let deletedTotal = try await deleter.deleteRecords(
+                matchingDomain: domain,
+                includeSubdomains: includeSubdomains,
+                batchSize: 500
+            )
+            scheduleDerivedDataRefresh()
+            return deletedTotal
+        } catch is CancellationError {
+            scheduleDerivedDataRefresh()
+            return 0
+        } catch {
+            deleteFeedbackMessage = String(localized: "Domain delete failed: \(error.localizedDescription)")
+            showingDeleteFeedback = true
+            return 0
+        }
+    }
+
+    func requestDeleteSiteForDay(_ item: Item) {
+        guard enableDelete, canMutateHistoryData else { return }
+        guard let host = FastURLHost.extractLowercasedHost(from: item.url) else { return }
+        let (start, end) = dayRange(for: item.visitedAt)
+
+        Task { @MainActor in
+            do {
+                if modelContext.hasChanges {
+                    try modelContext.save()
+                }
+                let deleter = HistoryBatchDeleter(modelContainer: modelContext.container)
+                let count = try await deleter.countRecords(
+                    matchingDomain: host,
+                    includeSubdomains: false,
+                    dayRange: (start, end)
+                )
+                guard count > 0 else { return }
+                pendingSiteDayDelete = PendingSiteDayDelete(host: host, start: start, end: end, count: count)
+                showingSiteDayDeleteConfirmation = true
+            } catch {
+                deleteFeedbackMessage = String(localized: "Domain delete failed: \(error.localizedDescription)")
+                showingDeleteFeedback = true
+            }
+        }
+    }
+
+    func confirmDeleteSiteForDay(_ pending: PendingSiteDayDelete) {
+        pendingSiteDayDelete = nil
+        guard enableDelete, canMutateHistoryData else { return }
+
+        isBatchDeleting = true
+        Task { @MainActor in
+            defer { isBatchDeleting = false }
+            do {
+                if modelContext.hasChanges {
+                    try modelContext.save()
+                }
+                let deleter = HistoryBatchDeleter(modelContainer: modelContext.container)
+                _ = try await deleter.deleteRecords(
+                    matchingDomain: pending.host,
+                    includeSubdomains: false,
+                    dayRange: (pending.start, pending.end),
+                    batchSize: 500
+                )
+                scheduleDerivedDataRefresh()
+            } catch is CancellationError {
+                scheduleDerivedDataRefresh()
+            } catch {
+                deleteFeedbackMessage = String(localized: "Domain delete failed: \(error.localizedDescription)")
+                showingDeleteFeedback = true
+            }
         }
     }
 

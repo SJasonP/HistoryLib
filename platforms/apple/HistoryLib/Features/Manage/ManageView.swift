@@ -33,16 +33,28 @@ struct ManageView: View {
     let onClearCache: () async -> DatabaseJournalMaintenance.Outcome
     let onBatchDelete: (ClosedRange<Date>) async -> Int
     let onCountRecordsInRange: (ClosedRange<Date>) async -> Int
+    let onCountRecordsForDomain: (String, Bool) async -> Int
+    let onDeleteDomain: (String, Bool) async -> Int
 
     @State private var selectedExportFormat: HistoryExportFormat = .historyLib
     @State private var selectedExportSplit: HistoryExportSplit = .single
     @State private var isShowingBatchDeleteSheet = false
+    @State private var isShowingDomainDeleteSheet = false
     @State private var startDate = Date()
     @State private var endDate = Date()
     @State private var isShowingDeleteConfirmation = false
+    @State private var isDeletingRange = false
     @State private var confirmedDeleteRange: ClosedRange<Date>?
     @State private var confirmedDeleteCount = 0
     @State private var matchingDeleteCount = 0
+    @State private var domainInput = ""
+    @State private var includeSubdomains = false
+    @State private var matchingDomainCount = 0
+    @State private var isCountingDomainRecords = false
+    @State private var isDeletingDomain = false
+    @State private var isShowingDomainDeleteConfirmation = false
+    @State private var confirmedDomain = ""
+    @State private var confirmedIncludeSubdomains = false
     @State private var exportPassword = ""
     @State private var exportPasswordConfirmation = ""
     @State private var isShowingWeakPasswordAlert = false
@@ -93,6 +105,10 @@ struct ManageView: View {
                                 .foregroundStyle(.red)
                         }
                     }
+                } else if selectedExportFormat == .csv {
+                    Text("CSV is for analysis and portability, not backup or sync.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Button {
@@ -123,6 +139,14 @@ struct ManageView: View {
                         Text("Batch Delete")
                     }
                     .disabled(diagnostics.isClearing)
+
+                    Button(role: .destructive) {
+                        prepareDomainDeleteDefaults()
+                        isShowingDomainDeleteSheet = true
+                    } label: {
+                        Text("Delete by Domain")
+                    }
+                    .disabled(diagnostics.isClearing)
                 }
             }
 
@@ -142,6 +166,9 @@ struct ManageView: View {
         }
         .sheet(isPresented: $isShowingBatchDeleteSheet) {
             batchDeleteSheet
+        }
+        .sheet(isPresented: $isShowingDomainDeleteSheet) {
+            domainDeleteSheet
         }
         .alert("Change iCloud Settings", isPresented: $showingICloudGuide) {
             Button("OK", action: openSystemSettings)
@@ -239,20 +266,102 @@ struct ManageView: View {
                         confirmedDeleteCount = matchingDeleteCount
                         isShowingDeleteConfirmation = true
                     }
-                    .disabled(validRange == nil)
+                    .disabled(validRange == nil || isDeletingRange)
                 }
             }
             .alert("Confirm Batch Delete", isPresented: $isShowingDeleteConfirmation) {
                 Button("Cancel", role: .cancel) { }
                 Button("Delete \(confirmedDeleteCount) Records", role: .destructive) {
-                    guard let confirmedDeleteRange else { return }
+                    guard let confirmedDeleteRange, !isDeletingRange else { return }
+                    isDeletingRange = true
                     Task {
                         _ = await onBatchDelete(confirmedDeleteRange)
+                        isDeletingRange = false
                         isShowingBatchDeleteSheet = false
                     }
                 }
             } message: {
                 Text("This action cannot be undone.")
+            }
+        }
+    }
+
+    private var domainDeleteSheet: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Domain", text: $domainInput)
+#if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+#endif
+                        .clearableTextInput($domainInput)
+
+                    Toggle("Include Subdomains", isOn: $includeSubdomains)
+
+                    if let validationError = domainValidationError {
+                        Text(validationError)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                    } else if isCountingDomainRecords {
+                        ProgressView()
+                    }
+                }
+            }
+            .navigationTitle("Delete by Domain")
+            .task(id: "\(normalizedDomain ?? "")-\(includeSubdomains)") {
+                guard let domain = normalizedDomain else {
+                    matchingDomainCount = 0
+                    isCountingDomainRecords = false
+                    return
+                }
+                isCountingDomainRecords = true
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                guard !Task.isCancelled else {
+                    isCountingDomainRecords = false
+                    return
+                }
+                let count = await onCountRecordsForDomain(domain, includeSubdomains)
+                guard !Task.isCancelled else { return }
+                matchingDomainCount = count
+                isCountingDomainRecords = false
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        isShowingDomainDeleteSheet = false
+                    }
+                }
+
+                ToolbarItem(placement: .destructiveAction) {
+                    Button(domainDeleteButtonTitle, role: .destructive) {
+                        guard let domain = normalizedDomain else { return }
+                        confirmedDomain = domain
+                        confirmedIncludeSubdomains = includeSubdomains
+                        isShowingDomainDeleteConfirmation = true
+                    }
+                    .disabled(normalizedDomain == nil || matchingDomainCount == 0 || isCountingDomainRecords || isDeletingDomain)
+                }
+            }
+            .alert("Confirm Domain Delete", isPresented: $isShowingDomainDeleteConfirmation) {
+                Button("Cancel", role: .cancel) { }
+                Button("Delete \(matchingDomainCount) Records", role: .destructive) {
+                    guard !confirmedDomain.isEmpty, !isDeletingDomain else { return }
+                    isDeletingDomain = true
+                    let target = confirmedDomain
+                    let withSubs = confirmedIncludeSubdomains
+                    Task {
+                        _ = await onDeleteDomain(target, withSubs)
+                        isDeletingDomain = false
+                        isShowingDomainDeleteSheet = false
+                    }
+                }
+            } message: {
+                if confirmedIncludeSubdomains {
+                    Text("Delete all records matching \(confirmedDomain) and its subdomains? This action cannot be undone.")
+                } else {
+                    Text("Delete all records matching \(confirmedDomain)? This action cannot be undone.")
+                }
             }
         }
     }
@@ -307,6 +416,31 @@ struct ManageView: View {
 
     private var deleteButtonTitle: String {
         String(localized: "Delete \(matchingDeleteCount) Records")
+    }
+
+    private var domainDeleteButtonTitle: String {
+        String(localized: "Delete \(matchingDomainCount) Records")
+    }
+
+    private var normalizedDomain: String? {
+        HistoryDomainTarget.normalize(domainInput)
+    }
+
+    private var domainValidationError: String? {
+        let trimmed = domainInput.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, normalizedDomain == nil else { return nil }
+        return String(localized: "Enter a domain such as example.com, without a path or scheme.")
+    }
+
+    private func prepareDomainDeleteDefaults() {
+        domainInput = ""
+        includeSubdomains = false
+        matchingDomainCount = 0
+        isCountingDomainRecords = false
+        isDeletingDomain = false
+        confirmedDomain = ""
+        confirmedIncludeSubdomains = false
+        isShowingDomainDeleteConfirmation = false
     }
 
     // Keyed identity for the current range so the count is recomputed only when

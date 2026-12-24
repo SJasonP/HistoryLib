@@ -168,10 +168,21 @@ struct ContentView: View {
     @State var showingCopyFeedback = false
     @State var copyFeedbackTask: Task<Void, Never>?
     @State private var tipPurchaseActivity = TipPurchaseActivity()
+    struct PendingSiteDayDelete {
+        let host: String
+        let start: Date
+        let end: Date
+        let count: Int
+    }
+
     @State var isBackgroundDedupRunning = false
     @State var backgroundDedupTask: Task<Void, Never>?
     @State var lastBackgroundDedupRunAt: Date = .distantPast
     @State var derivedRefreshTask: Task<Void, Never>?
+    @State var pendingSiteDayDelete: PendingSiteDayDelete?
+    @State var showingSiteDayDeleteConfirmation = false
+    @State var isBatchDeleting = false
+    @FocusState var isSearchFieldFocused: Bool
 
     let importer = HistoryImporter()
     let exporter = HistoryExporter()
@@ -254,6 +265,20 @@ struct ContentView: View {
                 Button("OK", role: .cancel) { }
             } message: {
                 Text(deleteFeedbackMessage)
+            }
+            .alert("Delete Site for This Day", isPresented: $showingSiteDayDeleteConfirmation) {
+                Button("Cancel", role: .cancel) {
+                    pendingSiteDayDelete = nil
+                }
+                if let pending = pendingSiteDayDelete {
+                    Button("Delete \(pending.count) Records", role: .destructive) {
+                        confirmDeleteSiteForDay(pending)
+                    }
+                }
+            } message: {
+                if let pending = pendingSiteDayDelete {
+                    Text("Delete \(pending.count) records for \(pending.host) on this day? This action cannot be undone.")
+                }
             }
             .alert("Export Result", isPresented: $showingExportFeedback) {
                 Button("OK", role: .cancel) { }
