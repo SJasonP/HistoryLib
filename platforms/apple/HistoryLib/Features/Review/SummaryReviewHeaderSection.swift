@@ -6,7 +6,7 @@ struct SummaryReviewHeaderSection: View {
     let availableYears: [Int]
     let thisDaySnapshot: ThisDayInHistorySnapshot?
     var onOpenAnnualReview: () -> Void
-    var onCopyURL: (String) -> Void = { _ in }
+    var onOpenThisDay: () -> Void
 
     private var showsAnnualReviewCard: Bool {
         HistoryReviewFeatureFlags.annualReviewEnabled && !availableYears.isEmpty
@@ -33,11 +33,8 @@ struct SummaryReviewHeaderSection: View {
                 }
 
                 if showsThisDayCard, let thisDaySnapshot {
-                    NavigationLink {
-                        ThisDayInHistoryView(
-                            snapshot: thisDaySnapshot,
-                            onCopyURL: onCopyURL
-                        )
+                    Button {
+                        onOpenThisDay()
                     } label: {
                         ThisDayInHistoryBannerCard(
                             snapshot: thisDaySnapshot,
@@ -86,9 +83,15 @@ struct SummaryReviewHeaderSection: View {
 
             Spacer(minLength: 6)
 
-            Image(systemName: "play.circle.fill")
-                .font(.system(size: 36))
-                .foregroundStyle(.white.opacity(0.92))
+            Image(systemName: "arrow.up.right")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(Color.white.opacity(0.18), in: Circle())
+                .overlay(
+                    Circle()
+                        .strokeBorder(Color.white.opacity(0.24), lineWidth: 0.75)
+                )
         }
         .padding(18)
         .background {

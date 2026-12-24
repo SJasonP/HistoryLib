@@ -12,6 +12,7 @@ struct SummaryView: View {
     @State private var availableReviewYears: [Int] = []
     @State private var thisDaySnapshot: ThisDayInHistorySnapshot?
     @State private var showingAnnualReview = false
+    @State private var showingThisDayInHistory = false
 
     private var reviewRefreshKey: String {
         guard let snapshot else { return "empty" }
@@ -29,7 +30,9 @@ struct SummaryView: View {
                             onOpenAnnualReview: {
                                 showingAnnualReview = true
                             },
-                            onCopyURL: onCopyURL
+                            onOpenThisDay: {
+                                showingThisDayInHistory = true
+                            }
                         )
                     }
 
@@ -138,6 +141,14 @@ struct SummaryView: View {
                 }
                 .task(id: reviewRefreshKey) {
                     await loadReviewPreviews()
+                }
+                .navigationDestination(isPresented: $showingThisDayInHistory) {
+                    if let thisDaySnapshot {
+                        ThisDayInHistoryView(
+                            snapshot: thisDaySnapshot,
+                            onCopyURL: onCopyURL
+                        )
+                    }
                 }
 #if os(iOS)
                 .fullScreenCover(isPresented: $showingAnnualReview) {
