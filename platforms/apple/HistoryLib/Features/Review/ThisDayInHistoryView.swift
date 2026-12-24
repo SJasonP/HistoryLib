@@ -1,23 +1,54 @@
 import SwiftUI
 
+private struct ThisDayCalendarBadge: View {
+    let date: Date
+    let day: Int
+    let size: CGFloat
+    let cornerRadius: CGFloat
+    let dayFont: Font
+    let monthFont: Font
+    let backgroundOpacity: Double
+
+    var body: some View {
+        VStack(spacing: 1) {
+            Text(date, format: .dateTime.month(.abbreviated))
+                .font(monthFont)
+                .textCase(.uppercase)
+                .foregroundStyle(.orange)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .padding(.horizontal, 4)
+
+            Text(String(day))
+                .font(dayFont)
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+        }
+        .frame(width: size, height: size)
+        .background(
+            Color.orange.opacity(backgroundOpacity),
+            in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        )
+    }
+}
+
 struct ThisDayInHistoryBannerCard: View {
     let snapshot: ThisDayInHistorySnapshot
     let showSiteIcons: Bool
 
     var body: some View {
         HStack(spacing: 14) {
-            VStack(spacing: 2) {
-                Text(snapshot.referenceDate, format: .dateTime.month(.abbreviated))
-                    .font(.caption2.weight(.bold))
-                    .textCase(.uppercase)
-                    .foregroundStyle(.orange)
-                Text(snapshot.referenceDate, format: .dateTime.day())
-                    .font(.title2.bold())
-                    .monospacedDigit()
-                    .foregroundStyle(.primary)
-            }
-            .frame(width: 50, height: 50)
-            .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            ThisDayCalendarBadge(
+                date: snapshot.referenceDate,
+                day: snapshot.day,
+                size: 54,
+                cornerRadius: 14,
+                dayFont: .title2.bold(),
+                monthFont: .caption2.weight(.bold),
+                backgroundOpacity: 0.14
+            )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("This Day in History")
@@ -110,17 +141,15 @@ struct ThisDayInHistoryView: View {
 
     private var headerHero: some View {
         HStack(spacing: 16) {
-            VStack(spacing: 2) {
-                Text(snapshot.referenceDate, format: .dateTime.month(.abbreviated))
-                    .font(.caption.weight(.bold))
-                    .textCase(.uppercase)
-                    .foregroundStyle(.orange)
-                Text(snapshot.referenceDate, format: .dateTime.day())
-                    .font(.system(size: 32, weight: .heavy, design: .rounded))
-                    .monospacedDigit()
-            }
-            .frame(width: 66, height: 66)
-            .background(Color.orange.opacity(0.16), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            ThisDayCalendarBadge(
+                date: snapshot.referenceDate,
+                day: snapshot.day,
+                size: 66,
+                cornerRadius: 18,
+                dayFont: .system(size: 32, weight: .heavy, design: .rounded),
+                monthFont: .caption.weight(.bold),
+                backgroundOpacity: 0.16
+            )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(snapshot.referenceDate, format: .dateTime.month(.wide).day())
