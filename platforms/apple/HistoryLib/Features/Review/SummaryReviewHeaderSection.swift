@@ -1,16 +1,12 @@
-import SwiftData
 import SwiftUI
 
 struct SummaryReviewHeaderSection: View {
-    @Environment(\.modelContext) private var modelContext
     @AppStorage("show_site_icons") private var showSiteIcons = true
 
-    let refreshKey: String
+    let availableYears: [Int]
+    let thisDaySnapshot: ThisDayInHistorySnapshot?
+    var onOpenAnnualReview: () -> Void
     var onCopyURL: (String) -> Void = { _ in }
-
-    @State private var availableYears: [Int] = []
-    @State private var thisDaySnapshot: ThisDayInHistorySnapshot?
-    @State private var showingAnnualReview = false
 
     private var showsAnnualReviewCard: Bool {
         HistoryReviewFeatureFlags.annualReviewEnabled && !availableYears.isEmpty
@@ -22,56 +18,39 @@ struct SummaryReviewHeaderSection: View {
     }
 
     var body: some View {
-        Group {
-            if showsAnnualReviewCard || showsThisDayCard {
-                Section {
-                    VStack(spacing: 12) {
-                        if showsAnnualReviewCard, let defaultYear = availableYears.first {
-                            Button {
-                                showingAnnualReview = true
-                            } label: {
-                                annualReviewBanner(year: defaultYear, yearCount: availableYears.count)
-                            }
-                            .buttonStyle(.plain)
-                        }
-
-                        if showsThisDayCard, let thisDaySnapshot {
-                            NavigationLink {
-                                ThisDayInHistoryView(
-                                    snapshot: thisDaySnapshot,
-                                    onCopyURL: onCopyURL
-                                )
-                            } label: {
-                                ThisDayInHistoryBannerCard(
-                                    snapshot: thisDaySnapshot,
-                                    showSiteIcons: showSiteIcons
-                                )
-                            }
-                            .buttonStyle(.plain)
-                        }
+        if showsAnnualReviewCard || showsThisDayCard {
+            Section {
+                if showsAnnualReviewCard, let defaultYear = availableYears.first {
+                    Button {
+                        onOpenAnnualReview()
+                    } label: {
+                        annualReviewBanner(year: defaultYear, yearCount: availableYears.count)
                     }
+                    .buttonStyle(.plain)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
+
+                if showsThisDayCard, let thisDaySnapshot {
+                    NavigationLink {
+                        ThisDayInHistoryView(
+                            snapshot: thisDaySnapshot,
+                            onCopyURL: onCopyURL
+                        )
+                    } label: {
+                        ThisDayInHistoryBannerCard(
+                            snapshot: thisDaySnapshot,
+                            showSiteIcons: showSiteIcons
+                        )
+                    }
+                    .buttonStyle(.plain)
                     .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                 }
             }
         }
-        .task(id: refreshKey) {
-            await loadReviewPreviews()
-        }
-#if os(iOS)
-        .fullScreenCover(isPresented: $showingAnnualReview) {
-            if let defaultYear = availableYears.first {
-                AnnualReviewView(initialYear: defaultYear, availableYears: availableYears)
-            }
-        }
-#else
-        .sheet(isPresented: $showingAnnualReview) {
-            if let defaultYear = availableYears.first {
-                AnnualReviewView(initialYear: defaultYear, availableYears: availableYears)
-            }
-        }
-#endif
     }
 
     private func annualReviewBanner(year: Int, yearCount: Int) -> some View {
@@ -147,32 +126,5 @@ struct SummaryReviewHeaderSection: View {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
         )
-    }
-
-    @MainActor
-    private func loadReviewPreviews() async {
-        guard HistoryReviewFeatureFlags.anyReviewFeatureEnabled else {
-            availableYears = []
-            thisDaySnapshot = nil
-            return
-        }
-
-        let container = modelContext.container
-        async let yearsTask: [Int] = {
-            guard HistoryReviewFeatureFlags.annualReviewEnabled else { return [] }
-            let builder = AnnualReviewBuilder(modelContainer: container)
-            return (try? await builder.availableYears()) ?? []
-        }()
-
-        async let thisDayTask: ThisDayInHistorySnapshot? = {
-            guard HistoryReviewFeatureFlags.thisDayInHistoryEnabled else { return nil }
-            let loader = ThisDayInHistoryLoader(modelContainer: container)
-            return try? await loader.load()
-        }()
-
-        let (years, thisDay) = await (yearsTask, thisDayTask)
-        guard !Task.isCancelled else { return }
-        availableYears = years
-        thisDaySnapshot = thisDay
     }
 }

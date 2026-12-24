@@ -1,10 +1,22 @@
+import SwiftData
 import SwiftUI
 import Charts
 
 struct SummaryView: View {
+    @Environment(\.modelContext) private var modelContext
+
     let snapshot: SummarySnapshot?
     var onSearchHost: (String) -> Void = { _ in }
     var onCopyURL: (String) -> Void = { _ in }
+
+    @State private var availableReviewYears: [Int] = []
+    @State private var thisDaySnapshot: ThisDayInHistorySnapshot?
+    @State private var showingAnnualReview = false
+
+    private var reviewRefreshKey: String {
+        guard let snapshot else { return "empty" }
+        return "\(snapshot.totalRecords)-\(snapshot.generatedAt.timeIntervalSince1970)"
+    }
 
     var body: some View {
         Group {
@@ -12,7 +24,11 @@ struct SummaryView: View {
                 List {
                     if HistoryReviewFeatureFlags.anyReviewFeatureEnabled {
                         SummaryReviewHeaderSection(
-                            refreshKey: "\(snapshot.totalRecords)-\(snapshot.generatedAt.timeIntervalSince1970)",
+                            availableYears: availableReviewYears,
+                            thisDaySnapshot: thisDaySnapshot,
+                            onOpenAnnualReview: {
+                                showingAnnualReview = true
+                            },
                             onCopyURL: onCopyURL
                         )
                     }
@@ -120,6 +136,22 @@ struct SummaryView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .task(id: reviewRefreshKey) {
+                    await loadReviewPreviews()
+                }
+#if os(iOS)
+                .fullScreenCover(isPresented: $showingAnnualReview) {
+                    if let defaultYear = availableReviewYears.first {
+                        AnnualReviewView(initialYear: defaultYear, availableYears: availableReviewYears)
+                    }
+                }
+#else
+                .sheet(isPresented: $showingAnnualReview) {
+                    if let defaultYear = availableReviewYears.first {
+                        AnnualReviewView(initialYear: defaultYear, availableYears: availableReviewYears)
+                    }
+                }
+#endif
             } else {
                 ContentUnavailableView(
                     "No Summary Snapshot",
@@ -144,5 +176,32 @@ struct SummaryView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    @MainActor
+    private func loadReviewPreviews() async {
+        guard HistoryReviewFeatureFlags.anyReviewFeatureEnabled else {
+            availableReviewYears = []
+            thisDaySnapshot = nil
+            return
+        }
+
+        let container = modelContext.container
+        async let yearsTask: [Int] = {
+            guard HistoryReviewFeatureFlags.annualReviewEnabled else { return [] }
+            let builder = AnnualReviewBuilder(modelContainer: container)
+            return (try? await builder.availableYears()) ?? []
+        }()
+
+        async let thisDayTask: ThisDayInHistorySnapshot? = {
+            guard HistoryReviewFeatureFlags.thisDayInHistoryEnabled else { return nil }
+            let loader = ThisDayInHistoryLoader(modelContainer: container)
+            return try? await loader.load()
+        }()
+
+        let (years, thisDay) = await (yearsTask, thisDayTask)
+        guard !Task.isCancelled else { return }
+        availableReviewYears = years
+        thisDaySnapshot = thisDay
     }
 }
