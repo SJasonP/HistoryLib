@@ -19,13 +19,18 @@ struct SummaryView: View {
         return "\(snapshot.totalRecords)-\(snapshot.generatedAt.timeIntervalSince1970)"
     }
 
+    private var defaultReviewYear: Int? {
+        HistoryReviewFeatureFlags.defaultAnnualReviewYear(from: availableReviewYears)
+    }
+
     var body: some View {
         Group {
             if let snapshot {
                 List {
-                    if HistoryReviewFeatureFlags.anyReviewFeatureEnabled {
+                    if HistoryReviewFeatureFlags.anyReviewFeatureEnabled() {
                         SummaryReviewHeaderSection(
                             availableYears: availableReviewYears,
+                            defaultReviewYear: defaultReviewYear,
                             thisDaySnapshot: thisDaySnapshot,
                             onOpenAnnualReview: {
                                 showingAnnualReview = true
@@ -152,13 +157,13 @@ struct SummaryView: View {
                 }
 #if os(iOS)
                 .fullScreenCover(isPresented: $showingAnnualReview) {
-                    if let defaultYear = availableReviewYears.first {
+                    if let defaultYear = defaultReviewYear {
                         AnnualReviewView(initialYear: defaultYear, availableYears: availableReviewYears)
                     }
                 }
 #else
                 .sheet(isPresented: $showingAnnualReview) {
-                    if let defaultYear = availableReviewYears.first {
+                    if let defaultYear = defaultReviewYear {
                         AnnualReviewView(initialYear: defaultYear, availableYears: availableReviewYears)
                     }
                 }
@@ -191,15 +196,17 @@ struct SummaryView: View {
 
     @MainActor
     private func loadReviewPreviews() async {
-        guard HistoryReviewFeatureFlags.anyReviewFeatureEnabled else {
+        let now = Date()
+        guard HistoryReviewFeatureFlags.anyReviewFeatureEnabled(on: now) else {
             availableReviewYears = []
             thisDaySnapshot = nil
             return
         }
 
         let container = modelContext.container
+        let shouldLoadAnnualReview = HistoryReviewFeatureFlags.isAnnualReviewVisible(on: now)
         async let yearsTask: [Int] = {
-            guard HistoryReviewFeatureFlags.annualReviewEnabled else { return [] }
+            guard shouldLoadAnnualReview else { return [] }
             let builder = AnnualReviewBuilder(modelContainer: container)
             return (try? await builder.availableYears()) ?? []
         }()

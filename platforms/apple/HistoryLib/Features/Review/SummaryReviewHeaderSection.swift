@@ -4,12 +4,13 @@ struct SummaryReviewHeaderSection: View {
     @AppStorage("show_site_icons") private var showSiteIcons = true
 
     let availableYears: [Int]
+    let defaultReviewYear: Int?
     let thisDaySnapshot: ThisDayInHistorySnapshot?
     var onOpenAnnualReview: () -> Void
     var onOpenThisDay: () -> Void
 
     private var showsAnnualReviewCard: Bool {
-        HistoryReviewFeatureFlags.annualReviewEnabled && !availableYears.isEmpty
+        HistoryReviewFeatureFlags.isAnnualReviewVisible() && defaultReviewYear != nil
     }
 
     private var showsThisDayCard: Bool {
@@ -20,7 +21,7 @@ struct SummaryReviewHeaderSection: View {
     var body: some View {
         if showsAnnualReviewCard || showsThisDayCard {
             Section {
-                if showsAnnualReviewCard, let defaultYear = availableYears.first {
+                if showsAnnualReviewCard, let defaultYear = defaultReviewYear {
                     Button {
                         onOpenAnnualReview()
                     } label: {

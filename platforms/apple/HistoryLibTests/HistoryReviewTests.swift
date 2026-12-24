@@ -251,4 +251,24 @@ struct HistoryReviewTests {
         #expect(snapshot.sections.map(\.year) == [2020])
         #expect(snapshot.totalRecords == 1)
     }
+
+    @Test("Annual Review is visible only in December and January with natural default year")
+    func annualReviewSeasonalWindow() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+
+        for month in 1...12 {
+            let date = Self.date(2026, month, 15, calendar: calendar)
+            let visible = HistoryReviewFeatureFlags.isAnnualReviewVisible(on: date, calendar: calendar)
+            #expect(visible == (month == 1 || month == 12))
+        }
+
+        // In January 2027, default to just-finished 2026 even if 2027 already has records
+        let jan2027 = Self.date(2027, 1, 5, calendar: calendar)
+        #expect(HistoryReviewFeatureFlags.defaultAnnualReviewYear(from: [2027, 2026, 2025], on: jan2027, calendar: calendar) == 2026)
+
+        // In December 2026, default to 2026
+        let dec2026 = Self.date(2026, 12, 24, calendar: calendar)
+        #expect(HistoryReviewFeatureFlags.defaultAnnualReviewYear(from: [2026, 2025], on: dec2026, calendar: calendar) == 2026)
+    }
 }
