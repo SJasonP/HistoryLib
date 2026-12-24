@@ -16,10 +16,12 @@ private struct SearchFieldSurfaceModifier: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 26.0, macOS 26.0, *) {
             content
-                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 18))
+                .glassEffect(.regular, in: .capsule)
+                .clipShape(Capsule())
         } else {
             content
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(.regularMaterial, in: Capsule())
+                .clipShape(Capsule())
         }
     }
 }

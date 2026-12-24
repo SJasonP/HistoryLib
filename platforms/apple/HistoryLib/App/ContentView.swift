@@ -182,7 +182,7 @@ struct ContentView: View {
     @State var pendingSiteDayDelete: PendingSiteDayDelete?
     @State var showingSiteDayDeleteConfirmation = false
     @State var isBatchDeleting = false
-    @FocusState var isSearchFieldFocused: Bool
+    @State var searchFieldFocusToken = 0
 
     let importer = HistoryImporter()
     let exporter = HistoryExporter()

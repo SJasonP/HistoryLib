@@ -227,20 +227,11 @@ extension ContentView {
         NavigationStack(path: $libraryNavigationPath) {
             VStack(spacing: 0) {
                 if showsKeywordSearchField {
-                    HStack(spacing: 8) {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundStyle(.secondary)
-                        TextField("Search keywords", text: $searchText)
-                            .textFieldStyle(.plain)
-                            .focused($isSearchFieldFocused)
-                            .onSubmit {
-                                submitSearch()
-                            }
-                            .clearableTextInput($searchText)
-                    }
-                    .padding(.horizontal, 12)
-                    .frame(minHeight: 44)
-                    .searchFieldSurface()
+                    LibrarySearchField(
+                        text: $searchText,
+                        focusRequestToken: searchFieldFocusToken,
+                        onSubmit: submitSearch
+                    )
                     .padding(.horizontal)
                     .padding(.top, 8)
                     .padding(.bottom, 4)
@@ -467,7 +458,7 @@ extension ContentView {
             Button("") {
                 selectedTab = .library
                 if showsKeywordSearchField {
-                    isSearchFieldFocused = true
+                    searchFieldFocusToken += 1
                 } else if isAdvancedSearchEnabled {
                     naturalSearchRequest = ""
                     showingSearchFilters = true
