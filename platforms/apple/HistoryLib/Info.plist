@@ -14,6 +14,8 @@
 	</array>
 	<key>NSIsTouchNative</key>
 	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Allow HistoryLib to save your Annual Review poster image to your Photo Library.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

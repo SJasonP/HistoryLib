@@ -10,7 +10,7 @@ import UIKit
 struct AnnualReviewPosterSlide: View {
     let report: AnnualReviewReport
     @State private var hideSiteNames = false
-    @State private var exportedPosterURL: URL?
+    @State private var renderedPosterImage: Image?
     @State private var saveFeedback: String?
 
     var body: some View {
@@ -36,11 +36,13 @@ struct AnnualReviewPosterSlide: View {
                 .frame(maxWidth: 340)
 
                 HStack(spacing: 12) {
-                    if let exportedPosterURL {
+                    if let renderedPosterImage {
                         ShareLink(
-                            item: exportedPosterURL,
-                            subject: Text("HistoryLib \(String(report.year))"),
-                            message: Text("My \(String(report.year)) Annual Review in HistoryLib")
+                            item: renderedPosterImage,
+                            preview: SharePreview(
+                                String(localized: "HistoryLib \(String(report.year))"),
+                                image: renderedPosterImage
+                            )
                         ) {
                             Label("Share Poster", systemImage: "square.and.arrow.up")
                                 .font(.headline)
@@ -80,48 +82,44 @@ struct AnnualReviewPosterSlide: View {
         }
         .scrollIndicators(.hidden)
         .task(id: "\(report.year)-\(hideSiteNames)-\(report.totalVisits)") {
-            regeneratePosterFile()
+            regeneratePosterImage()
         }
     }
 
     @MainActor
-    private func renderPosterPNGData() -> Data? {
+    private func regeneratePosterImage() {
         let card = AnnualReviewPosterCard(report: report, hideSiteNames: hideSiteNames)
             .frame(width: 380)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 3.0
 #if os(macOS)
-        guard let nsImage = renderer.nsImage,
-              let tiff = nsImage.tiffRepresentation,
-              let rep = NSBitmapImageRep(data: tiff) else {
-            return nil
+        if let nsImage = renderer.nsImage {
+            renderedPosterImage = Image(nsImage: nsImage)
+        } else {
+            renderedPosterImage = nil
         }
-        return rep.representation(using: .png, properties: [:])
 #else
-        return renderer.uiImage?.pngData()
+        if let uiImage = renderer.uiImage {
+            renderedPosterImage = Image(uiImage: uiImage)
+        } else {
+            renderedPosterImage = nil
+        }
 #endif
-    }
-
-    @MainActor
-    private func regeneratePosterFile() {
-        guard let pngData = renderPosterPNGData() else {
-            exportedPosterURL = nil
-            return
-        }
-        let tempURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("HistoryLib-\(report.year)-Review.png")
-        do {
-            try pngData.write(to: tempURL, options: .atomic)
-            exportedPosterURL = tempURL
-        } catch {
-            exportedPosterURL = nil
-        }
     }
 
 #if os(macOS)
     @MainActor
     private func savePosterOnMac() {
-        guard let pngData = renderPosterPNGData() else { return }
+        let card = AnnualReviewPosterCard(report: report, hideSiteNames: hideSiteNames)
+            .frame(width: 380)
+        let renderer = ImageRenderer(content: card)
+        renderer.scale = 3.0
+        guard let nsImage = renderer.nsImage,
+              let tiff = nsImage.tiffRepresentation,
+              let rep = NSBitmapImageRep(data: tiff),
+              let pngData = rep.representation(using: .png, properties: [:]) else {
+            return
+        }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.png]
         panel.nameFieldStringValue = "HistoryLib-\(report.year)-Review.png"
