@@ -1,6 +1,6 @@
 import Foundation
 
-struct HLRecord: Encodable {
+nonisolated struct HLRecord: Encodable {
     let u: String
     let ts: Int64
     let t: String?
@@ -34,7 +34,7 @@ struct HLRecord: Encodable {
     }
 }
 
-struct HLManifest: Encodable {
+nonisolated struct HLManifest: Encodable {
     let format: String
     let formatVersion: Int
     let createdAtUsec: Int64
@@ -68,19 +68,19 @@ struct HLManifest: Encodable {
     }
 }
 
-struct HLTimeRangeUsec: Encodable {
+nonisolated struct HLTimeRangeUsec: Encodable {
     let min: Int64
     let max: Int64
 }
 
-struct HLManifestIndexes: Encodable {
+nonisolated struct HLManifestIndexes: Encodable {
     let chunks: String
     let years: String
     let months: String
     let days: String
 }
 
-struct HLChunkIndexEntry: Encodable {
+nonisolated struct HLChunkIndexEntry: Encodable {
     let id: Int
     let path: String
     let recordCount: Int
@@ -98,7 +98,7 @@ struct HLChunkIndexEntry: Encodable {
     }
 }
 
-struct HLYearIndexEntry: Encodable {
+nonisolated struct HLYearIndexEntry: Encodable {
     let year: Int
     let recordCount: Int
     let minTs: Int64
@@ -112,7 +112,7 @@ struct HLYearIndexEntry: Encodable {
     }
 }
 
-struct HLMonthIndexEntry: Encodable {
+nonisolated struct HLMonthIndexEntry: Encodable {
     let month: String
     let recordCount: Int
     let minTs: Int64
@@ -126,7 +126,7 @@ struct HLMonthIndexEntry: Encodable {
     }
 }
 
-struct HLDayIndexEntry: Encodable {
+nonisolated struct HLDayIndexEntry: Encodable {
     let day: String
     let recordCount: Int
     let minTs: Int64
@@ -140,7 +140,7 @@ struct HLDayIndexEntry: Encodable {
     }
 }
 
-struct HLSummarySnapshotPayload: Encodable {
+nonisolated struct HLSummarySnapshotPayload: Encodable {
     let generatedAtUsec: Int64
     let totalRecords: Int
     let averagePerDay: Double
@@ -167,7 +167,7 @@ struct HLSummarySnapshotPayload: Encodable {
     }
 }
 
-struct TimeBucketStats {
+nonisolated struct TimeBucketStats {
     var count = 0
     var minTs: Int64 = .max
     var maxTs: Int64 = .min
@@ -183,7 +183,7 @@ struct TimeBucketStats {
     }
 }
 
-func recordTimeUsec(from item: Item) throws -> Int64 {
+nonisolated func recordTimeUsec(from item: Item) throws -> Int64 {
     if item.rawTimeUsec != 0 {
         return item.rawTimeUsec
     }
