@@ -28,6 +28,16 @@
 			<key>Type</key>
 			<string>PSToggleSwitchSpecifier</string>
 			<key>Title</key>
+			<string>Minimal Review Style</string>
+			<key>Key</key>
+			<string>minimal_review_style</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
 			<string>Enable Deletion</string>
 			<key>Key</key>
 			<string>enable_delete</string>

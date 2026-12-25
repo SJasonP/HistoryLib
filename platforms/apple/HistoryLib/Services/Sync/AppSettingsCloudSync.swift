@@ -17,6 +17,7 @@ final class AppSettingsCloudSync {
     private let settings: [SyncedSetting] = [
         .init(key: "show_history_time", kind: .bool),
         .init(key: "show_site_icons", kind: .bool),
+        .init(key: "minimal_review_style", kind: .bool),
         .init(key: "enable_delete", kind: .bool),
         .init(key: "record_tap_action", kind: .string),
         .init(key: "default_expand_level", kind: .string),

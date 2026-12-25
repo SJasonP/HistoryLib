@@ -17,6 +17,7 @@ struct AnnualReviewView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("show_site_icons") private var showSiteIcons = true
+    @AppStorage("minimal_review_style") private var minimalReviewStyle = false
 
     let initialYear: Int
     let availableYears: [Int]
@@ -31,6 +32,8 @@ struct AnnualReviewView: View {
         self.availableYears = availableYears
         _selectedYear = State(initialValue: initialYear)
     }
+
+    private var palette: AnnualReviewPalette { AnnualReviewPalette(isMinimal: minimalReviewStyle) }
 
     private var slides: [Slide] {
         guard let report else { return [.cover] }
@@ -51,7 +54,7 @@ struct AnnualReviewView: View {
         ZStack {
             slideBackground(for: activeSlide)
                 .ignoresSafeArea()
-                .animation(reduceMotion ? nil : .easeInOut(duration: 0.55), value: activeSlide)
+                .animation(reduceMotion || minimalReviewStyle ? nil : .easeInOut(duration: 0.55), value: activeSlide)
 
             VStack(spacing: 0) {
                 topChrome
@@ -62,11 +65,11 @@ struct AnnualReviewView: View {
                 if isLoading {
                     Spacer()
                     ProgressView()
-                        .tint(.white)
+                        .tint(palette.primaryText)
                         .scaleEffect(1.2)
                     Text("Building your \(String(selectedYear)) review...")
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.8))
+                        .foregroundStyle(palette.secondaryText)
                         .padding(.top, 12)
                     Spacer()
                 } else if let report, !report.isEmpty {
@@ -83,16 +86,16 @@ struct AnnualReviewView: View {
                     Spacer()
                     ContentUnavailableView {
                         Label("No History for \(String(selectedYear))", systemImage: "calendar.badge.exclamationmark")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                     } description: {
                         Text("Choose another year or import more browsing history.")
-                            .foregroundStyle(.white.opacity(0.75))
+                            .foregroundStyle(palette.secondaryText)
                     }
                     Spacer()
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(minimalReviewStyle ? nil : .dark)
 #if os(macOS)
         .frame(minWidth: 560, idealWidth: 660, minHeight: 680, idealHeight: 760)
 #endif
@@ -119,7 +122,11 @@ struct AnnualReviewView: View {
             HStack(spacing: 5) {
                 ForEach(Array(slides.enumerated()), id: \.offset) { index, _ in
                     Capsule()
-                        .fill(index <= currentSlideIndex ? Color.white : Color.white.opacity(0.28))
+                        .fill(
+                            index <= currentSlideIndex
+                                ? (minimalReviewStyle ? Color.primary : Color.white)
+                                : (minimalReviewStyle ? Color.secondary.opacity(0.24) : Color.white.opacity(0.28))
+                        )
                         .frame(height: 3.5)
                         .onTapGesture {
                             selectSlide(index)
@@ -150,20 +157,20 @@ struct AnnualReviewView: View {
                             Image(systemName: "chevron.down")
                                 .font(.caption2.weight(.bold))
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.16), in: Capsule())
+                        .background(palette.badgeFill, in: Capsule())
                     }
                     .buttonStyle(.plain)
                 } else {
                     Text(String(selectedYear))
                         .font(.subheadline.weight(.bold))
                         .monospacedDigit()
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.16), in: Capsule())
+                        .background(palette.badgeFill, in: Capsule())
                 }
 
                 Spacer()
@@ -173,9 +180,9 @@ struct AnnualReviewView: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                         .frame(width: 34, height: 34)
-                        .background(Color.white.opacity(0.16), in: Circle())
+                        .background(palette.badgeFill, in: Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Close")
@@ -207,17 +214,17 @@ struct AnnualReviewView: View {
     private func slideView(_ slide: Slide, report: AnnualReviewReport) -> some View {
         switch slide {
         case .cover:
-            AnnualReviewCoverCard(report: report)
+            AnnualReviewCoverCard(report: report, isMinimal: minimalReviewStyle)
         case .rhythm:
-            AnnualReviewRhythmCard(report: report)
+            AnnualReviewRhythmCard(report: report, isMinimal: minimalReviewStyle)
         case .peaks:
-            AnnualReviewPeaksCard(report: report)
+            AnnualReviewPeaksCard(report: report, isMinimal: minimalReviewStyle)
         case .topSites:
-            AnnualReviewTopSitesCard(report: report, showSiteIcons: showSiteIcons)
+            AnnualReviewTopSitesCard(report: report, showSiteIcons: showSiteIcons, isMinimal: minimalReviewStyle)
         case .browsers:
-            AnnualReviewBrowsersCard(report: report)
+            AnnualReviewBrowsersCard(report: report, isMinimal: minimalReviewStyle)
         case .poster:
-            AnnualReviewPosterSlide(report: report)
+            AnnualReviewPosterSlide(report: report, isMinimal: minimalReviewStyle)
         }
     }
 
@@ -228,10 +235,13 @@ struct AnnualReviewView: View {
             } label: {
                 Label("Previous", systemImage: "chevron.left")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.primaryText)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
-                    .background(Color.white.opacity(currentSlideIndex > 0 ? 0.16 : 0.06), in: Capsule())
+                    .background(
+                        currentSlideIndex > 0 ? palette.badgeFill : palette.badgeFill.opacity(0.45),
+                        in: Capsule()
+                    )
             }
             .buttonStyle(.plain)
             .disabled(currentSlideIndex <= 0)
@@ -242,7 +252,7 @@ struct AnnualReviewView: View {
             Text("\(currentSlideIndex + 1) / \(slides.count)")
                 .font(.caption.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(.white.opacity(0.75))
+                .foregroundStyle(palette.secondaryText)
 
             Spacer()
 
@@ -255,10 +265,10 @@ struct AnnualReviewView: View {
                         Image(systemName: "chevron.right")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.black)
+                    .foregroundStyle(minimalReviewStyle ? Color.white : Color.black)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
-                    .background(Color.white, in: Capsule())
+                    .background(minimalReviewStyle ? Color.accentColor : Color.white, in: Capsule())
                 }
                 .buttonStyle(.plain)
             } else {
@@ -267,10 +277,10 @@ struct AnnualReviewView: View {
                 } label: {
                     Text("Done")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(minimalReviewStyle ? Color.white : Color.black)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .background(Color.white, in: Capsule())
+                        .background(minimalReviewStyle ? Color.accentColor : Color.white, in: Capsule())
                 }
                 .buttonStyle(.plain)
             }
@@ -319,24 +329,32 @@ struct AnnualReviewView: View {
 
     @ViewBuilder
     private func slideBackground(for slide: Slide) -> some View {
-        let palette = meshColors(for: slide)
-        if #available(iOS 18.0, macOS 15.0, *) {
-            MeshGradient(
-                width: 3,
-                height: 3,
-                points: [
-                    [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
-                    [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
-                    [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
-                ],
-                colors: palette
-            )
+        if minimalReviewStyle {
+#if os(macOS)
+            Color(nsColor: .windowBackgroundColor)
+#else
+            Color(uiColor: .systemGroupedBackground)
+#endif
         } else {
-            LinearGradient(
-                colors: [palette[0], palette[4], palette[8]],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            let palette = meshColors(for: slide)
+            if #available(iOS 18.0, macOS 15.0, *) {
+                MeshGradient(
+                    width: 3,
+                    height: 3,
+                    points: [
+                        [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                        [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                        [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
+                    ],
+                    colors: palette
+                )
+            } else {
+                LinearGradient(
+                    colors: [palette[0], palette[4], palette[8]],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            }
         }
     }
 

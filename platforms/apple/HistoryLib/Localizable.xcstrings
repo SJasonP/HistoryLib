@@ -2,12 +2,92 @@
   "sourceLanguage": "en",
   "strings": {
     "": {
-      "shouldTranslate": false,
       "localizations": {
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": ""
+          }
+        }
+      },
+      "shouldTranslate": false
+    },
+    "#%lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld"
+          }
+        }
+      }
+    },
+    "#1": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#1"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#1"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#1"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#1"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#1"
           }
         }
       }
@@ -48,6 +128,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 年度浏览轨迹"
+          }
+        }
+      }
+    },
+    "%@ in History · %lld years": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عام %1$@ في السجل · %2$lld سنوات"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in History · %lld years"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ en tu historial · %2$lld años"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ en historique · %2$lld ans"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ год в истории · %2$lld лет"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 年度浏览轨迹 · 共 %2$lld 年"
           }
         }
       }
@@ -298,6 +418,52 @@
         }
       }
     },
+    "%lld / %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld / %2$lld"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        }
+      }
+    },
     "%lld consecutive days": {
       "localizations": {
         "ar": {
@@ -538,6 +704,46 @@
         }
       }
     },
+    "%lld%%": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
     "%lld. %@": {
       "localizations": {
         "en": {
@@ -555,8 +761,47 @@
       },
       "shouldTranslate": false
     },
+    "%lld×": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        }
+      }
+    },
     "(%@)": {
-      "shouldTranslate": false,
       "localizations": {
         "en-US": {
           "stringUnit": {
@@ -564,7 +809,8 @@
             "value": "(%@)"
           }
         }
-      }
+      },
+      "shouldTranslate": false
     },
     "1 year ago · %@": {
       "localizations": {
@@ -2028,22 +2274,22 @@
     },
     "CSV is for analysis and portability, not backup or sync.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم CSV للتحليل والنقل فقط، وليس للنسخ الاحتياطي أو المزامنة."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "CSV is for analysis and portability, not backup or sync."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "CSV 用于分析和数据迁移，不用于备份或同步。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يُستخدم CSV للتحليل والنقل فقط، وليس للنسخ الاحتياطي أو المزامنة."
+            "value": "CSV sirve para análisis y portabilidad, no para copias de seguridad ni sincronización."
           }
         },
         "fr": {
@@ -2058,10 +2304,10 @@
             "value": "CSV предназначен для анализа и переноса данных, а не для резервного копирования или синхронизации."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "CSV sirve para análisis y portabilidad, no para copias de seguridad ni sincronización."
+            "value": "CSV 用于分析和数据迁移，不用于备份或同步。"
           }
         }
       }
@@ -3689,22 +3935,22 @@
     },
     "Confirm Domain Delete": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد حذف النطاق"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Confirm Domain Delete"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "确认按域名删除"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تأكيد حذف النطاق"
+            "value": "Confirmar eliminación por dominio"
           }
         },
         "fr": {
@@ -3719,10 +3965,10 @@
             "value": "Подтвердите удаление по домену"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirmar eliminación por dominio"
+            "value": "确认按域名删除"
           }
         }
       }
@@ -4718,22 +4964,22 @@
     },
     "Delete %lld records for %@ on this day? This action cannot be undone.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف %1$lld سجل لـ %2$@ في هذا اليوم؟ لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete %lld records for %@ on this day? This action cannot be undone."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "要删除 %2$@ 在当天的 %1$lld 条记录吗？此操作无法撤销。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هل تريد حذف %1$lld سجل لـ %2$@ في هذا اليوم؟ لا يمكن التراجع عن هذا الإجراء."
+            "value": "¿Eliminar %1$lld registros de %2$@ en este día? Esta acción no se puede deshacer."
           }
         },
         "fr": {
@@ -4748,10 +4994,10 @@
             "value": "Удалить %1$lld записей для %2$@ за этот день? Это действие нельзя отменить."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar %1$lld registros de %2$@ en este día? Esta acción no se puede deshacer."
+            "value": "要删除 %2$@ 在当天的 %1$lld 条记录吗？此操作无法撤销。"
           }
         }
       }
@@ -4798,22 +5044,22 @@
     },
     "Delete Site for This Day": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا الموقع لهذا اليوم"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete Site for This Day"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除该网站当天的记录"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حذف هذا الموقع لهذا اليوم"
+            "value": "Eliminar este sitio de este día"
           }
         },
         "fr": {
@@ -4828,10 +5074,10 @@
             "value": "Удалить этот сайт за этот день"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar este sitio de este día"
+            "value": "删除该网站当天的记录"
           }
         }
       }
@@ -4918,22 +5164,22 @@
     },
     "Delete all records matching %@ and its subdomains? This action cannot be undone.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@ ونطاقاته الفرعية؟ لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete all records matching %@ and its subdomains? This action cannot be undone."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "要删除所有匹配 %@ 及其子域名的记录吗？此操作无法撤销。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@ ونطاقاته الفرعية؟ لا يمكن التراجع عن هذا الإجراء."
+            "value": "¿Eliminar todos los registros que coincidan con %@ y sus subdominios? Esta acción no se puede deshacer."
           }
         },
         "fr": {
@@ -4948,32 +5194,32 @@
             "value": "Удалить все записи для %@ и его поддоменов? Это действие нельзя отменить."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar todos los registros que coincidan con %@ y sus subdominios? Esta acción no se puede deshacer."
+            "value": "要删除所有匹配 %@ 及其子域名的记录吗？此操作无法撤销。"
           }
         }
       }
     },
     "Delete all records matching %@? This action cannot be undone.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@؟ لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete all records matching %@? This action cannot be undone."
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "要删除所有匹配 %@ 的记录吗？此操作无法撤销。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هل تريد حذف جميع السجلات المطابقة لـ %@؟ لا يمكن التراجع عن هذا الإجراء."
+            "value": "¿Eliminar todos los registros que coincidan con %@? Esta acción no se puede deshacer."
           }
         },
         "fr": {
@@ -4988,32 +5234,32 @@
             "value": "Удалить все записи для %@? Это действие нельзя отменить."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar todos los registros que coincidan con %@? Esta acción no se puede deshacer."
+            "value": "要删除所有匹配 %@ 的记录吗？此操作无法撤销。"
           }
         }
       }
     },
     "Delete by Domain": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف حسب النطاق"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete by Domain"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "按域名删除"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حذف حسب النطاق"
+            "value": "Eliminar por dominio"
           }
         },
         "fr": {
@@ -5028,10 +5274,10 @@
             "value": "Удалить по домену"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar por dominio"
+            "value": "按域名删除"
           }
         }
       }
@@ -5441,22 +5687,22 @@
     },
     "Domain": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النطاق"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Domain"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "域名"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النطاق"
+            "value": "Dominio"
           }
         },
         "fr": {
@@ -5471,10 +5717,10 @@
             "value": "Домен"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dominio"
+            "value": "域名"
           }
         }
       }
@@ -5522,22 +5768,22 @@
     },
     "Domain delete failed: %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشل حذف النطاق: %@"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Domain delete failed: %@"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "按域名删除失败：%@"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فشل حذف النطاق: %@"
+            "value": "No se pudo eliminar por dominio: %@"
           }
         },
         "fr": {
@@ -5552,10 +5798,10 @@
             "value": "Не удалось удалить по домену: %@"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar por dominio: %@"
+            "value": "按域名删除失败：%@"
           }
         }
       }
@@ -7594,6 +7840,46 @@
         }
       }
     },
+    "HistoryLib": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HistoryLib"
+          }
+        }
+      }
+    },
     "HistoryLib %@": {
       "localizations": {
         "ar": {
@@ -8587,22 +8873,22 @@
     },
     "Include Subdomains": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين النطاقات الفرعية"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Include Subdomains"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "包含子域名"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تضمين النطاقات الفرعية"
+            "value": "Incluir subdominios"
           }
         },
         "fr": {
@@ -8617,10 +8903,10 @@
             "value": "Включить поддомены"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Incluir subdominios"
+            "value": "包含子域名"
           }
         }
       }
@@ -9758,6 +10044,46 @@
         }
       }
     },
+    "Minimal Review Style": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمط المراجعة البسيط"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimal Review Style"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo minimalista de resúmenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style de bilan minimaliste"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Минималистичный вид обзоров"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "简约回顾外观"
+          }
+        }
+      }
+    },
     "Missing required chunk index for HistoryLib archive.": {
       "localizations": {
         "ar": {
@@ -9919,6 +10245,7 @@
       }
     },
     "My %@ Annual Review in HistoryLib": {
+      "extractionState": "stale",
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -11212,22 +11539,22 @@
     },
     "Open in Internet Archive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في Internet Archive"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "Open in Internet Archive"
           }
         },
-        "zh-Hans": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Internet Archive 中打开"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فتح في Internet Archive"
+            "value": "Abrir en Internet Archive"
           }
         },
         "fr": {
@@ -11242,10 +11569,10 @@
             "value": "Открыть в Internet Archive"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir en Internet Archive"
+            "value": "在 Internet Archive 中打开"
           }
         }
       }
@@ -15947,7 +16274,6 @@
       }
     },
     "Unique Domains": {
-      "extractionState": "stale",
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -16356,6 +16682,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用设备或厂商提供的应用锁，或在可用时使用私密空间。"
+          }
+        }
+      }
+    },
+    "Uses plain system colors for Annual Review and This Day in History instead of vivid gradients.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم ألوان النظام البسيطة للمراجعة السنوية وفي مثل هذا اليوم بدلاً من التدرجات الزاهية."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses plain system colors for Annual Review and This Day in History instead of vivid gradients."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa colores neutros del sistema para Resumen anual y Tal día como hoy en lugar de degradados llamativos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise les couleurs système sobres pour le Bilan annuel et Ce jour dans l'historique au lieu de dégradés vifs."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использует стандартные системные цвета для «Итогов года» и «В этот день в истории» вместо ярких градиентов."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度回顾与历史上的今天使用普通系统配色，弱化渐变与高亮视觉效果。"
           }
         }
       }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SummaryReviewHeaderSection: View {
     @AppStorage("show_site_icons") private var showSiteIcons = true
+    @AppStorage("minimal_review_style") private var minimalReviewStyle = false
 
     let availableYears: [Int]
     let defaultReviewYear: Int?
@@ -22,33 +23,92 @@ struct SummaryReviewHeaderSection: View {
         if showsAnnualReviewCard || showsThisDayCard {
             Section {
                 if showsAnnualReviewCard, let defaultYear = defaultReviewYear {
-                    Button {
-                        onOpenAnnualReview()
-                    } label: {
-                        annualReviewBanner(year: defaultYear, yearCount: availableYears.count)
+                    if minimalReviewStyle {
+                        Button {
+                            onOpenAnnualReview()
+                        } label: {
+                            minimalAnnualReviewRow(year: defaultYear, yearCount: availableYears.count)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        Button {
+                            onOpenAnnualReview()
+                        } label: {
+                            annualReviewBanner(year: defaultYear, yearCount: availableYears.count)
+                        }
+                        .buttonStyle(.plain)
+                        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
                 }
 
                 if showsThisDayCard, let thisDaySnapshot {
-                    Button {
-                        onOpenThisDay()
-                    } label: {
-                        ThisDayInHistoryBannerCard(
-                            snapshot: thisDaySnapshot,
-                            showSiteIcons: showSiteIcons
-                        )
+                    if minimalReviewStyle {
+                        Button {
+                            onOpenThisDay()
+                        } label: {
+                            ThisDayInHistoryBannerCard(
+                                snapshot: thisDaySnapshot,
+                                showSiteIcons: showSiteIcons,
+                                isMinimal: true
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        Button {
+                            onOpenThisDay()
+                        } label: {
+                            ThisDayInHistoryBannerCard(
+                                snapshot: thisDaySnapshot,
+                                showSiteIcons: showSiteIcons,
+                                isMinimal: false
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
                 }
             }
         }
+    }
+
+    private func minimalAnnualReviewRow(year: Int, yearCount: Int) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "calendar")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .frame(width: 40, height: 40)
+                .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Annual Review")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+
+                if yearCount > 1 {
+                    Text("\(String(year)) in History · \(yearCount) years")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                } else {
+                    Text("\(String(year)) in History")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+            }
+
+            Spacer(minLength: 4)
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 4)
+        .contentShape(Rectangle())
     }
 
     private func annualReviewBanner(year: Int, yearCount: Int) -> some View {

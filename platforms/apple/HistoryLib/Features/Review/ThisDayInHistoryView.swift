@@ -8,13 +8,14 @@ private struct ThisDayCalendarBadge: View {
     let dayFont: Font
     let monthFont: Font
     let backgroundOpacity: Double
+    var isMinimal: Bool = false
 
     var body: some View {
         VStack(spacing: 1) {
             Text(date, format: .dateTime.month(.abbreviated))
                 .font(monthFont)
                 .textCase(.uppercase)
-                .foregroundStyle(.orange)
+                .foregroundStyle(isMinimal ? Color.secondary : Color.orange)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .padding(.horizontal, 4)
@@ -28,7 +29,7 @@ private struct ThisDayCalendarBadge: View {
         }
         .frame(width: size, height: size)
         .background(
-            Color.orange.opacity(backgroundOpacity),
+            (isMinimal ? Color.secondary.opacity(0.12) : Color.orange.opacity(backgroundOpacity)),
             in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         )
     }
@@ -37,8 +38,51 @@ private struct ThisDayCalendarBadge: View {
 struct ThisDayInHistoryBannerCard: View {
     let snapshot: ThisDayInHistorySnapshot
     let showSiteIcons: Bool
+    var isMinimal: Bool = false
 
     var body: some View {
+        if isMinimal {
+            minimalContent
+        } else {
+            vividContent
+        }
+    }
+
+    private var minimalContent: some View {
+        HStack(spacing: 12) {
+            ThisDayCalendarBadge(
+                date: snapshot.referenceDate,
+                day: snapshot.day,
+                size: 40,
+                cornerRadius: 10,
+                dayFont: .headline.bold(),
+                monthFont: .caption2.weight(.semibold),
+                backgroundOpacity: 0.12,
+                isMinimal: true
+            )
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("This Day in History")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+
+                Text("\(snapshot.yearCount) earlier years · \(snapshot.totalRecords) records")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+
+            Spacer(minLength: 4)
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 4)
+        .contentShape(Rectangle())
+    }
+
+    private var vividContent: some View {
         HStack(spacing: 14) {
             ThisDayCalendarBadge(
                 date: snapshot.referenceDate,
@@ -47,7 +91,8 @@ struct ThisDayInHistoryBannerCard: View {
                 cornerRadius: 14,
                 dayFont: .title2.bold(),
                 monthFont: .caption2.weight(.bold),
-                backgroundOpacity: 0.14
+                backgroundOpacity: 0.14,
+                isMinimal: false
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -104,6 +149,7 @@ struct ThisDayInHistoryView: View {
     @Environment(\.openURL) private var openURL
     @AppStorage("show_site_icons") private var showSiteIcons = true
     @AppStorage("show_history_time") private var showHistoryTime = true
+    @AppStorage("minimal_review_style") private var minimalReviewStyle = false
 
     let snapshot: ThisDayInHistorySnapshot
     var onCopyURL: (String) -> Void = { _ in }
@@ -148,7 +194,8 @@ struct ThisDayInHistoryView: View {
                 cornerRadius: 18,
                 dayFont: .system(size: 32, weight: .heavy, design: .rounded),
                 monthFont: .caption.weight(.bold),
-                backgroundOpacity: 0.16
+                backgroundOpacity: 0.16,
+                isMinimal: minimalReviewStyle
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -165,25 +212,29 @@ struct ThisDayInHistoryView: View {
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(Color.orange.opacity(0.22), lineWidth: 1)
+                .strokeBorder(
+                    minimalReviewStyle ? Color.primary.opacity(0.08) : Color.orange.opacity(0.22),
+                    lineWidth: 1
+                )
         )
     }
 
     private func timelineYearSection(_ section: ThisDayYearSection) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        let accentColor: Color = minimalReviewStyle ? .secondary : .orange
+        return HStack(alignment: .top, spacing: 14) {
             // Vertical timeline rail
             VStack(spacing: 6) {
                 Circle()
-                    .fill(Color.orange)
-                    .frame(width: 12, height: 12)
+                    .fill(accentColor)
+                    .frame(width: 10, height: 10)
                     .overlay(
                         Circle()
-                            .stroke(Color.orange.opacity(0.28), lineWidth: 5)
+                            .stroke(accentColor.opacity(minimalReviewStyle ? 0.18 : 0.28), lineWidth: 4)
                     )
                     .padding(.top, 5)
 
                 Rectangle()
-                    .fill(Color.orange.opacity(0.22))
+                    .fill(accentColor.opacity(0.22))
                     .frame(width: 2)
                     .frame(maxHeight: .infinity)
             }

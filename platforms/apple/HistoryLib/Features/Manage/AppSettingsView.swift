@@ -3,6 +3,7 @@ import SwiftUI
 struct AppSettingsView: View {
     @AppStorage("show_history_time") private var showHistoryTime = true
     @AppStorage("show_site_icons") private var showSiteIcons = true
+    @AppStorage("minimal_review_style") private var minimalReviewStyle = false
     @AppStorage("enable_delete") private var enableDelete = false
     @AppStorage("record_tap_action") private var recordTapActionRaw = HistoryRecordTapAction.openBrowser.rawValue
     @AppStorage("default_expand_level") private var defaultExpandLevelRaw = HistoryDefaultExpandLevel.day.rawValue
@@ -24,6 +25,12 @@ struct AppSettingsView: View {
                     title: "Show Site Icons",
                     description: "Displays website icons and fetches favicon files.",
                     isOn: $showSiteIcons
+                )
+
+                SettingsToggleRow(
+                    title: "Minimal Review Style",
+                    description: "Uses plain system colors for Annual Review and This Day in History instead of vivid gradients.",
+                    isOn: $minimalReviewStyle
                 )
 
                 SettingsPickerRow(

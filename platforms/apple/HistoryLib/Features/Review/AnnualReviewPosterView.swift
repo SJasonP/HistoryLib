@@ -9,29 +9,37 @@ import UIKit
 
 struct AnnualReviewPosterSlide: View {
     let report: AnnualReviewReport
+    var isMinimal: Bool = false
+    @Environment(\.colorScheme) private var colorScheme
     @State private var hideSiteNames = false
     @State private var renderedPosterImage: Image?
     @State private var saveFeedback: String?
 
+    private var palette: AnnualReviewPalette { AnnualReviewPalette(isMinimal: isMinimal) }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                AnnualReviewPosterCard(report: report, hideSiteNames: hideSiteNames)
-                    .frame(maxWidth: 340)
-                    .shadow(color: .black.opacity(0.35), radius: 24, y: 12)
+                AnnualReviewPosterCard(
+                    report: report,
+                    hideSiteNames: hideSiteNames,
+                    isMinimal: isMinimal
+                )
+                .frame(maxWidth: 340)
+                .shadow(color: .black.opacity(isMinimal ? 0.10 : 0.35), radius: isMinimal ? 12 : 24, y: isMinimal ? 6 : 12)
 
-                AnnualReviewGlassPanel {
+                AnnualReviewGlassPanel(isMinimal: isMinimal) {
                     Toggle(isOn: $hideSiteNames) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Hide Site Names")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(palette.primaryText)
                             Text("Keep visited domains private when sharing")
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.72))
+                                .foregroundStyle(palette.secondaryText)
                         }
                     }
-                    .tint(.cyan)
+                    .tint(isMinimal ? .accentColor : .cyan)
                 }
                 .frame(maxWidth: 340)
 
@@ -46,10 +54,10 @@ struct AnnualReviewPosterSlide: View {
                         ) {
                             Label("Share Poster", systemImage: "square.and.arrow.up")
                                 .font(.headline)
-                                .foregroundStyle(.black)
+                                .foregroundStyle(isMinimal ? Color.white : Color.black)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 13)
-                                .background(Color.white, in: Capsule())
+                                .background(isMinimal ? Color.accentColor : Color.white, in: Capsule())
                         }
                         .buttonStyle(.plain)
                     }
@@ -60,10 +68,10 @@ struct AnnualReviewPosterSlide: View {
                     } label: {
                         Label("Save Image", systemImage: "arrow.down.to.line")
                             .font(.headline)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(palette.primaryText)
                             .padding(.horizontal, 18)
                             .padding(.vertical, 13)
-                            .background(Color.white.opacity(0.18), in: Capsule())
+                            .background(palette.badgeFill, in: Capsule())
                     }
                     .buttonStyle(.plain)
 #endif
@@ -73,7 +81,7 @@ struct AnnualReviewPosterSlide: View {
                 if let saveFeedback {
                     Text(saveFeedback)
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(palette.strongSecondaryText)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -81,15 +89,20 @@ struct AnnualReviewPosterSlide: View {
             .padding(.vertical, 16)
         }
         .scrollIndicators(.hidden)
-        .task(id: "\(report.year)-\(hideSiteNames)-\(report.totalVisits)") {
+        .task(id: "\(report.year)-\(hideSiteNames)-\(report.totalVisits)-\(isMinimal)-\(colorScheme == .dark)") {
             regeneratePosterImage()
         }
     }
 
     @MainActor
     private func regeneratePosterImage() {
-        let card = AnnualReviewPosterCard(report: report, hideSiteNames: hideSiteNames)
-            .frame(width: 380)
+        let card = AnnualReviewPosterCard(
+            report: report,
+            hideSiteNames: hideSiteNames,
+            isMinimal: isMinimal
+        )
+        .environment(\.colorScheme, colorScheme)
+        .frame(width: 380)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 3.0
 #if os(macOS)
@@ -110,8 +123,13 @@ struct AnnualReviewPosterSlide: View {
 #if os(macOS)
     @MainActor
     private func savePosterOnMac() {
-        let card = AnnualReviewPosterCard(report: report, hideSiteNames: hideSiteNames)
-            .frame(width: 380)
+        let card = AnnualReviewPosterCard(
+            report: report,
+            hideSiteNames: hideSiteNames,
+            isMinimal: isMinimal
+        )
+        .environment(\.colorScheme, colorScheme)
+        .frame(width: 380)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 3.0
         guard let nsImage = renderer.nsImage,
@@ -139,6 +157,9 @@ struct AnnualReviewPosterSlide: View {
 struct AnnualReviewPosterCard: View {
     let report: AnnualReviewReport
     let hideSiteNames: Bool
+    var isMinimal: Bool = false
+
+    private var palette: AnnualReviewPalette { AnnualReviewPalette(isMinimal: isMinimal) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -147,26 +168,26 @@ struct AnnualReviewPosterCard: View {
                     Text("ANNUAL REVIEW")
                         .font(.caption2.weight(.bold))
                         .tracking(1.6)
-                        .foregroundStyle(.white.opacity(0.75))
+                        .foregroundStyle(palette.secondaryText)
                     Text(String(report.year))
                         .font(.system(size: 40, weight: .heavy, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                 }
                 Spacer()
                 Image(systemName: report.dominantBucket.systemImage)
                     .font(.title2)
-                    .foregroundStyle(.yellow)
+                    .foregroundStyle(palette.iconAccent)
             }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(report.totalVisits.formatted())
                     .font(.system(size: 38, weight: .bold, design: .rounded))
                     .monospacedDigit()
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.primaryText)
                 Text("Total Visits")
                     .font(.caption)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(palette.secondaryText)
             }
 
             HStack(spacing: 12) {
@@ -175,41 +196,41 @@ struct AnnualReviewPosterCard: View {
                 posterMetric(label: "Longest Streak", value: "\(report.longestStreakDays)d")
             }
 
-            Divider().overlay(Color.white.opacity(0.2))
+            Divider().overlay(isMinimal ? Color.primary.opacity(0.10) : Color.white.opacity(0.2))
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text("Browsing Rhythm")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.72))
+                        .foregroundStyle(palette.secondaryText)
                     Spacer()
                     Text(report.dominantBucket.localizedPersonaTitle)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(palette.primaryText)
                 }
 
                 if !report.topSites.isEmpty {
                     Text("Top Sites")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.72))
+                        .foregroundStyle(palette.secondaryText)
                         .padding(.top, 4)
 
                     if hideSiteNames {
                         Text("\(report.uniqueDomains.formatted()) unique domains visited")
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.white.opacity(0.9))
+                            .foregroundStyle(palette.strongSecondaryText)
                     } else {
                         ForEach(Array(report.topSites.prefix(3).enumerated()), id: \.element.id) { index, site in
                             HStack {
                                 Text("\(index + 1). \(site.host)")
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(palette.primaryText)
                                     .lineLimit(1)
                                 Spacer()
                                 Text(site.visits.formatted())
                                     .font(.caption)
                                     .monospacedDigit()
-                                    .foregroundStyle(.white.opacity(0.8))
+                                    .foregroundStyle(palette.secondaryText)
                             }
                         }
                     }
@@ -219,31 +240,35 @@ struct AnnualReviewPosterCard: View {
             HStack {
                 Text("HistoryLib")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(palette.secondaryText)
                 Spacer()
                 Text(String(report.year))
                     .font(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(palette.mutedText)
             }
             .padding(.top, 6)
         }
         .padding(22)
         .background {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.11, green: 0.12, blue: 0.28),
-                    Color(red: 0.24, green: 0.12, blue: 0.36),
-                    Color(red: 0.08, green: 0.24, blue: 0.34)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            if isMinimal {
+                palette.panelFill
+            } else {
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.11, green: 0.12, blue: 0.28),
+                        Color(red: 0.24, green: 0.12, blue: 0.36),
+                        Color(red: 0.08, green: 0.24, blue: 0.34)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            }
         }
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.24), lineWidth: 1)
+                .strokeBorder(isMinimal ? Color.primary.opacity(0.12) : Color.white.opacity(0.24), lineWidth: 1)
         )
     }
 
@@ -252,16 +277,19 @@ struct AnnualReviewPosterCard: View {
             Text(value)
                 .font(.subheadline.bold())
                 .monospacedDigit()
-                .foregroundStyle(.white)
+                .foregroundStyle(palette.primaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(palette.secondaryText)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
-        .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(
+            isMinimal ? Color.secondary.opacity(0.10) : Color.white.opacity(0.1),
+            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+        )
     }
 }
