@@ -13,6 +13,9 @@ target and must not depend on hover-only affordances.
 
 ## Implementation
 
+- The macOS main window requests a 800 × 500-point launch size (8:5).
+  Saved window geometry is not restored at launch; the window remains freely
+  resizable after opening. Settings retains its own window sizing.
 - iOS uses one stable `TabView` with system navigation stacks and toolbars.
   The adaptable tab style prefers a sidebar where the system supports it.
   iOS 27 uses `defaultTabBarPlacement`; iOS 26 uses the earlier placement API.

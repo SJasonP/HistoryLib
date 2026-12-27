@@ -231,6 +231,11 @@ struct HistoryLibApp: App {
                 }
         }
         .modelContainer(sharedModelContainer)
+#if os(macOS)
+        .restorationBehavior(.disabled)
+        .defaultLaunchBehavior(.presented)
+        .defaultSize(width: 800, height: 500)
+#endif
 
 #if os(macOS)
         Settings {

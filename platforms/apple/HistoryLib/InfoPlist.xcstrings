@@ -1,0 +1,47 @@
+{
+  "sourceLanguage" : "en-US",
+  "strings" : {
+    "NSPhotoLibraryAddUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح لتطبيق HistoryLib بحفظ صورة ملصق المراجعة السنوية في مكتبة الصور لديك."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow HistoryLib to save your Annual Review poster image to your Photo Library."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que HistoryLib guarde la imagen del póster de tu Resumen anual en tu fototeca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez HistoryLib à enregistrer l'affiche de votre bilan annuel dans votre photothèque."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите HistoryLib сохранять изображение постера «Итоги года» в вашу медиатеку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许 HistoryLib 将年度回顾海报图片保存到您的照片图库。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -3,10 +3,43 @@
 All notable changes to HistoryLib are documented here. This project adheres to
 [Keep a Changelog](https://keepachangelog.com/) and uses [Semantic Versioning](https://semver.org/).
 
-## [1.4.1] - 2026-12-19
+## [1.5] - 2026-12-27
+
+This release ships for Apple platforms (iOS, iPadOS, and macOS). Android and
+Windows releases remain in development; their backend improvements are included
+in source only.
+
+### Added
+
+- **Annual Review** (seasonally visible in December and January): an interactive
+  year-in-review deck summarizing total visits, saved records, active days,
+  year-over-year comparison, browsing rhythm and peak hours, busiest day and
+  longest streak, top sites with favicons, multi-browser breakdown, and a
+  shareable poster image with a privacy toggle to hide visited domain names.
+- **This Day in History**: a vertical timeline of saved history records from the
+  same local calendar month and day in earlier years, with browser opening,
+  Internet Archive lookup, and URL copying. Automatically hides when no earlier
+  records exist for the day.
+- **Minimal Review Style** setting (iOS/iPadOS Settings, macOS Settings, and
+  iCloud KVS sync): switches Annual Review and This Day in History to plain
+  system colors matching Light and Dark Mode instead of vivid gradients.
+- **CSV export** for portable analysis of saved history records alongside
+  Safari, Google Takeout, and HistoryLib `.hlz` formats.
+- **Open in Internet Archive** context-menu action on history entries to view
+  archived snapshots via the Wayback Machine.
+- **Domain and single-day site deletion**: batch-delete by domain (with an
+  explicit option for subdomains) in Manage, and delete a site's entries for a
+  specific local day from a record's context menu when deletion is enabled.
+- **macOS keyboard shortcuts**: `⌘F` to focus search, `⌘I` to import, and
+  `⌘1`–`⌘3` to switch between Summary, Library, and Manage tabs.
+- Localized `NSPhotoLibraryAddUsageDescription` in all six product languages for
+  saving Annual Review poster images to Photos.
 
 ### Changed
 
+- Moved Apple history import, export, search scanning, and batch deletion onto
+  background actors with independent `ModelContext` instances to keep the UI
+  responsive on large libraries.
 - Replaced `fetchOffset`-based scans across Apple directory building, summary
   generation, duplicate cleanup, exports, and search pagination with keyset
   cursor pagination and `propertiesToFetch` to avoid quadratic scan overhead and
@@ -23,6 +56,11 @@ All notable changes to HistoryLib are documented here. This project adheres to
   day-start lists to eliminate redundant recomputations during UI updates.
 - Merged post-mutation directory and summary rebuilds into a single background
   pass and debounced summary snapshot refreshes after single-record deletes.
+- Refined the Library keyword search bar with a native capsule Liquid Glass
+  surface, isolated focus state, and full-bar tap targeting to eliminate square
+  corners and tap stutter.
+- Optimized Windows and Android backend streaming I/O, Room/SQLite queries,
+  encryption buffering, and favicon caching.
 
 ## [1.4] - 2026-11-16
 

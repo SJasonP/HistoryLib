@@ -11,7 +11,7 @@ public sealed class HistoryStore
     private const int StreamBufferSize = 64 * 1024;
     private const int MaxZipEntries = 10_000;
     private const long MaxZipExtractedBytes = 2L * 1024 * 1024 * 1024;
-    private const string AppVersion = "1.4.1";
+    private const string AppVersion = "1.5";
 
     private static readonly JsonSerializerOptions StorageJsonOptions = new() { WriteIndented = false };
     private static readonly JsonWriterOptions CompactWriterOptions = new() { Indented = false };

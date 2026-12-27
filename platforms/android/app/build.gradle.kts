@@ -19,8 +19,8 @@ android {
         applicationId = "com.sjasonp.historylib"
         minSdk = 36
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.4.1"
+        versionCode = 3
+        versionName = "1.5"
         ndk {
             abiFilters += "arm64-v8a"
         }

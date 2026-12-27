@@ -1,0 +1,9 @@
+This update brings new ways to look back on your browsing history, adds more flexible export and cleanup tools, and makes browsing large histories noticeably smoother.
+
+• Annual Review (December & January): Look back on your year with highlights of your activity, browsing rhythm, and top sites, and save or share a summary poster—with an option to hide site names for privacy.
+• This Day in History: Revisit pages you opened on this same date in earlier years in a simple timeline.
+• Minimal Review Style: Prefer a quieter look? Switch Annual Review and This Day in History to plain system colors in Settings.
+• More useful tools: Export your history as CSV, open any entry in the Internet Archive, and batch-delete records by website when deletion is enabled.
+• Faster and smoother: Importing, exporting, and searching large histories feel much more responsive, with a refined search bar and handy keyboard shortcuts on Mac.
+
+For the complete release notes, check out the Changelog on GitHub: https://github.com/SJasonP/HistoryLib/blob/main/CHANGELOG.md
